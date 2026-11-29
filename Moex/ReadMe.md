@@ -5,6 +5,14 @@
 
 | Division | Protocol | Encoding | Version | Specification |
 | --- | --- | --- | --- | --- |
+| Asts | InstrumentDefinitions | Simba | 1.13 | [files](Moex.Asts.InstrumentDefinitions.Simba.v1.13/) |
+| Asts | InstrumentDefinitions | Simba | 1.2 | [files](Moex.Asts.InstrumentDefinitions.Simba.v1.2/) |
+| Asts | InstrumentStatus | Simba | 1.13 | [files](Moex.Asts.InstrumentStatus.Simba.v1.13/) |
+| Asts | InstrumentStatus | Simba | 1.2 | [files](Moex.Asts.InstrumentStatus.Simba.v1.2/) |
+| Asts | OrderListIncremental | Simba | 1.13 | [files](Moex.Asts.OrderListIncremental.Simba.v1.13/) |
+| Asts | OrderListIncremental | Simba | 1.2 | [files](Moex.Asts.OrderListIncremental.Simba.v1.2/) |
+| Asts | OrderListSnapshot | Simba | 1.13 | [files](Moex.Asts.OrderListSnapshot.Simba.v1.13/) |
+| Asts | OrderListSnapshot | Simba | 1.2 | [files](Moex.Asts.OrderListSnapshot.Simba.v1.2/) |
 | Spectra | FutInfoIncremental | Simba | 1.0.4 | [files](Moex.Spectra.FutInfoIncremental.Simba.v1.0.4/) |
 | Spectra | FutInfoIncremental | Simba | 2.2.0 | [files](Moex.Spectra.FutInfoIncremental.Simba.v2.2.0/) |
 | Spectra | FutInfoIncremental | Simba | 3.1.0 | [files](Moex.Spectra.FutInfoIncremental.Simba.v3.1.0/) |
