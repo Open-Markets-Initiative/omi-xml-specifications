@@ -332,6 +332,9 @@
 | Utdf | Output | Utp | 3.0.c | [files](Nasdaq.Utdf.Output.Utp.v3.0.c/) |
 | Utdf | Output | Utp | 4.1.a | [files](Nasdaq.Utdf.Output.Utp.v4.1.a/) |
 | Utp | Input | Utp | 4.0 | [files](Nasdaq.Utp.Input.Utp.v4.0/) |
+| Utp | Input | Utp | 4.0.a | [files](Nasdaq.Utp.Input.Utp.v4.0.a/) |
+| Utp | Input | Utp | 4.0.b | [files](Nasdaq.Utp.Input.Utp.v4.0.b/) |
+| Utp | Input | Utp | 4.0.c | [files](Nasdaq.Utp.Input.Utp.v4.0.c/) |
 | Utp | Snapshot | Utp | 3.0 | [files](Nasdaq.Utp.Snapshot.Utp.v3.0/) |
 | Utp | Snapshot | Utp | 5.0 | [files](Nasdaq.Utp.Snapshot.Utp.v5.0/) |
 

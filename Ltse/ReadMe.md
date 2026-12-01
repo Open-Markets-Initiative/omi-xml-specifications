@@ -13,10 +13,13 @@
 | LtseEquities | Memo | Sbe | 2.0 | [files](Ltse.LtseEquities.Memo.Sbe.v2.0/) |
 | LtseEquities | MemoirDepthFeed | Sbe | 1.3 | [files](Ltse.LtseEquities.MemoirDepthFeed.Sbe.v1.3/) |
 | LtseEquities | MemoirDepthFeed | Sbe | 2.0 | [files](Ltse.LtseEquities.MemoirDepthFeed.Sbe.v2.0/) |
+| LtseEquities | MemoirDepthFeed | Sbe | 2.0.a | [files](Ltse.LtseEquities.MemoirDepthFeed.Sbe.v2.0.a/) |
 | LtseEquities | MemoirLastSale | Sbe | 1.3 | [files](Ltse.LtseEquities.MemoirLastSale.Sbe.v1.3/) |
 | LtseEquities | MemoirLastSale | Sbe | 2.0 | [files](Ltse.LtseEquities.MemoirLastSale.Sbe.v2.0/) |
+| LtseEquities | MemoirLastSale | Sbe | 2.0.a | [files](Ltse.LtseEquities.MemoirLastSale.Sbe.v2.0.a/) |
 | LtseEquities | MemoirTopOfBook | Sbe | 1.3 | [files](Ltse.LtseEquities.MemoirTopOfBook.Sbe.v1.3/) |
 | LtseEquities | MemoirTopOfBook | Sbe | 2.0 | [files](Ltse.LtseEquities.MemoirTopOfBook.Sbe.v2.0/) |
+| LtseEquities | MemoirTopOfBook | Sbe | 2.0.a | [files](Ltse.LtseEquities.MemoirTopOfBook.Sbe.v2.0.a/) |
 | LtseEquities | OrderEntry | Fix | 1.12 | [files](Ltse.LtseEquities.OrderEntry.Fix.v1.12/) |
 | LtseEquities | OrderEntry | Fix | 2.0 | [files](Ltse.LtseEquities.OrderEntry.Fix.v2.0/) |
 

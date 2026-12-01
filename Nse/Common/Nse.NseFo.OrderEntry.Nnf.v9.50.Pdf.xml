@@ -2,12 +2,13 @@
 
   <Messages>
 
-    <!-- Sign On Request In Message -->
+    <!-- Sign On Request In Message: also SIGN_OFF_TRADER_IN 5584, which the appendix's List of
+         Transaction Codes pairs with MS_SIGNON (p230) -->
     <Message>
       <Name>Sign On Request In Message</Name>
       <Dependency>Transaction Code</Dependency>
       <Branch>Client Message Payload</Branch>
-      <Code>2300</Code>
+      <Code>2300,5584</Code>
       <Category>Application</Category>
       <Origin>Firm</Origin>
       <Description>Logs a trader on to the trading system</Description>
@@ -179,12 +180,13 @@
       </Fields>
     </Message>
 
-    <!-- Sign On Request Out Message -->
+    <!-- Sign On Request Out Message: also SIGN_OFF_TRADER_OUT 5585, which the appendix's List of
+         Transaction Codes pairs with MS_SIGNON (p230-231) -->
     <Message>
       <Name>Sign On Request Out Message</Name>
       <Dependency>Transaction Code</Dependency>
       <Branch>Server Message Payload</Branch>
-      <Code>2301</Code>
+      <Code>2301,5585</Code>
       <Category>Application</Category>
       <Origin>Exchange</Origin>
       <Description>Confirms that the trader has been signed on</Description>
@@ -1067,10 +1069,10 @@
       <Name>Trade Inquiry Message</Name>
       <Dependency>Transaction Code</Dependency>
       <Branch>Client Message Payload</Branch>
-      <Code>5445,5440,5441,2223</Code>
+      <Code>5445,5440</Code>
       <Category>Application</Category>
       <Origin>Firm</Origin>
-      <Description>Trade modification and cancellation requests, the cancellation response and the trade error, all carried in the shared trade structure. Transaction Code in the header names the operation</Description>
+      <Description>Trade modification and cancellation requests in the shared trade structure, which the exchange also answers in (TRADE_CANCEL_OUT 5441, TRADE_ERROR 2223). Transaction Code in the header names the operation</Description>
       <Fields>
         <Field>
           <Name>TokenNo</Name>
@@ -1206,14 +1208,9 @@
     MS_SPD_OE_REQUEST (Refer to Spread Order Entry Request in Chapter 5), so its transaction
     codes are carried on this message rather than duplicated.
 
-    Transaction code 2075, ORDER_CANCEL_CONFIRM_OUT, is deliberately NOT listed here. The
-    specification uses it with two different structures: MS_OE_REQUEST at 316 bytes for an
-    ordinary order cancellation confirmation in Chapter 4, and MS_SPD_OE_REQUEST at 480 bytes
-    for a partial cancellation of a 2L or 3L order in Chapter 6. Payload dispatch keys on
-    Transaction Code alone, so listing 2075 on both messages would emit two conditions for the
-    same code and the first would silently win. It stays on Order Entry Message; a 2L or 3L
-    partial cancellation confirmation will therefore dissect against the shorter structure.
-    Message Length distinguishes the two on the wire if this is ever resolved properly.
+    Transaction code 2075, ORDER_CANCEL_CONFIRM_OUT, is listed on neither spread message: it
+    carries MS_OE_REQUEST or MS_SPD_OE_REQUEST, and Order Cancellation Confirmation Message selects
+    between them by Message Length.
     -->
 
     <!-- Spread Order Entry Message -->
@@ -1221,10 +1218,35 @@
       <Name>Spread Order Entry Message</Name>
       <Dependency>Transaction Code</Dependency>
       <Branch>Client Message Payload</Branch>
-      <Code>2100,2102,2104,2106,2118,2124,2125,2126,2127,2130,2131,2132,2133,2136,2154,2155,2156,9004,20408,20410,20412,20414,20416</Code>
+      <Code>2100,2102,2104,2106,2118,20408,20410,20412,20414,20416</Code>
       <Category>Application</Category>
       <Origin>Firm</Origin>
-      <Description>Spread and 2L and 3L order entry, modification and cancellation, and their confirmations and errors, all carried in the shared spread structure. Transaction Code in the header names the operation</Description>
+      <Description>Spread and 2L and 3L order entry, modification and cancellation requests, carried in the shared spread structure. Transaction Code in the header names the operation</Description>
+      <Fields>
+        <Field>
+          <Name>Spread Order Body</Name>
+          <Type>STRUCT</Type>
+          <Size>440</Size>
+          <Description>Shared spread order structure</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- The spread structure travels both ways, as the order entry structure does (Order Response
+         Message). The exchange sends the confirmations, rejections and errors: SP_ORDER_CONFIRMATION
+         2124, TWOL_ORDER_CONFIRMATION 2125, THRL_ORDER_CONFIRMATION 2126, SP_ORDER_CXL_REJ_OUT 2127,
+         SP_ORDER_CXL_CONFIRMATION 2130, TWOL_ORDER_CXL_CONFIRMATION 2131,
+         THRL_ORDER_CXL_CONFIRMATION 2132, SP_ORDER_MOD_REJ_OUT 2133, SP_ORDER_MOD_CON_OUT 2136,
+         SP_ORDER_ERROR 2154, TWOL_ORDER_ERROR 2155, THRL_ORDER_ERROR 2156 (Chapters 5 and 6) and
+         BATCH_SPREAD_CXL_OUT 9004 -->
+    <Message>
+      <Name>Spread Order Response Message</Name>
+      <Dependency>Transaction Code</Dependency>
+      <Branch>Server Message Payload</Branch>
+      <Code>2124,2125,2126,2127,2130,2131,2132,2133,2136,2154,2155,2156,9004</Code>
+      <Category>Application</Category>
+      <Origin>Exchange</Origin>
+      <Description>Spread and 2L and 3L order confirmations, cancellation and modification confirmations and rejections, errors and batch cancellation, all carried in the shared spread structure. Transaction Code in the header names the response</Description>
       <Fields>
         <Field>
           <Name>Spread Order Body</Name>
@@ -2153,12 +2175,13 @@
       </Fields>
     </Message>
 
-    <!-- Normal Order Limit Update Message -->
+    <!-- Normal Order Limit Update Message: also SPREAD_ORD_LIMIT_UPDATE_IN 5771, sent in
+         NORMAL_ORD_LIMIT_UPDATE_REQ (p228-229) -->
     <Message>
       <Name>Normal Order Limit Update Message</Name>
       <Dependency>Transaction Code</Dependency>
       <Branch>Client Message Payload</Branch>
-      <Code>5732</Code>
+      <Code>5732,5771</Code>
       <Category>Application</Category>
       <Origin>Firm</Origin>
       <Description>Sets the order quantity and value limits for a user</Description>
@@ -2395,12 +2418,13 @@
       </Fields>
     </Message>
 
-    <!-- User Address Unlock Approve Message -->
+    <!-- User Address Unlock Approve Message: also USER_ADDR_UNLOCK_REJECT_OUT 5484, sent in
+         USER_ADDR_UNLOCK_APPROVE_FO (p241) -->
     <Message>
       <Name>User Address Unlock Approve Message</Name>
       <Dependency>Transaction Code</Dependency>
       <Branch>Server Message Payload</Branch>
-      <Code>5483</Code>
+      <Code>5483,5484</Code>
       <Category>Application</Category>
       <Origin>Exchange</Origin>
       <Description>Approves the unlock of a user address</Description>
@@ -2475,9 +2499,324 @@
       </Fields>
     </Message>
 
+    <!-- Exchange Portfolio Request Message: EXCH_PORTFOLIO_REQ, Table 21 (p50) -->
+    <Message>
+      <Name>Exchange Portfolio Request Message</Name>
+      <Dependency>Transaction Code</Dependency>
+      <Branch>Client Message Payload</Branch>
+      <Code>1775</Code>
+      <Category>Application</Category>
+      <Origin>Firm</Origin>
+      <Description>Requests the exchange defined portfolios updated since a time</Description>
+      <Fields>
+        <Field>
+          <Name>LastUpdateDtTime</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Format>Seconds</Format>
+          <Description>Time the portfolio information was last updated; zero downloads it all</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Exchange Portfolio Response Message: EXCH_PORTFOLIO_RESP, Table 22 (p50) -->
+    <Message>
+      <Name>Exchange Portfolio Response Message</Name>
+      <Dependency>Transaction Code</Dependency>
+      <Branch>Server Message Payload</Branch>
+      <Code>1776</Code>
+      <Category>Application</Category>
+      <Origin>Exchange</Origin>
+      <Description>Exchange defined portfolios, up to fifteen a packet</Description>
+      <Fields>
+        <Field>
+          <Name>NoOfRecords</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Number of portfolio records filled in</Description>
+        </Field>
+        <Field>
+          <Name>MoreRecords</Name>
+          <Type>CHAR</Type>
+          <Size>1</Size>
+          <Description>Y if more records follow in the next packet, N on the last</Description>
+        </Field>
+        <Field>
+          <Name>Filler</Name>
+          <Type>CHAR</Type>
+          <Size>1</Size>
+          <Description>Filler</Description>
+        </Field>
+        <Field>
+          <Name>PORTFOLIO_DATA</Name>
+          <Type>STRUCT</Type>
+          <Size>19</Size>
+          <Description>Portfolio records, an array of fifteen</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Error Response Message: MS_ERROR_RESPONSE, Table 4 (p25), under ERROR_RESPONSE_OUT 2302 in
+         the appendix's List of Transaction Codes (p272). Chapter 2 also sends this structure under a
+         request's own transaction code whenever the header's Error Code is not zero; dispatch keys
+         on Transaction Code alone, so only 2302 reads it -->
+    <Message>
+      <Name>Error Response Message</Name>
+      <Dependency>Transaction Code</Dependency>
+      <Branch>Server Message Payload</Branch>
+      <Code>2302</Code>
+      <Category>Application</Category>
+      <Origin>Exchange</Origin>
+      <Description>Describes an error returned for a request</Description>
+      <Fields>
+        <Field>
+          <Name>Key</Name>
+          <Type>CHAR</Type>
+          <Size>14</Size>
+          <Description>Token number of the contract</Description>
+        </Field>
+        <Field>
+          <Name>ErrorMessage</Name>
+          <Type>CHAR</Type>
+          <Size>128</Size>
+          <Description>Error message</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Branch Order Value Limit Update Response Message: BRANCH_ORD_VAL_LIMIT_UPDATE_OUT 5717 answers
+         5716 in its structure (p223) -->
+    <Message>
+      <Name>Branch Order Value Limit Update Response Message</Name>
+      <Dependency>Transaction Code</Dependency>
+      <Branch>Server Message Payload</Branch>
+      <Code>5717</Code>
+      <Category>Application</Category>
+      <Origin>Exchange</Origin>
+      <Description>Confirms the buy and sell value limits set for a branch</Description>
+      <Fields>
+        <Field>
+          <Name>BrokerId</Name>
+          <Type>CHAR</Type>
+          <Size>5</Size>
+          <Description>Trading member Id</Description>
+        </Field>
+        <Field>
+          <Name>Reserved</Name>
+          <Type>CHAR</Type>
+          <Size>25</Size>
+          <Description>Reserved</Description>
+        </Field>
+        <Field>
+          <Name>BranchId</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Branch the limits apply to</Description>
+        </Field>
+        <Field>
+          <Name>BRANCH_LIMITS</Name>
+          <Type>STRUCT</Type>
+          <Size>32</Size>
+          <Description>Branch limits 1</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Reset User Password Response Message: RESET_USER_PASSWORD_OUT 5741 answers 5740 in its
+         structure (p232) -->
+    <Message>
+      <Name>Reset User Password Response Message</Name>
+      <Dependency>Transaction Code</Dependency>
+      <Branch>Server Message Payload</Branch>
+      <Code>5741</Code>
+      <Category>Application</Category>
+      <Origin>Exchange</Origin>
+      <Description>Confirms a reset of the user password</Description>
+      <Fields>
+        <Field>
+          <Name>UserId</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Id of the user</Description>
+        </Field>
+        <Field>
+          <Name>Reserved</Name>
+          <Type>CHAR</Type>
+          <Size>14</Size>
+          <Description>Reserved</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Invalid Message Length Response Message: Invalid Message Length Response Transcode (p25). A
+         request whose Message Length the host does not expect comes back as it was sent, its header's
+         Transaction Code INVALID_MSG_LENGTH_RESPONSE 2322 and Error Code ERR_INVALID_MSG_LENGTH. The
+         request's own code is overwritten, so what follows the header is held as bytes -->
+    <Message>
+      <Name>Invalid Message Length Response Message</Name>
+      <Dependency>Transaction Code</Dependency>
+      <Branch>Server Message Payload</Branch>
+      <Code>2322</Code>
+      <Category>Application</Category>
+      <Origin>Exchange</Origin>
+      <Description>Returns a request sent with a message length the host does not expect</Description>
+      <Fields>
+        <Field>
+          <Name>Returned Request</Name>
+          <Type>STRUCT</Type>
+          <Size>0</Size>
+          <Description>Body of the request as it was sent</Description>
+        </Field>
+      </Fields>
+    </Message>
+
   </Messages>
 
   <Structs>
+
+    <!-- Portfolio Data: Table 23 (p50-51), an exchange defined portfolio -->
+    <Struct>
+      <Name>PORTFOLIO_DATA</Name>
+      <Description>One exchange defined portfolio record</Description>
+      <Fields>
+        <Field>
+          <Name>Portfolio</Name>
+          <Type>CHAR</Type>
+          <Size>10</Size>
+          <Description>Name of the portfolio</Description>
+        </Field>
+        <Field>
+          <Name>Token</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Token number of the security in the portfolio</Description>
+        </Field>
+        <Field>
+          <Name>LastUpdateDtTime</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Format>Seconds</Format>
+          <Description>Time the portfolio information was last updated</Description>
+        </Field>
+        <Field>
+          <Name>DeleteFlag</Name>
+          <Type>CHAR</Type>
+          <Size>1</Size>
+          <Description>Y if the portfolio is deleted, N if not</Description>
+        </Field>
+      </Fields>
+    </Struct>
+
+    <!-- Download Index: MS_DOWNLOAD_INDEX, Table 16 (p47), the body of an Update Local Database
+         Data record under BCAST_INDEX_MSTR_CHG 7325, its Inner Header standing for MESSAGE_HEADER -->
+    <Struct>
+      <Name>Download Index</Name>
+      <Description>Index master change: the indices modified since the last update</Description>
+      <Fields>
+        <Field>
+          <Name>NoOfRecords</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Number of records sent for updation</Description>
+        </Field>
+        <Field>
+          <Name>DOWNLOAD_INDEX_DETAILS</Name>
+          <Type>STRUCT</Type>
+          <Size>24</Size>
+          <Description>Index records, an array of seventeen</Description>
+        </Field>
+      </Fields>
+    </Struct>
+
+    <!-- Download Index Details: Table 17 (p47), which the document names INDEX_DETAILS, as it does
+         the Global Indices record of Table 91; renamed so the two are told apart. Table 17 gives
+         the record 24 bytes, and Table 16 seventeen of them in 408, but its offsets 0, 15 and 19
+         come to 23; the offsets are followed and the last byte held as Reserved -->
+    <Struct>
+      <Name>DOWNLOAD_INDEX_DETAILS</Name>
+      <Description>One index master record</Description>
+      <Fields>
+        <Field>
+          <Name>IndexName</Name>
+          <Type>CHAR</Type>
+          <Size>15</Size>
+          <Description>Name of the index</Description>
+        </Field>
+        <Field>
+          <Name>Token</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Token number of the index</Description>
+        </Field>
+        <Field>
+          <Name>LastUpdateDateTime</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Format>Seconds</Format>
+          <Description>Time the data was modified</Description>
+        </Field>
+        <Field>
+          <Name>Reserved</Name>
+          <Type>CHAR</Type>
+          <Size>1</Size>
+          <Description>The byte Table 17's size holds past its last offset</Description>
+        </Field>
+      </Fields>
+    </Struct>
+
+    <!-- Download Index Map: MS_DOWNLOAD_INDEX_MAP, Table 18 (p48), the body of an Update Local
+         Database Data record under BCAST_INDEX_MAP_TABLE 7326 -->
+    <Struct>
+      <Name>Download Index Map</Name>
+      <Description>Index map table: the names of the indices</Description>
+      <Fields>
+        <Field>
+          <Name>NoOfRecords</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Number of index names downloaded</Description>
+        </Field>
+        <Field>
+          <Name>BCAST_INDEX_MAP_DETAILS</Name>
+          <Type>STRUCT</Type>
+          <Size>41</Size>
+          <Description>Index names, an array of ten</Description>
+        </Field>
+      </Fields>
+    </Struct>
+
+    <!-- Bcast Index Map Details: Table 19 (p48) -->
+    <Struct>
+      <Name>BCAST_INDEX_MAP_DETAILS</Name>
+      <Description>One index name</Description>
+      <Fields>
+        <Field>
+          <Name>BcastName</Name>
+          <Type>CHAR</Type>
+          <Size>26</Size>
+          <Description>Name of the index</Description>
+        </Field>
+        <Field>
+          <Name>ChangedName</Name>
+          <Type>CHAR</Type>
+          <Size>10</Size>
+          <Description>Actual name of the index broadcast during market hours</Description>
+        </Field>
+        <Field>
+          <Name>DeleteFlag</Name>
+          <Type>CHAR</Type>
+          <Size>1</Size>
+          <Description>Y if the index name is deleted, N if not</Description>
+        </Field>
+        <Field>
+          <Name>LastUpdateDateTime</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Format>Seconds</Format>
+          <Description>Time the data was modified</Description>
+        </Field>
+      </Fields>
+    </Struct>
 
     <!-- Inner Header: Table 2, prefacing each downloaded record -->
     <Struct>
@@ -4805,7 +5144,7 @@
         </Value>
         <Value>
           <Data>3</Data>
-          <Name>Stop Loss Or Mit Order</Name>
+          <Name>Stop Loss Mit Order</Name>
         </Value>
         <Value>
           <Data>4</Data>

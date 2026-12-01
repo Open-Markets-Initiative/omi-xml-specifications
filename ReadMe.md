@@ -12,7 +12,7 @@ Every published specification is validated for well-formed xml on each change. P
 
 | Specification Files |
 | --- |
-| 2,312 |
+| 2,406 |
 
 ## Open Markets Initiative
 

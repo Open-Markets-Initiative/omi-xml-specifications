@@ -65,7 +65,9 @@
 | Millennium | Level2Recovery | Mitch | 11.9 | private |
 | Millennium | Level2Replay | Mitch | 11.9 | private |
 | Millennium | NativeTradingGateway | Ntgi | 21.2 | private |
+| Millennium | NativeTradingGateway | Ntgi | 21.3 | private |
 | Millennium | NativeTradingGatewayRecovery | Ntgi | 21.2 | private |
+| Millennium | NativeTradingGatewayRecovery | Ntgi | 21.3 | private |
 | Millennium | PostTrade | Fix | 19.0 | private |
 | Millennium | Trading | Fix | 21.1 | private |
 | Millennium | UdpUnitHeader | Mitch | 1.0 | private |
@@ -78,10 +80,13 @@
 | TradeEcho | Level2IncrementalReplay | Gtp | 26.1.2 | private |
 | TradeEcho | Mifid2PostTrade | Gtp | 24.4 | private |
 | TradeEcho | Mifid2PostTrade | Gtp | 27.2.2 | private |
+| TradeEcho | Mifid2PostTrade | Gtp | 28.2.1 | private |
 | TradeEcho | Mifid2PostTradeRecovery | Gtp | 24.4 | private |
 | TradeEcho | Mifid2PostTradeRecovery | Gtp | 27.2.2 | private |
+| TradeEcho | Mifid2PostTradeRecovery | Gtp | 28.2.1 | private |
 | TradeEcho | Mifid2PostTradeReplay | Gtp | 24.4 | private |
 | TradeEcho | Mifid2PostTradeReplay | Gtp | 27.2.2 | private |
+| TradeEcho | Mifid2PostTradeReplay | Gtp | 28.2.1 | private |
 | Turquoise | Analytics | Gtp | 24.4 | private |
 | Turquoise | Analytics | Gtp | 26.3 | private |
 | Turquoise | Level1 | Gtp | 24.4 | private |

@@ -12,6 +12,7 @@
 | NseCd | Mtbt | Tbt | 7.1 | [files](Nse.NseCd.Mtbt.Tbt.v7.1/) |
 | NseCd | MtbtNdal | Tbt | 6.5 | [files](Nse.NseCd.MtbtNdal.Tbt.v6.5/) |
 | NseCd | OrderEntry | Nnf | 6.3 | [files](Nse.NseCd.OrderEntry.Nnf.v6.3/) |
+| NseCd | OrderEntry | Nnf | 6.4 | [files](Nse.NseCd.OrderEntry.Nnf.v6.4/) |
 | NseCd | Recovery | Tbt | 6.8 | [files](Nse.NseCd.Recovery.Tbt.v6.8/) |
 | NseCd | Recovery | Tbt | 6.9 | [files](Nse.NseCd.Recovery.Tbt.v6.9/) |
 | NseCd | Recovery | Tbt | 7.0 | [files](Nse.NseCd.Recovery.Tbt.v7.0/) |
@@ -21,6 +22,7 @@
 | NseCd | Snapshot | Tbt | 7.0 | [files](Nse.NseCd.Snapshot.Tbt.v7.0/) |
 | NseCd | Snapshot | Tbt | 7.1 | [files](Nse.NseCd.Snapshot.Tbt.v7.1/) |
 | NseCm | Broadcast | NnfBcast | 6.6 | [files](Nse.NseCm.Broadcast.NnfBcast.v6.6/) |
+| NseCm | Broadcast | NnfBcast | 6.8 | [files](Nse.NseCm.Broadcast.NnfBcast.v6.8/) |
 | NseCm | DropCopy | NnfDc | 3.0 | [files](Nse.NseCm.DropCopy.NnfDc.v3.0/) |
 | NseCm | Mtbt | Tbt | 6.8 | [files](Nse.NseCm.Mtbt.Tbt.v6.8/) |
 | NseCm | Mtbt | Tbt | 6.9 | [files](Nse.NseCm.Mtbt.Tbt.v6.9/) |
@@ -28,8 +30,11 @@
 | NseCm | Mtbt | Tbt | 7.1 | [files](Nse.NseCm.Mtbt.Tbt.v7.1/) |
 | NseCm | MtbtNdal | Tbt | 6.5 | [files](Nse.NseCm.MtbtNdal.Tbt.v6.5/) |
 | NseCm | OrderEntry | Nnf | 6.6 | [files](Nse.NseCm.OrderEntry.Nnf.v6.6/) |
+| NseCm | OrderEntry | Nnf | 6.8 | [files](Nse.NseCm.OrderEntry.Nnf.v6.8/) |
 | NseCm | OrderEntry | NnfDirect | 6.6 | [files](Nse.NseCm.OrderEntry.NnfDirect.v6.6/) |
+| NseCm | OrderEntry | NnfDirect | 6.8 | [files](Nse.NseCm.OrderEntry.NnfDirect.v6.8/) |
 | NseCm | OrderEntry | NnfTrimmed | 6.6 | [files](Nse.NseCm.OrderEntry.NnfTrimmed.v6.6/) |
+| NseCm | OrderEntry | NnfTrimmed | 6.8 | [files](Nse.NseCm.OrderEntry.NnfTrimmed.v6.8/) |
 | NseCm | Recovery | Tbt | 6.8 | [files](Nse.NseCm.Recovery.Tbt.v6.8/) |
 | NseCm | Recovery | Tbt | 6.9 | [files](Nse.NseCm.Recovery.Tbt.v6.9/) |
 | NseCm | Recovery | Tbt | 7.0 | [files](Nse.NseCm.Recovery.Tbt.v7.0/) |
@@ -44,6 +49,7 @@
 | NseCom | Mtbt | Tbt | 7.0 | [files](Nse.NseCom.Mtbt.Tbt.v7.0/) |
 | NseCom | Mtbt | Tbt | 7.1 | [files](Nse.NseCom.Mtbt.Tbt.v7.1/) |
 | NseCom | OrderEntry | Nnf | 3.5 | [files](Nse.NseCom.OrderEntry.Nnf.v3.5/) |
+| NseCom | OrderEntry | Nnf | 3.6 | [files](Nse.NseCom.OrderEntry.Nnf.v3.6/) |
 | NseCom | Recovery | Tbt | 6.8 | [files](Nse.NseCom.Recovery.Tbt.v6.8/) |
 | NseCom | Recovery | Tbt | 6.9 | [files](Nse.NseCom.Recovery.Tbt.v6.9/) |
 | NseCom | Recovery | Tbt | 7.0 | [files](Nse.NseCom.Recovery.Tbt.v7.0/) |
@@ -53,14 +59,18 @@
 | NseCom | Snapshot | Tbt | 7.0 | [files](Nse.NseCom.Snapshot.Tbt.v7.0/) |
 | NseCom | Snapshot | Tbt | 7.1 | [files](Nse.NseCom.Snapshot.Tbt.v7.1/) |
 | NseFo | Broadcast | NnfBcast | 9.50 | [files](Nse.NseFo.Broadcast.NnfBcast.v9.50/) |
+| NseFo | Broadcast | NnfBcast | 9.51 | [files](Nse.NseFo.Broadcast.NnfBcast.v9.51/) |
 | NseFo | DropCopy | NnfDc | 3.0 | [files](Nse.NseFo.DropCopy.NnfDc.v3.0/) |
 | NseFo | Mtbt | Tbt | 6.8 | [files](Nse.NseFo.Mtbt.Tbt.v6.8/) |
 | NseFo | Mtbt | Tbt | 6.9 | [files](Nse.NseFo.Mtbt.Tbt.v6.9/) |
 | NseFo | Mtbt | Tbt | 7.0 | [files](Nse.NseFo.Mtbt.Tbt.v7.0/) |
 | NseFo | Mtbt | Tbt | 7.1 | [files](Nse.NseFo.Mtbt.Tbt.v7.1/) |
 | NseFo | OrderEntry | Nnf | 9.50 | [files](Nse.NseFo.OrderEntry.Nnf.v9.50/) |
+| NseFo | OrderEntry | Nnf | 9.51 | [files](Nse.NseFo.OrderEntry.Nnf.v9.51/) |
 | NseFo | OrderEntry | NnfDirect | 9.50 | [files](Nse.NseFo.OrderEntry.NnfDirect.v9.50/) |
+| NseFo | OrderEntry | NnfDirect | 9.51 | [files](Nse.NseFo.OrderEntry.NnfDirect.v9.51/) |
 | NseFo | OrderEntry | NnfTrimmed | 9.50 | [files](Nse.NseFo.OrderEntry.NnfTrimmed.v9.50/) |
+| NseFo | OrderEntry | NnfTrimmed | 9.51 | [files](Nse.NseFo.OrderEntry.NnfTrimmed.v9.51/) |
 | NseFo | Recovery | Tbt | 6.8 | [files](Nse.NseFo.Recovery.Tbt.v6.8/) |
 | NseFo | Recovery | Tbt | 6.9 | [files](Nse.NseFo.Recovery.Tbt.v6.9/) |
 | NseFo | Recovery | Tbt | 7.0 | [files](Nse.NseFo.Recovery.Tbt.v7.0/) |

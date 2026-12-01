@@ -2,12 +2,14 @@
 
   <Messages>
 
-    <!-- Broadcast Journal Vct Message -->
+    <!-- Broadcast Journal Vct Message: MS_BCAST_MESSAGE (Table 43, p130). Also
+         BCAST_MKT_ORD_RSTRCTN_MSG 6532, Preopen Market Order Restriction, which Chapter 9 sends in
+         MS_BCAST_MESSAGE (p168) -->
     <Message>
       <Name>Broadcast Journal Vct Message</Name>
       <Dependency>Transaction Code</Dependency>
       <Branch>Message Payload</Branch>
-      <Code>6501</Code>
+      <Code>6501,6532</Code>
       <Category>Application</Category>
       <Origin>Exchange</Origin>
       <Description>Carries a general message broadcast to the trading terminals</Description>
@@ -94,15 +96,16 @@
       </Fields>
     </Message>
 
-    <!-- Security Master Change Message -->
+    <!-- Security Master Change Message. Also BCAST_SEC_MSTR_CHNG_PERIODIC 7340, sent periodically
+         for the securities changed during the day in MS_SECURITY_UPDATE_INFO (p160-161) -->
     <Message>
       <Name>Security Master Change Message</Name>
       <Dependency>Transaction Code</Dependency>
       <Branch>Message Payload</Branch>
-      <Code>7305</Code>
+      <Code>7305,7340</Code>
       <Category>Application</Category>
       <Origin>Exchange</Origin>
-      <Description>Broadcasts a change to the security master</Description>
+      <Description>Broadcasts a change to the security master, and periodically the securities changed during the day</Description>
       <Fields>
         <Field>
           <Name>Token</Name>
@@ -398,6 +401,7 @@
           <Name>InstrumentUpdateTime</Name>
           <Type>LONG</Type>
           <Size>4</Size>
+          <Format>Seconds</Format>
           <Description>Time the record was last updated</Description>
         </Field>
         <Field>
@@ -452,15 +456,16 @@
       </Fields>
     </Message>
 
-    <!-- Security Status Change Message -->
+    <!-- Security Status Change Message: MS_SECURITY_STATUS_UPDATE_INFO (Table 66, p163), which
+         names BCAST_STOCK_STATUS_CHG 7320 and BCAST_STOCK_STATUS_CHG_PREOPEN 7210 -->
     <Message>
       <Name>Security Status Change Message</Name>
       <Dependency>Transaction Code</Dependency>
       <Branch>Message Payload</Branch>
-      <Code>7320</Code>
+      <Code>7320,7210</Code>
       <Category>Application</Category>
       <Origin>Exchange</Origin>
-      <Description>Broadcasts the status of securities across markets</Description>
+      <Description>Broadcasts the status of securities across markets, and in pre open</Description>
       <Fields>
         <Field>
           <Name>NumberOfRecords</Name>
@@ -782,6 +787,7 @@
           <Name>LastActiveTime</Name>
           <Type>LONG</Type>
           <Size>4</Size>
+          <Format>Seconds</Format>
           <Description>Time the spread was last active</Description>
         </Field>
         <Field>
@@ -842,6 +848,7 @@
           <Name>LastUpdateTime</Name>
           <Type>LONG</Type>
           <Size>4</Size>
+          <Format>Seconds</Format>
           <Description>Time the record was last updated</Description>
         </Field>
       </Fields>
@@ -885,6 +892,7 @@
           <Name>LastActiveTime</Name>
           <Type>LONG</Type>
           <Size>4</Size>
+          <Format>Seconds</Format>
           <Description>Time the spread was last active</Description>
         </Field>
         <Field>
@@ -945,6 +953,7 @@
           <Name>LastUpdateTime</Name>
           <Type>LONG</Type>
           <Size>4</Size>
+          <Format>Seconds</Format>
           <Description>Time the record was last updated</Description>
         </Field>
       </Fields>
@@ -1032,7 +1041,10 @@
       </Fields>
     </Message>
 
-    <!-- Turnover Exceeded Message -->
+    <!-- Turnover Exceeded Message: MS_BROADCAST_LIMIT_EXCEEDED (Table 69, p164), 98 bytes, under
+         BCAST_TURNOVER_EXCEEDED 9010 and BROADCAST_BROKER_REACTIVATED 9011, as the appendix's List of
+         Transaction Codes pairs them. Table 70 (MS_BCAST_VCT_MSGS) is headed with the same two codes, a
+         slip its own descriptions contradict: they name the market status codes (Market Status Message) -->
     <Message>
       <Name>Turnover Exceeded Message</Name>
       <Dependency>Transaction Code</Dependency>
@@ -1040,13 +1052,288 @@
       <Code>9010,9011</Code>
       <Category>Application</Category>
       <Origin>Exchange</Origin>
-      <Description>Broadcast when a broker's turnover limit is exceeded or the broker is reactivated. Message Length selects the layout</Description>
+      <Description>Broadcast when a broker's turnover limit is exceeded or the broker is reactivated</Description>
       <Fields>
         <Field>
-          <Name>Turnover Body</Name>
+          <Name>Turnover Limit Exceeded Body</Name>
           <Type>STRUCT</Type>
-          <Size>0</Size>
-          <Description>Record body selected by Message Length</Description>
+          <Size>58</Size>
+          <Description>Broker and trade that breached the limit, or the broker reactivated</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Market Status Message: MS_BCAST_VCT_MSGS (Table 70, p166-167). Its descriptions name BC_OPEN_MSG
+         6511, BC_CLOSE_MSG 6521, BC_POSTCLOSE_MSG 6522, BC_PRE_OR_POST_DAY_MSG 6531 and BC_PRE_OPEN_ENDED
+         6571, and the appendix's List of Transaction Codes pairs 6511, 6521, 6531 and 6571 with it at 320
+         bytes. The table heads itself with 9010 and 9011, a slip (Turnover Exceeded Message) -->
+    <Message>
+      <Name>Market Status Message</Name>
+      <Dependency>Transaction Code</Dependency>
+      <Branch>Message Payload</Branch>
+      <Code>6511,6521,6522,6531,6571</Code>
+      <Category>Application</Category>
+      <Origin>Exchange</Origin>
+      <Description>Broadcast when a market opens, closes, enters post close, pre opens or ends pre open. Transaction Code names which</Description>
+      <Fields>
+        <Field>
+          <Name>Market Status Body</Name>
+          <Type>STRUCT</Type>
+          <Size>279</Size>
+          <Description>Market status change and its broadcast message</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Circuit Check Message: Broadcast Circuit Check (p186-187) is BCAST_HEADER alone, under
+         BCAST_CIRCUIT_MSG 6541, which the appendix lists as BC_CIRCUIT_CHECK at 40 bytes -->
+    <Message>
+      <Name>Circuit Check Message</Name>
+      <Dependency>Transaction Code</Dependency>
+      <Branch>Message Payload</Branch>
+      <Code>6541</Code>
+      <Category>Application</Category>
+      <Origin>Exchange</Origin>
+      <Description>Pulse sent when there has been no data on the broadcast circuit for a stipulated period, carrying no body beyond the header</Description>
+      <Fields>
+      </Fields>
+    </Message>
+
+    <!-- Spread Combination Master Change Message: MS_SPD_UPDATE_INFO (Table 34, p105-106), 132 bytes,
+         for an intraday change to the spread combination master, BCAST_SPD_MSTR_CHG 7309, and
+         periodically for the combinations changed during the day, BCAST_SPD_MSTR_CHG_PERIODIC 7341
+         (p107). Its two SEC_INFO are named SecInfo1 and SecInfo2, and are declared under those names -->
+    <Message>
+      <Name>Spread Combination Master Change Message</Name>
+      <Dependency>Transaction Code</Dependency>
+      <Branch>Message Payload</Branch>
+      <Code>7309,7341</Code>
+      <Category>Application</Category>
+      <Origin>Exchange</Origin>
+      <Description>Broadcasts a change to the spread combination master, and periodically the combinations changed during the day</Description>
+      <Fields>
+        <Field>
+          <Name>Token1</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Token number of the first leg</Description>
+        </Field>
+        <Field>
+          <Name>Token2</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Token number of the second leg</Description>
+        </Field>
+        <Field>
+          <Name>SecInfo1</Name>
+          <Type>STRUCT</Type>
+          <Size>30</Size>
+          <Description>Contract of the first leg</Description>
+        </Field>
+        <Field>
+          <Name>SecInfo2</Name>
+          <Type>STRUCT</Type>
+          <Size>30</Size>
+          <Description>Contract of the second leg</Description>
+        </Field>
+        <Field>
+          <Name>ReferencePrice</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Settlement price of the first leg, the base of the price difference ranges</Description>
+        </Field>
+        <Field>
+          <Name>DayLowPriceDiffRange</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Day low price difference range</Description>
+        </Field>
+        <Field>
+          <Name>DayHighPriceDiffRange</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Day high price difference range</Description>
+        </Field>
+        <Field>
+          <Name>OpLowPriceDiffRange</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Operating low price difference range</Description>
+        </Field>
+        <Field>
+          <Name>OpHighPriceDiffRange</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Operating high price difference range</Description>
+        </Field>
+        <Field>
+          <Name>ST_SPD_ELIGIBILITY</Name>
+          <Type>BITFIELD</Type>
+          <Size>1</Size>
+          <Description>Whether the combination is allowed to trade</Description>
+        </Field>
+        <Field>
+          <Name>Reserved</Name>
+          <Type>CHAR</Type>
+          <Size>1</Size>
+          <Description>Reserved</Description>
+        </Field>
+        <Field>
+          <Name>DeleteFlag</Name>
+          <Type>CHAR</Type>
+          <Size>1</Size>
+          <Description>Whether the combination is deleted</Description>
+        </Field>
+        <Field>
+          <Name>Reserved</Name>
+          <Type>CHAR</Type>
+          <Size>1</Size>
+          <Description>Reserved</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- System Information Broadcast Message: Change in System Status/ Parameters (p154) sends
+         MS_SYSTEM_INFO_DATA (Table 9, System Information Response in Chapter 3) under
+         BCAST_SYSTEM_INFORMATION_OUT 7206. Declared as the order entry specification declares it
+         (Nse.NseFo.OrderEntry.Nnf Pdf.xml), with its market status structures and enumerations -->
+    <Message>
+      <Name>System Information Broadcast Message</Name>
+      <Dependency>Transaction Code</Dependency>
+      <Branch>Message Payload</Branch>
+      <Code>7206</Code>
+      <Category>Application</Category>
+      <Origin>Exchange</Origin>
+      <Description>Broadcast when a global operating parameter or the status of a market changes</Description>
+      <Fields>
+        <Field>
+          <Name>ST_MARKET_STATUS</Name>
+          <Type>STRUCT</Type>
+          <Size>8</Size>
+          <Description>Status of each market</Description>
+        </Field>
+        <Field>
+          <Name>ST_EX_MARKET_STATUS</Name>
+          <Type>STRUCT</Type>
+          <Size>8</Size>
+          <Description>Status of each market at the exchange end</Description>
+        </Field>
+        <Field>
+          <Name>ST_PL_MARKET_STATUS</Name>
+          <Type>STRUCT</Type>
+          <Size>8</Size>
+          <Description>Status of each market at the previous log on</Description>
+        </Field>
+        <Field>
+          <Name>UpdatePortfolio</Name>
+          <Type>CHAR</Type>
+          <Size>1</Size>
+          <Description>Whether the portfolio is to be updated</Description>
+        </Field>
+        <!-- Not in the document's table, which puts MarketIndex at offset 65 and sums to 105
+             bytes under a stated length of 106. Chapter 2 word aligns every member that is not
+             a character, and a captured response carries the byte here: MarketIndex is at 66 -->
+        <Field>
+          <Name>Reserved</Name>
+          <Type>CHAR</Type>
+          <Size>1</Size>
+          <Description>Word alignment of MarketIndex</Description>
+        </Field>
+        <Field>
+          <Name>MarketIndex</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Current market index</Description>
+        </Field>
+        <Field>
+          <Name>DefaultSettlementPeriod (Normal)</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Default settlement period for the normal market</Description>
+        </Field>
+        <Field>
+          <Name>DefaultSettlementPeriod (Spot)</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Default settlement period for the spot market</Description>
+        </Field>
+        <Field>
+          <Name>DefaultSettlementPeriod (Auction)</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Default settlement period for the auction market</Description>
+        </Field>
+        <Field>
+          <Name>CompetitorPeriod</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Competitor period</Description>
+        </Field>
+        <Field>
+          <Name>SolicitorPeriod</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Solicitor period</Description>
+        </Field>
+        <Field>
+          <Name>WarningPercent</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Warning percentage</Description>
+        </Field>
+        <Field>
+          <Name>VolumeFreezePercent</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Volume freeze percentage</Description>
+        </Field>
+        <Field>
+          <Name>SnapQuoteTime</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Snap quote time</Description>
+        </Field>
+        <Field>
+          <Name>Reserved</Name>
+          <Type>CHAR</Type>
+          <Size>2</Size>
+          <Description>Reserved</Description>
+        </Field>
+        <Field>
+          <Name>BoardLotQuantity</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Regular lot quantity</Description>
+        </Field>
+        <Field>
+          <Name>TickSize</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Tick size</Description>
+        </Field>
+        <Field>
+          <Name>MaximumGtcDays</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Maximum number of days a Gtc order may live</Description>
+        </Field>
+        <Field>
+          <Name>ST_STOCK_ELIGIBLE_INDICATORS</Name>
+          <Type>STRUCT</Type>
+          <Size>2</Size>
+          <Description>Order attributes the security is eligible for</Description>
+        </Field>
+        <Field>
+          <Name>DisclosedQuantityPercentAllowed</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Minimum disclosed quantity percentage allowed</Description>
+        </Field>
+        <Field>
+          <Name>RiskFreeInterestRate</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Risk free interest rate</Description>
         </Field>
       </Fields>
     </Message>
@@ -1304,6 +1591,58 @@
           <Bits>1</Bits>
           <Type>BIT</Type>
           <Description>Minimum fill order</Description>
+        </Field>
+      </Fields>
+    </Bitfield>
+
+    <!-- ST_SPD_ELIGIBILITY (Table 36, p106), printed For Small Endian Machines -->
+    <Bitfield>
+      <Name>ST_SPD_ELIGIBILITY</Name>
+      <Description>Whether the spread combination is allowed to trade</Description>
+      <Fields>
+        <Field>
+          <Name>Reserved 1-7</Name>
+          <Bits>7</Bits>
+          <Type>BIT</Type>
+          <Description>Reserved</Description>
+        </Field>
+        <Field>
+          <Name>Eligibility</Name>
+          <Bits>1</Bits>
+          <Type>BIT</Type>
+          <Description>Combination is allowed to trade</Description>
+        </Field>
+      </Fields>
+    </Bitfield>
+
+    <!-- ST_STOCK_ELIGIBLE_INDICATORS, as the order entry specification declares it -->
+    <Bitfield>
+      <Name>ST_STOCK_ELIGIBLE_INDICATORS</Name>
+      <Description>Order attributes the security is eligible for</Description>
+      <Fields>
+        <Field>
+          <Name>Reserved 1-13</Name>
+          <Bits>13</Bits>
+          <Type>BIT</Type>
+          <Description>Reserved</Description>
+        </Field>
+        <Field>
+          <Name>BooksMerged</Name>
+          <Bits>1</Bits>
+          <Type>BIT</Type>
+          <Description>Whether the books are merged</Description>
+        </Field>
+        <Field>
+          <Name>MinimumFill</Name>
+          <Bits>1</Bits>
+          <Type>BIT</Type>
+          <Description>Eligible for minimum fill orders</Description>
+        </Field>
+        <Field>
+          <Name>Eligible AON</Name>
+          <Bits>1</Bits>
+          <Type>BIT</Type>
+          <Description>Eligible for all or none orders</Description>
         </Field>
       </Fields>
     </Bitfield>
@@ -2737,10 +3076,12 @@
       </Fields>
     </Struct>
 
-    <!-- Turnover Vct Messages Body -->
+    <!-- Market Status Body: MS_BCAST_VCT_MSGS (Table 70, p166-167), which the table's field
+         descriptions call the Market Status structure. Its fields end at 319 of the 320 bytes the
+         table gives; the last byte is not described -->
     <Struct>
-      <Name>Turnover Vct Messages Body</Name>
-      <Description>Broadcast message accompanying a turnover or reactivation event</Description>
+      <Name>Market Status Body</Name>
+      <Description>Market status change, with the broadcast message accompanying it</Description>
       <Fields>
         <Field>
           <Name>Token</Name>
@@ -2777,6 +3118,202 @@
           <Type>CHAR</Type>
           <Size>239</Size>
           <Description>Text of the broadcast message</Description>
+        </Field>
+      </Fields>
+    </Struct>
+
+    <!-- SecInfo1: SEC_INFO (Table 35, p105-106) of the first leg -->
+    <Struct>
+      <Name>SecInfo1</Name>
+      <Description>SEC_INFO of the first leg</Description>
+      <Fields>
+        <Field>
+          <Name>InstrumentName</Name>
+          <Type>CHAR</Type>
+          <Size>6</Size>
+          <Description>Instrument the contract belongs to</Description>
+        </Field>
+        <Field>
+          <Name>Symbol</Name>
+          <Type>CHAR</Type>
+          <Size>10</Size>
+          <Description>Symbol of the underlying</Description>
+        </Field>
+        <Field>
+          <Name>Series</Name>
+          <Type>CHAR</Type>
+          <Size>2</Size>
+          <Description>Series of the security</Description>
+        </Field>
+        <Field>
+          <Name>ExpiryDate</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Format>Seconds</Format>
+          <Description>Date the contract expires</Description>
+        </Field>
+        <Field>
+          <Name>StrikePrice</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Strike price of an option</Description>
+        </Field>
+        <Field>
+          <Name>OptionType</Name>
+          <Type>CHAR</Type>
+          <Size>2</Size>
+          <Description>Whether the option is a call or a put</Description>
+        </Field>
+        <Field>
+          <Name>CALevel</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Corporate action level</Description>
+        </Field>
+      </Fields>
+    </Struct>
+
+    <!-- SecInfo2: SEC_INFO (Table 35, p105-106) of the second leg -->
+    <Struct>
+      <Name>SecInfo2</Name>
+      <Description>SEC_INFO of the second leg</Description>
+      <Fields>
+        <Field>
+          <Name>InstrumentName</Name>
+          <Type>CHAR</Type>
+          <Size>6</Size>
+          <Description>Instrument the contract belongs to</Description>
+        </Field>
+        <Field>
+          <Name>Symbol</Name>
+          <Type>CHAR</Type>
+          <Size>10</Size>
+          <Description>Symbol of the underlying</Description>
+        </Field>
+        <Field>
+          <Name>Series</Name>
+          <Type>CHAR</Type>
+          <Size>2</Size>
+          <Description>Series of the security</Description>
+        </Field>
+        <Field>
+          <Name>ExpiryDate</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Format>Seconds</Format>
+          <Description>Date the contract expires</Description>
+        </Field>
+        <Field>
+          <Name>StrikePrice</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Strike price of an option</Description>
+        </Field>
+        <Field>
+          <Name>OptionType</Name>
+          <Type>CHAR</Type>
+          <Size>2</Size>
+          <Description>Whether the option is a call or a put</Description>
+        </Field>
+        <Field>
+          <Name>CALevel</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Corporate action level</Description>
+        </Field>
+      </Fields>
+    </Struct>
+
+    <!-- ST_MARKET_STATUS, ST_EX_MARKET_STATUS and ST_PL_MARKET_STATUS, as the order entry specification declares them -->
+    <Struct>
+      <Name>ST_MARKET_STATUS</Name>
+      <Description>Status of each market</Description>
+      <Fields>
+        <Field>
+          <Name>Market Status Normal</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Status of the normal market</Description>
+        </Field>
+        <Field>
+          <Name>Market Status Oddlot</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Status of the odd lot market</Description>
+        </Field>
+        <Field>
+          <Name>Market Status Spot</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Status of the spot market</Description>
+        </Field>
+        <Field>
+          <Name>Market Status Auction</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Status of the auction market</Description>
+        </Field>
+      </Fields>
+    </Struct>
+
+    <Struct>
+      <Name>ST_EX_MARKET_STATUS</Name>
+      <Description>Status of each market at the exchange end</Description>
+      <Fields>
+        <Field>
+          <Name>Ex Market Status Normal</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Status of the normal market</Description>
+        </Field>
+        <Field>
+          <Name>Ex Market Status Oddlot</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Status of the odd lot market</Description>
+        </Field>
+        <Field>
+          <Name>Ex Market Status Spot</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Status of the spot market</Description>
+        </Field>
+        <Field>
+          <Name>Ex Market Status Auction</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Status of the auction market</Description>
+        </Field>
+      </Fields>
+    </Struct>
+
+    <Struct>
+      <Name>ST_PL_MARKET_STATUS</Name>
+      <Description>Status of each market at the previous log on</Description>
+      <Fields>
+        <Field>
+          <Name>Pl Market Status Normal</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Status of the normal market</Description>
+        </Field>
+        <Field>
+          <Name>Pl Market Status Oddlot</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Status of the odd lot market</Description>
+        </Field>
+        <Field>
+          <Name>Pl Market Status Spot</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Status of the spot market</Description>
+        </Field>
+        <Field>
+          <Name>Pl Market Status Auction</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Status of the auction market</Description>
         </Field>
       </Fields>
     </Struct>
@@ -3071,6 +3608,319 @@
         <Value>
           <Data>MWL</Data>
           <Name>Market Wide Oi Limit Message</Name>
+        </Value>
+      </Values>
+    </Enum>
+
+    <!-- Market status values, as the order entry specification declares them -->
+    <Enum>
+      <Name>Market Status Normal</Name>
+      <Values>
+        <Value>
+          <Data>0</Data>
+          <Name>PreOpen</Name>
+        </Value>
+        <Value>
+          <Data>1</Data>
+          <Name>Open</Name>
+        </Value>
+        <Value>
+          <Data>2</Data>
+          <Name>Closed</Name>
+        </Value>
+        <Value>
+          <Data>3</Data>
+          <Name>PreOpen Ended</Name>
+        </Value>
+        <Value>
+          <Data>4</Data>
+          <Name>Postclose</Name>
+        </Value>
+      </Values>
+    </Enum>
+
+    <Enum>
+      <Name>Market Status Oddlot</Name>
+      <Values>
+        <Value>
+          <Data>0</Data>
+          <Name>PreOpen</Name>
+        </Value>
+        <Value>
+          <Data>1</Data>
+          <Name>Open</Name>
+        </Value>
+        <Value>
+          <Data>2</Data>
+          <Name>Closed</Name>
+        </Value>
+        <Value>
+          <Data>3</Data>
+          <Name>PreOpen Ended</Name>
+        </Value>
+        <Value>
+          <Data>4</Data>
+          <Name>Postclose</Name>
+        </Value>
+      </Values>
+    </Enum>
+
+    <Enum>
+      <Name>Market Status Spot</Name>
+      <Values>
+        <Value>
+          <Data>0</Data>
+          <Name>PreOpen</Name>
+        </Value>
+        <Value>
+          <Data>1</Data>
+          <Name>Open</Name>
+        </Value>
+        <Value>
+          <Data>2</Data>
+          <Name>Closed</Name>
+        </Value>
+        <Value>
+          <Data>3</Data>
+          <Name>PreOpen Ended</Name>
+        </Value>
+        <Value>
+          <Data>4</Data>
+          <Name>Postclose</Name>
+        </Value>
+      </Values>
+    </Enum>
+
+    <Enum>
+      <Name>Market Status Auction</Name>
+      <Values>
+        <Value>
+          <Data>0</Data>
+          <Name>PreOpen</Name>
+        </Value>
+        <Value>
+          <Data>1</Data>
+          <Name>Open</Name>
+        </Value>
+        <Value>
+          <Data>2</Data>
+          <Name>Closed</Name>
+        </Value>
+        <Value>
+          <Data>3</Data>
+          <Name>PreOpen Ended</Name>
+        </Value>
+        <Value>
+          <Data>4</Data>
+          <Name>Postclose</Name>
+        </Value>
+      </Values>
+    </Enum>
+
+    <Enum>
+      <Name>Ex Market Status Normal</Name>
+      <Values>
+        <Value>
+          <Data>0</Data>
+          <Name>PreOpen</Name>
+        </Value>
+        <Value>
+          <Data>1</Data>
+          <Name>Open</Name>
+        </Value>
+        <Value>
+          <Data>2</Data>
+          <Name>Closed</Name>
+        </Value>
+        <Value>
+          <Data>3</Data>
+          <Name>PreOpen Ended</Name>
+        </Value>
+        <Value>
+          <Data>4</Data>
+          <Name>Postclose</Name>
+        </Value>
+      </Values>
+    </Enum>
+
+    <Enum>
+      <Name>Ex Market Status Oddlot</Name>
+      <Values>
+        <Value>
+          <Data>0</Data>
+          <Name>PreOpen</Name>
+        </Value>
+        <Value>
+          <Data>1</Data>
+          <Name>Open</Name>
+        </Value>
+        <Value>
+          <Data>2</Data>
+          <Name>Closed</Name>
+        </Value>
+        <Value>
+          <Data>3</Data>
+          <Name>PreOpen Ended</Name>
+        </Value>
+        <Value>
+          <Data>4</Data>
+          <Name>Postclose</Name>
+        </Value>
+      </Values>
+    </Enum>
+
+    <Enum>
+      <Name>Ex Market Status Spot</Name>
+      <Values>
+        <Value>
+          <Data>0</Data>
+          <Name>PreOpen</Name>
+        </Value>
+        <Value>
+          <Data>1</Data>
+          <Name>Open</Name>
+        </Value>
+        <Value>
+          <Data>2</Data>
+          <Name>Closed</Name>
+        </Value>
+        <Value>
+          <Data>3</Data>
+          <Name>PreOpen Ended</Name>
+        </Value>
+        <Value>
+          <Data>4</Data>
+          <Name>Postclose</Name>
+        </Value>
+      </Values>
+    </Enum>
+
+    <Enum>
+      <Name>Ex Market Status Auction</Name>
+      <Values>
+        <Value>
+          <Data>0</Data>
+          <Name>PreOpen</Name>
+        </Value>
+        <Value>
+          <Data>1</Data>
+          <Name>Open</Name>
+        </Value>
+        <Value>
+          <Data>2</Data>
+          <Name>Closed</Name>
+        </Value>
+        <Value>
+          <Data>3</Data>
+          <Name>PreOpen Ended</Name>
+        </Value>
+        <Value>
+          <Data>4</Data>
+          <Name>Postclose</Name>
+        </Value>
+      </Values>
+    </Enum>
+
+    <Enum>
+      <Name>Pl Market Status Normal</Name>
+      <Values>
+        <Value>
+          <Data>0</Data>
+          <Name>PreOpen</Name>
+        </Value>
+        <Value>
+          <Data>1</Data>
+          <Name>Open</Name>
+        </Value>
+        <Value>
+          <Data>2</Data>
+          <Name>Closed</Name>
+        </Value>
+        <Value>
+          <Data>3</Data>
+          <Name>PreOpen Ended</Name>
+        </Value>
+        <Value>
+          <Data>4</Data>
+          <Name>Postclose</Name>
+        </Value>
+      </Values>
+    </Enum>
+
+    <Enum>
+      <Name>Pl Market Status Oddlot</Name>
+      <Values>
+        <Value>
+          <Data>0</Data>
+          <Name>PreOpen</Name>
+        </Value>
+        <Value>
+          <Data>1</Data>
+          <Name>Open</Name>
+        </Value>
+        <Value>
+          <Data>2</Data>
+          <Name>Closed</Name>
+        </Value>
+        <Value>
+          <Data>3</Data>
+          <Name>PreOpen Ended</Name>
+        </Value>
+        <Value>
+          <Data>4</Data>
+          <Name>Postclose</Name>
+        </Value>
+      </Values>
+    </Enum>
+
+    <Enum>
+      <Name>Pl Market Status Spot</Name>
+      <Values>
+        <Value>
+          <Data>0</Data>
+          <Name>PreOpen</Name>
+        </Value>
+        <Value>
+          <Data>1</Data>
+          <Name>Open</Name>
+        </Value>
+        <Value>
+          <Data>2</Data>
+          <Name>Closed</Name>
+        </Value>
+        <Value>
+          <Data>3</Data>
+          <Name>PreOpen Ended</Name>
+        </Value>
+        <Value>
+          <Data>4</Data>
+          <Name>Postclose</Name>
+        </Value>
+      </Values>
+    </Enum>
+
+    <Enum>
+      <Name>Pl Market Status Auction</Name>
+      <Values>
+        <Value>
+          <Data>0</Data>
+          <Name>PreOpen</Name>
+        </Value>
+        <Value>
+          <Data>1</Data>
+          <Name>Open</Name>
+        </Value>
+        <Value>
+          <Data>2</Data>
+          <Name>Closed</Name>
+        </Value>
+        <Value>
+          <Data>3</Data>
+          <Name>PreOpen Ended</Name>
+        </Value>
+        <Value>
+          <Data>4</Data>
+          <Name>Postclose</Name>
         </Value>
       </Values>
     </Enum>

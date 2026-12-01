@@ -2760,7 +2760,7 @@
       <Category>Return Administrative Messages</Category>
       <Type>W</Type>
       <Origin>Exchange</Origin>
-      <Description>Participant Input Warning Message (aW). Sent when an inbound quote message would exceed odd-lot price-level limits. Carries the unprocessed price levels as attachments whose form is selected by olAttachmenType (2=Short, 3=Long, 5=ADF MPID). The attached price levels are not enumerated as Pdf.xml groups in this version — extend in a follow-up release when the loader's value-gated Optional rules are wired through Edits.xml.</Description>
+      <Description>Participant Input Warning Message (aW). Sent when an inbound quote message would exceed odd-lot price-level limits. Carries the unprocessed price levels as an array of olAttachmentCount attachments whose form is selected by olAttachmenType (2=Short, 3=Long, 5=ADF MPID).</Description>
       <Fields>
         <Field>
           <Name>orig</Name>
@@ -2810,6 +2810,18 @@
           <Type>short</Type>
           <Size>2</Size>
           <Description>Number of Odd Lot Price Level Attachments that follow</Description>
+        </Field>
+        <Field>
+          <Name>Short Form Return Price Level Attachment</Name>
+          <Type>group</Type>
+        </Field>
+        <Field>
+          <Name>Long Form Return Price Level Attachment</Name>
+          <Type>group</Type>
+        </Field>
+        <Field>
+          <Name>ADF MPID Return Price Level Attachment</Name>
+          <Type>group</Type>
         </Field>
       </Fields>
     </Message>
@@ -3098,6 +3110,96 @@
           <Type>short</Type>
           <Size>2</Size>
           <Description>Odd Lot Size</Description>
+        </Field>
+        <Field>
+          <Name>mpid</Name>
+          <Type>byte[]</Type>
+          <Size>4</Size>
+          <Description>ADF Market Participant Identifier</Description>
+        </Field>
+      </Fields>
+    </Group>
+
+    <!-- Short Form Return Price Level Attachment -->
+    <Group>
+      <Name>Short Form Return Price Level Attachment</Name>
+      <Dependency>olAttachmentCount</Dependency>
+      <Description>Short-form return price level attachment of the Participant Input Warning. Repeats olAttachmentCount times when olAttachmenType selects this form.</Description>
+      <Fields>
+        <Field>
+          <Name>olSide</Name>
+          <Type>byte</Type>
+          <Size>1</Size>
+          <Description>Side</Description>
+        </Field>
+        <Field>
+          <Name>olPrice</Name>
+          <Type>short</Type>
+          <Size>2</Size>
+          <Format>Price</Format>
+          <Description>Odd Lot Price</Description>
+        </Field>
+        <Field>
+          <Name>olSize</Name>
+          <Type>short</Type>
+          <Size>2</Size>
+          <Description>Shares at Odd Lot Price</Description>
+        </Field>
+      </Fields>
+    </Group>
+
+    <!-- Long Form Return Price Level Attachment -->
+    <Group>
+      <Name>Long Form Return Price Level Attachment</Name>
+      <Dependency>olAttachmentCount</Dependency>
+      <Description>Long-form return price level attachment of the Participant Input Warning. Repeats olAttachmentCount times when olAttachmenType selects this form.</Description>
+      <Fields>
+        <Field>
+          <Name>olSide</Name>
+          <Type>byte</Type>
+          <Size>1</Size>
+          <Description>Side</Description>
+        </Field>
+        <Field>
+          <Name>olPrice</Name>
+          <Type>long</Type>
+          <Size>8</Size>
+          <Format>Price</Format>
+          <Description>Odd Lot Price</Description>
+        </Field>
+        <Field>
+          <Name>olSize</Name>
+          <Type>short</Type>
+          <Size>2</Size>
+          <Description>Shares at Odd Lot Price</Description>
+        </Field>
+      </Fields>
+    </Group>
+
+    <!-- ADF MPID Return Price Level Attachment -->
+    <Group>
+      <Name>ADF MPID Return Price Level Attachment</Name>
+      <Dependency>olAttachmentCount</Dependency>
+      <Description>ADF MPID return price level attachment of the Participant Input Warning. Repeats olAttachmentCount times when olAttachmenType selects this form.</Description>
+      <Fields>
+        <Field>
+          <Name>olSide</Name>
+          <Type>byte</Type>
+          <Size>1</Size>
+          <Description>Side</Description>
+        </Field>
+        <Field>
+          <Name>olPrice</Name>
+          <Type>long</Type>
+          <Size>8</Size>
+          <Format>Price</Format>
+          <Description>Odd Lot Price</Description>
+        </Field>
+        <Field>
+          <Name>olSize</Name>
+          <Type>short</Type>
+          <Size>2</Size>
+          <Description>Shares at Odd Lot Price</Description>
         </Field>
         <Field>
           <Name>mpid</Name>
@@ -3760,6 +3862,179 @@
         <Value>
           <Data>"N"</Data>
           <Name>No syntax violation</Name>
+        </Value>
+      </Values>
+    </Enum>
+
+    <!-- reason -->
+    <Enum>
+      <Name>reason</Name>
+      <Values>
+        <Value>
+          <Data>"T1"</Data>
+          <Name>Halt News Pending</Name>
+        </Value>
+        <Value>
+          <Data>"T2"</Data>
+          <Name>Halt News Dissemination</Name>
+        </Value>
+        <Value>
+          <Data>"T5"</Data>
+          <Name>Single Stock Trading Pause In Affect</Name>
+        </Value>
+        <Value>
+          <Data>"T6"</Data>
+          <Name>Regulatory Halt Extraordinary Market Activity</Name>
+        </Value>
+        <Value>
+          <Data>"T8"</Data>
+          <Name>Halt ETF</Name>
+        </Value>
+        <Value>
+          <Data>"T12"</Data>
+          <Name>Trading Halted; For information requested by NASDAQ</Name>
+        </Value>
+        <Value>
+          <Data>"H4"</Data>
+          <Name>Halt Non-Compliance</Name>
+        </Value>
+        <Value>
+          <Data>"H9"</Data>
+          <Name>Halt Filings Not Current</Name>
+        </Value>
+        <Value>
+          <Data>"H10"</Data>
+          <Name>Halt SEC Trading Suspension</Name>
+        </Value>
+        <Value>
+          <Data>"H11"</Data>
+          <Name>Halt Regulatory Concern</Name>
+        </Value>
+        <Value>
+          <Data>"O1"</Data>
+          <Name>Operations Halt, Contact Market Operations</Name>
+        </Value>
+        <Value>
+          <Data>"IPO1"</Data>
+          <Name>IPO Issue not yet Trading</Name>
+        </Value>
+        <Value>
+          <Data>"M1"</Data>
+          <Name>Corporate Action</Name>
+        </Value>
+        <Value>
+          <Data>"M2"</Data>
+          <Name>Quotation Not Available</Name>
+        </Value>
+        <Value>
+          <Data>"LUDP"</Data>
+          <Name>Volatility Trading Pause</Name>
+        </Value>
+        <Value>
+          <Data>"LUDS"</Data>
+          <Name>Volatility Trading Pause – Straddle Condition</Name>
+        </Value>
+        <Value>
+          <Data>"MWC1"</Data>
+          <Name>Market Wide Circuit Breaker Halt – Level 1</Name>
+        </Value>
+        <Value>
+          <Data>"MWC2"</Data>
+          <Name>Market Wide Circuit Breaker Halt – Level 2</Name>
+        </Value>
+        <Value>
+          <Data>"MWC3"</Data>
+          <Name>Market Wide Circuit Breaker Halt – Level 3</Name>
+        </Value>
+        <Value>
+          <Data>"MWC0"</Data>
+          <Name>Market Wide Circuit Breaker Halt – Carry over from previous day</Name>
+        </Value>
+        <Value>
+          <Data>"T3"</Data>
+          <Name>News and Resumption Times</Name>
+        </Value>
+        <Value>
+          <Data>"T7"</Data>
+          <Name>Single Stock Trading Pause/Quotation-Only Period</Name>
+        </Value>
+        <Value>
+          <Data>"R4"</Data>
+          <Name>Qualifications Issues Reviewed/Resolved; Quotations/Trading to Resume</Name>
+        </Value>
+        <Value>
+          <Data>"R9"</Data>
+          <Name>Filing Requirements Satisfied/Resolved; Quotations/Trading To Resume</Name>
+        </Value>
+        <Value>
+          <Data>"C3"</Data>
+          <Name>Issuer News Not Forthcoming; Quotations/Trading To Resume</Name>
+        </Value>
+        <Value>
+          <Data>"C4"</Data>
+          <Name>Qualifications Halt ended; maint. Req. met; Resume</Name>
+        </Value>
+        <Value>
+          <Data>"C9"</Data>
+          <Name>Qualifications Halt Concluded; Filings Met; Quotes/Trades To Resume</Name>
+        </Value>
+        <Value>
+          <Data>"C11"</Data>
+          <Name>Trade Halt Concluded By Other Regulatory Auth,; Quotes/Trades Resume</Name>
+        </Value>
+        <Value>
+          <Data>"R1"</Data>
+          <Name>New Issue Available</Name>
+        </Value>
+        <Value>
+          <Data>"R2"</Data>
+          <Name>Issue Available</Name>
+        </Value>
+        <Value>
+          <Data>"IPOQ"</Data>
+          <Name>IPO security released for quotation</Name>
+        </Value>
+        <Value>
+          <Data>"IPOE"</Data>
+          <Name>IPO security – positioning window extension</Name>
+        </Value>
+        <Value>
+          <Data>"MWCQ"</Data>
+          <Name>Market Wide Circuit Breaker Resumption</Name>
+        </Value>
+      </Values>
+    </Enum>
+
+    <!-- olAttachmenType -->
+    <Enum>
+      <Name>olAttachmenType</Name>
+      <Values>
+        <Value>
+          <Data>"2"</Data>
+          <Name>Short-form odd lot price level(s) attached</Name>
+        </Value>
+        <Value>
+          <Data>"3"</Data>
+          <Name>Long-form odd lot price level(s) attached</Name>
+        </Value>
+        <Value>
+          <Data>"5"</Data>
+          <Name>ADF MPID odd lot price level(s) attached</Name>
+        </Value>
+      </Values>
+    </Enum>
+
+    <!-- olSide -->
+    <Enum>
+      <Name>olSide</Name>
+      <Values>
+        <Value>
+          <Data>"B"</Data>
+          <Name>Represents an update for the Bid Side</Name>
+        </Value>
+        <Value>
+          <Data>"A"</Data>
+          <Name>Represents an update for the Ask Side</Name>
         </Value>
       </Values>
     </Enum>
