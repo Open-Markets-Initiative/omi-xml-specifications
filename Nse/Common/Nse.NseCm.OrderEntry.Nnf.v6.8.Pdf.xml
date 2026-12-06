@@ -3112,6 +3112,117 @@
       </Fields>
     </Message>
 
+    <!-- Sign Off Request Message: MESSAGE HEADER, Logoff Request (p46) -->
+    <Message>
+      <Name>Sign Off Request Message</Name>
+      <Dependency>Transaction Code</Dependency>
+      <Branch>Client Message Payload</Branch>
+      <Code>2320</Code>
+      <Category>Application</Category>
+      <Origin>Firm</Origin>
+      <Description>Carries the message header and no body: SIGN_OFF_REQUEST_IN</Description>
+      <Fields>
+      </Fields>
+    </Message>
+
+    <!-- Contingency Broadcast Message: MS_BCAST_CONT_MESSAGE, Exception Handling (p173) -->
+    <Message>
+      <Name>Contingency Broadcast Message</Name>
+      <Dependency>Transaction Code</Dependency>
+      <Branch>Server Message Payload</Branch>
+      <Code>5294</Code>
+      <Category>Application</Category>
+      <Origin>Exchange</Origin>
+      <Description>Signals the start or end of an outage on one or all matching engine streams</Description>
+      <Fields>
+        <Field>
+          <Name>StreamNumber</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Impacted stream number, or 0 when all streams are impacted</Description>
+        </Field>
+        <Field>
+          <Name>Status</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Whether the outage is starting or ending</Description>
+        </Field>
+        <Field>
+          <Name>Reserved</Name>
+          <Type>CHAR</Type>
+          <Size>200</Size>
+          <Description>Reserved for future use</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Chapter 6, Bhav Copy (p82-88), is struck through in this version and its revision history
+         reads "Discontinuation of Bhavcopy broadcast" (6.7). Its structures are kept as printed, as
+         the Futures and Options specification keeps the bhavcopy structures it struck through.
+         One transaction code carries a header, records and a trailer; the message type at offset
+         40 selects which. Tables 25 and 26 name it MessageType and Tables 24 and 27 MsgType. -->
+
+    <!-- Market Statistics Report Message: MS_RP_HDR, REPORT MARKET STATISTICS and REPORT TRAILER, Tables 24 to 26 (p83-86) -->
+    <Message>
+      <Name>Market Statistics Report Message</Name>
+      <Dependency>Transaction Code</Dependency>
+      <Branch>Server Message Payload</Branch>
+      <Code>18201</Code>
+      <Category>Application</Category>
+      <Origin>Exchange</Origin>
+      <Description>Security bhav copy header, market statistics records or trailer</Description>
+      <Fields>
+        <Field>
+          <Name>MessageType</Name>
+          <Type>CHAR</Type>
+          <Size>1</Size>
+          <Description>Selects the header, report data or trailer record</Description>
+        </Field>
+        <Field>
+          <Name>Report Body</Name>
+          <Type>STRUCT</Type>
+          <Size>0</Size>
+          <Description>Record body selected by MessageType</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Market Index Report Message: MS_RP_MARKET_INDEX, Table 27 (p87), with the header and trailer of the security bhav copy -->
+    <Message>
+      <Name>Market Index Report Message</Name>
+      <Dependency>Transaction Code</Dependency>
+      <Branch>Server Message Payload</Branch>
+      <Code>1836</Code>
+      <Category>Application</Category>
+      <Origin>Exchange</Origin>
+      <Description>Index bhav copy header, index records or trailer</Description>
+      <Fields>
+        <Field>
+          <Name>MsgType</Name>
+          <Type>CHAR</Type>
+          <Size>1</Size>
+          <Description>Selects the header, index report or trailer record</Description>
+        </Field>
+        <Field>
+          <Name>Index Report Body</Name>
+          <Type>STRUCT</Type>
+          <Size>0</Size>
+          <Description>Record body selected by MsgType</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Heartbeat Message: HEARTBEAT, Heartbeat exchange (p170) -->
+    <Message>
+      <Name>Heartbeat Message</Name>
+      <Dependency>Transaction Code</Dependency>
+      <Branch>Client Message Payload</Branch>
+      <Code>23506</Code>
+      <Category>Application</Category>
+      <Origin>Firm</Origin>
+      <Description>Keeps the interactive connection alive, carrying only the message header</Description>
+    </Message>
+
   </Messages>
 
   <Structs>
@@ -3416,6 +3527,270 @@
           <Type>CHAR</Type>
           <Size>1</Size>
           <Description>Reserved</Description>
+        </Field>
+      </Fields>
+    </Struct>
+
+    <!-- Report Header Body: MS_RP_HDR after MsgType, Table 24 (p83) -->
+    <Struct>
+      <Name>Report Header Body</Name>
+      <Description>Bhav copy report header</Description>
+      <Fields>
+        <Field>
+          <Name>ReportDate</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Report date</Description>
+        </Field>
+        <Field>
+          <Name>UserType</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Type of user, set to -1</Description>
+        </Field>
+        <Field>
+          <Name>BrokerId</Name>
+          <Type>CHAR</Type>
+          <Size>5</Size>
+          <Description>Trading Member ID, set to blanks</Description>
+        </Field>
+        <Field>
+          <Name>BrokerName</Name>
+          <Type>CHAR</Type>
+          <Size>25</Size>
+          <Description>Name of the broker, set to blanks</Description>
+        </Field>
+        <Field>
+          <Name>TraderNumber</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Trader or user ID, set to zero</Description>
+        </Field>
+        <Field>
+          <Name>TraderName</Name>
+          <Type>CHAR</Type>
+          <Size>26</Size>
+          <Description>Name of the trader, set to blanks</Description>
+        </Field>
+      </Fields>
+    </Struct>
+
+    <!-- Report Statistics Body: REPORT MARKET STATISTICS after MessageType, Table 25 (p83-84) -->
+    <Struct>
+      <Name>Report Statistics Body</Name>
+      <Description>Bhav copy market statistics records</Description>
+      <Fields>
+        <Field>
+          <Name>Reserved</Name>
+          <Type>CHAR</Type>
+          <Size>1</Size>
+          <Description>Reserved</Description>
+        </Field>
+        <Field>
+          <Name>NumberOfRecords</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Number of markets for which Market Statistics is being sent</Description>
+        </Field>
+        <Field>
+          <Name>MARKET STATISTICS DATA</Name>
+          <Type>STRUCT</Type>
+          <Size>434</Size>
+          <Description>Market statistics records, at most 7 in a packet</Description>
+        </Field>
+      </Fields>
+    </Struct>
+
+    <!-- MARKET STATISTICS DATA: MARKET STATISTICS DATA, Table 25.1 (p84) -->
+    <Struct>
+      <Name>MARKET STATISTICS DATA</Name>
+      <Description>Structure of 62 bytes</Description>
+      <Fields>
+        <Field>
+          <Name>SEC_INFO</Name>
+          <Type>STRUCT</Type>
+          <Size>12</Size>
+          <Description>Symbol and series of the security</Description>
+        </Field>
+        <Field>
+          <Name>MarketType</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Market type</Description>
+        </Field>
+        <Field>
+          <Name>OpenPrice</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Open price of a security</Description>
+        </Field>
+        <Field>
+          <Name>HighPrice</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Highest trade price</Description>
+        </Field>
+        <Field>
+          <Name>LowPrice</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Lowest trade price</Description>
+        </Field>
+        <Field>
+          <Name>ClosingPrice</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Closing price of a security</Description>
+        </Field>
+        <Field>
+          <Name>TotalQuantityTraded</Name>
+          <Type>LONG LONG</Type>
+          <Size>8</Size>
+          <Description>Total quantity of the security traded today</Description>
+        </Field>
+        <Field>
+          <Name>TotalValueTraded</Name>
+          <Type>DOUBLE</Type>
+          <Size>8</Size>
+          <Description>Total value of the securities traded</Description>
+        </Field>
+        <Field>
+          <Name>PreviousClosePrice</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Previous day's closing price of the security</Description>
+        </Field>
+        <Field>
+          <Name>FiftyTwoWeekHigh</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Highest trade price in the immediately previous 52 weeks</Description>
+        </Field>
+        <Field>
+          <Name>FiftyTwoWeekLow</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Lowest trade price in the immediately previous 52 weeks</Description>
+        </Field>
+        <Field>
+          <Name>CorporateActionIndicator</Name>
+          <Type>CHAR</Type>
+          <Size>4</Size>
+          <Description>Corporate Action</Description>
+        </Field>
+      </Fields>
+    </Struct>
+
+    <!-- Report Trailer Body: REPORT TRAILER after MessageType, Table 26 (p86) -->
+    <Struct>
+      <Name>Report Trailer Body</Name>
+      <Description>Bhav copy report trailer</Description>
+      <Fields>
+        <Field>
+          <Name>NumberOfRecords</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Number of data packets sent in the bhav copy</Description>
+        </Field>
+        <Field>
+          <Name>Reserved</Name>
+          <Type>CHAR</Type>
+          <Size>1</Size>
+          <Description>Reserved</Description>
+        </Field>
+      </Fields>
+    </Struct>
+
+    <!-- Market Index Body: MS_RP_MARKET_INDEX after MsgType, Table 27 (p87) -->
+    <Struct>
+      <Name>Market Index Body</Name>
+      <Description>Bhav copy index records</Description>
+      <Fields>
+        <Field>
+          <Name>Reserved</Name>
+          <Type>CHAR</Type>
+          <Size>1</Size>
+          <Description>Reserved</Description>
+        </Field>
+        <Field>
+          <Name>NoOfIndexRecs</Name>
+          <Type>SHORT</Type>
+          <Size>2</Size>
+          <Description>Number of index records in the packet</Description>
+        </Field>
+        <Field>
+          <Name>MKT_INDEX</Name>
+          <Type>STRUCT</Type>
+          <Size>420</Size>
+          <Description>Index records, which the document writes as a bracketed seven</Description>
+        </Field>
+      </Fields>
+    </Struct>
+
+    <!-- MKT_INDEX: MKT_INDEX, Table 27.1 (p87-88) -->
+    <Struct>
+      <Name>MKT_INDEX</Name>
+      <Description>Structure of 60 bytes</Description>
+      <Fields>
+        <Field>
+          <Name>IndName</Name>
+          <Type>CHAR</Type>
+          <Size>24</Size>
+          <Description>Name of the index being broadcast</Description>
+        </Field>
+        <Field>
+          <Name>MktIndexPrevClose</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Previous day's closing index</Description>
+        </Field>
+        <Field>
+          <Name>MktIndexOpening</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Today's opening index</Description>
+        </Field>
+        <Field>
+          <Name>MktIndexHigh</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Today's high index</Description>
+        </Field>
+        <Field>
+          <Name>MktIndexLow</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Today's low index</Description>
+        </Field>
+        <Field>
+          <Name>MktIndexClosing</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Today's closing index</Description>
+        </Field>
+        <Field>
+          <Name>MktIndexPercent</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Percent change today</Description>
+        </Field>
+        <Field>
+          <Name>MktIndexYrHi</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>52-week high index</Description>
+        </Field>
+        <Field>
+          <Name>MktIndexYrLo</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>52-week low index</Description>
+        </Field>
+        <Field>
+          <Name>MktIndexStart</Name>
+          <Type>LONG</Type>
+          <Size>4</Size>
+          <Description>Index start value</Description>
         </Field>
       </Fields>
     </Struct>
@@ -3976,6 +4351,55 @@
           <Data>8</Data>
           <Name>Activity Batch Order Cancel</Name>
           <Description>All untraded day orders are cancelled at the end of the day, with the good till cancelled and good till date orders due for cancellation</Description>
+        </Value>
+      </Values>
+    </Enum>
+
+    <!-- MessageType: REPORT MARKET STATISTICS and REPORT TRAILER, Tables 24 to 26 (p83-86) -->
+    <Enum>
+      <Name>MessageType</Name>
+      <Values>
+        <Value>
+          <Data>H</Data>
+          <Name>Header</Name>
+          <Description>Header of report on market statistics</Description>
+        </Value>
+        <Value>
+          <Data>R</Data>
+          <Name>Report Data</Name>
+          <Description>Report on market statistics</Description>
+        </Value>
+        <Value>
+          <Data>D</Data>
+          <Name>Data</Name>
+          <Description>Data for depository securities begins</Description>
+        </Value>
+        <Value>
+          <Data>T</Data>
+          <Name>Trailer</Name>
+          <Description>Trailer record</Description>
+        </Value>
+      </Values>
+    </Enum>
+
+    <!-- MsgType: MS_RP_MARKET_INDEX, Table 27 (p87-88) -->
+    <Enum>
+      <Name>MsgType</Name>
+      <Values>
+        <Value>
+          <Data>H</Data>
+          <Name>Header</Name>
+          <Description>Header of report on market statistics</Description>
+        </Value>
+        <Value>
+          <Data>R</Data>
+          <Name>Report</Name>
+          <Description>Report for index data</Description>
+        </Value>
+        <Value>
+          <Data>T</Data>
+          <Name>Trailer</Name>
+          <Description>Trailer record</Description>
         </Value>
       </Values>
     </Enum>

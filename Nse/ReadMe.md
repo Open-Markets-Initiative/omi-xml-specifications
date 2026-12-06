@@ -58,6 +58,10 @@
 | NseCom | Snapshot | Tbt | 6.9 | [files](Nse.NseCom.Snapshot.Tbt.v6.9/) |
 | NseCom | Snapshot | Tbt | 7.0 | [files](Nse.NseCom.Snapshot.Tbt.v7.0/) |
 | NseCom | Snapshot | Tbt | 7.1 | [files](Nse.NseCom.Snapshot.Tbt.v7.1/) |
+| NseEgr | Broadcast | NnfBcast | 1.3 | [files](Nse.NseEgr.Broadcast.NnfBcast.v1.3/) |
+| NseEgr | OrderEntry | Nnf | 1.3 | [files](Nse.NseEgr.OrderEntry.Nnf.v1.3/) |
+| NseEgr | OrderEntry | NnfDirect | 1.3 | [files](Nse.NseEgr.OrderEntry.NnfDirect.v1.3/) |
+| NseEgr | OrderEntry | NnfTrimmed | 1.3 | [files](Nse.NseEgr.OrderEntry.NnfTrimmed.v1.3/) |
 | NseFo | Broadcast | NnfBcast | 9.50 | [files](Nse.NseFo.Broadcast.NnfBcast.v9.50/) |
 | NseFo | Broadcast | NnfBcast | 9.51 | [files](Nse.NseFo.Broadcast.NnfBcast.v9.51/) |
 | NseFo | DropCopy | NnfDc | 3.0 | [files](Nse.NseFo.DropCopy.NnfDc.v3.0/) |
