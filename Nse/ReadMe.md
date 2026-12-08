@@ -72,6 +72,7 @@
 | NseFo | OrderEntry | Nnf | 9.50 | [files](Nse.NseFo.OrderEntry.Nnf.v9.50/) |
 | NseFo | OrderEntry | Nnf | 9.51 | [files](Nse.NseFo.OrderEntry.Nnf.v9.51/) |
 | NseFo | OrderEntry | NnfDirect | 9.50 | [files](Nse.NseFo.OrderEntry.NnfDirect.v9.50/) |
+| NseFo | OrderEntry | NnfDirect | 9.50.Basic | [files](Nse.NseFo.OrderEntry.NnfDirect.v9.50.Basic/) |
 | NseFo | OrderEntry | NnfDirect | 9.51 | [files](Nse.NseFo.OrderEntry.NnfDirect.v9.51/) |
 | NseFo | OrderEntry | NnfTrimmed | 9.50 | [files](Nse.NseFo.OrderEntry.NnfTrimmed.v9.50/) |
 | NseFo | OrderEntry | NnfTrimmed | 9.51 | [files](Nse.NseFo.OrderEntry.NnfTrimmed.v9.51/) |
