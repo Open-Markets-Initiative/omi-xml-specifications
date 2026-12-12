@@ -163,6 +163,7 @@
 | PearlEquities | OrderEntry | Fix | 2.6 | [files](Miax.PearlEquities.OrderEntry.Fix.v2.6/) |
 | PearlEquities | OrderEntry | Fix | 2.6.a | [files](Miax.PearlEquities.OrderEntry.Fix.v2.6.a/) |
 | PearlEquities | OrderEntry | Fix | 2.6.b | [files](Miax.PearlEquities.OrderEntry.Fix.v2.6.b/) |
+| PearlEquities | OrderEntry | Fix | 2.6.c | [files](Miax.PearlEquities.OrderEntry.Fix.v2.6.c/) |
 | PearlEquities | TopOfMarket | Mach | 1.1.a | [files](Miax.PearlEquities.TopOfMarket.Mach.v1.1.a/) |
 | PearlEquities | TopOfMarket | Mach | 1.1.b | [files](Miax.PearlEquities.TopOfMarket.Mach.v1.1.b/) |
 | PearlEquities | TopOfMarket | Mach | 1.1.c | [files](Miax.PearlEquities.TopOfMarket.Mach.v1.1.c/) |
