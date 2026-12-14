@@ -1,0 +1,2852 @@
+<OmiFixPdf>
+
+  <Header>
+    <Fields>
+      <Field>
+        <Tag>8</Tag>
+        <Name>BeginString</Name>
+        <Required>Y</Required>
+        <Type>String</Type>
+        <Size>7</Size>
+        <Fixed>Y</Fixed>
+        <Description>Identifies beginning of new message and protocol version. Always unencrypted, must be first field in message.</Description>
+      </Field>
+      <Field>
+        <Tag>9</Tag>
+        <Name>BodyLength</Name>
+        <Required>Y</Required>
+        <Type>Length</Type>
+        <Fixed>Y</Fixed>
+        <Description>Message length, in bytes, forward to the CheckSum field. Always unencrypted, must be second field in message.</Description>
+      </Field>
+      <Field>
+        <Tag>35</Tag>
+        <Name>MsgType</Name>
+        <Required>Y</Required>
+        <Type>String</Type>
+        <Size>10</Size>
+        <Fixed>Y</Fixed>
+        <Description>Defines message type. Always unencrypted, must be third field in message.</Description>
+      </Field>
+      <Field>
+        <Tag>49</Tag>
+        <Name>SenderCompID</Name>
+        <Required>Y</Required>
+        <Type>String</Type>
+        <Size>12</Size>
+        <Description>Assigned value used to identify firm sending message. Sent to MOEX it contains the USERID assigned to a trader by MOEX; sent from MOEX it contains the MOEX server identifier.</Description>
+      </Field>
+      <Field>
+        <Tag>56</Tag>
+        <Name>TargetCompID</Name>
+        <Required>Y</Required>
+        <Type>String</Type>
+        <Description>Assigned value used to identify receiving firm. Sent from MOEX it contains the USERID assigned to a trader by MOEX; sent to MOEX it contains the MOEX server identifier.</Description>
+      </Field>
+      <Field>
+        <Tag>34</Tag>
+        <Name>MsgSeqNum</Name>
+        <Required>Y</Required>
+        <Type>SeqNum</Type>
+        <Description>Integer message sequence number.</Description>
+      </Field>
+      <Field>
+        <Tag>43</Tag>
+        <Name>PossDupFlag</Name>
+        <Required>N</Required>
+        <Type>Boolean</Type>
+        <Description>Indicates possible retransmission of message with this sequence number. Required for retransmitted messages.</Description>
+      </Field>
+      <Field>
+        <Tag>97</Tag>
+        <Name>PossResend</Name>
+        <Required>N</Required>
+        <Type>Boolean</Type>
+        <Description>Indicates that message may contain information that has been sent under another sequence number.</Description>
+      </Field>
+      <Field>
+        <Tag>52</Tag>
+        <Name>SendingTime</Name>
+        <Required>Y</Required>
+        <Type>UTCTimestamp</Type>
+        <Description>Time of message transmission (expressed in UTC). Field format for server-initiated messages is YYYYMMDD-HH:MM:SS.sssssssss; client initiated messages may use any timestamp precision.</Description>
+      </Field>
+      <Field>
+        <Tag>122</Tag>
+        <Name>OrigSendingTime</Name>
+        <Required>N</Required>
+        <Type>UTCTimestamp</Type>
+        <Description>Original time of message transmission when transmitting messages as the result of resend request (expressed in UTC). Field format for server initiated messages is YYYYMMDD-HH:MM:SS.sssssssss.</Description>
+      </Field>
+    </Fields>
+  </Header>
+
+  <Trailer>
+    <Fields>
+      <Field>
+        <Tag>10</Tag>
+        <Name>CheckSum</Name>
+        <Required>Y</Required>
+        <Type>String</Type>
+        <Size>3</Size>
+        <Fixed>Y</Fixed>
+        <Description>Three byte, simple checksum. Always unencrypted, always last field in message.</Description>
+      </Field>
+    </Fields>
+  </Trailer>
+
+  <Messages>
+
+    <!-- Session Messages -->
+
+    <!-- Logon (A) -->
+    <Message>
+      <Name>Logon</Name>
+      <MsgType>A</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>The logon message is used to initiate FIX session and to confirm the establishing of it.</Description>
+      <Fields>
+        <Field>
+          <Tag>98</Tag>
+          <Name>EncryptMethod</Name>
+          <Required>Y</Required>
+          <Type>Int</Type>
+          <Description>Method of encryption. Always unencrypted. Encryption is not supported by MOEX.</Description>
+        </Field>
+        <Field>
+          <Tag>108</Tag>
+          <Name>HeartBtInt</Name>
+          <Required>Y</Required>
+          <Type>Int</Type>
+          <Range>1 to 60</Range>
+          <Description>Heartbeat interval (seconds). Values must fit in limits between 1 and 60; out of range is answered by Logout with a text description of the error.</Description>
+        </Field>
+        <Field>
+          <Tag>141</Tag>
+          <Name>ResetSeqNumFlag</Name>
+          <Required>N</Required>
+          <Type>Boolean</Type>
+          <Description>Indicates if the both sides of the FIX session should reset sequence numbers. Default value: "No"</Description>
+        </Field>
+        <Field>
+          <Tag>554</Tag>
+          <Name>Password</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Size>8</Size>
+          <Description>User password. The maximum length is 8 characters. Required field at MOEX.</Description>
+        </Field>
+        <Field>
+          <Tag>925</Tag>
+          <Name>NewPassword</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Size>8</Size>
+          <Description>The new password for the SenderCompID (49). The maximum length is 8 characters. Available for MFIX Trade service only.</Description>
+        </Field>
+        <Field>
+          <Tag>1409</Tag>
+          <Name>SessionStatus</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Status of the request to change the password. Required if the message is generated by the server.</Description>
+        </Field>
+        <Field>
+          <Tag>6867</Tag>
+          <Name>CancelOnDisconnect</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Cancel on Disconnect (COD) service, if enabled, automatically cancels all active orders in the event of logoff, disconnection on failure, forced disconnection, FIX gateway failure.</Description>
+        </Field>
+        <Field>
+          <Tag>6936</Tag>
+          <Name>LanguageID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Language of Trading System messages.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Logout (5) -->
+    <Message>
+      <Name>Logout</Name>
+      <MsgType>5</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>The logout message initiates or confirms the termination of a FIX session.</Description>
+      <Fields>
+        <Field>
+          <Tag>58</Tag>
+          <Name>Text</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Logout reason.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Heartbeat (0) -->
+    <Message>
+      <Name>Heartbeat</Name>
+      <MsgType>0</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>The Heartbeat monitors the status of the communication link and identifies when the last of a string of messages was not received.</Description>
+      <Fields>
+        <Field>
+          <Tag>112</Tag>
+          <Name>TestReqID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Identifier included in Test Request (1) message to be returned in resulting Heartbeat (0).</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Test Request (1) -->
+    <Message>
+      <Name>TestRequest</Name>
+      <MsgType>1</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>The test request message forces a heartbeat from the opposing application.</Description>
+      <Fields>
+        <Field>
+          <Tag>112</Tag>
+          <Name>TestReqID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Identifier included in Test Request (1) message to be returned in resulting Heartbeat (0).</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Resend Request (2) -->
+    <Message>
+      <Name>ResendRequest</Name>
+      <MsgType>2</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>The resend request is sent by the receiving application to initiate the retransmission of messages. A request for more than 2000 messages is rejected.</Description>
+      <Fields>
+        <Field>
+          <Tag>7</Tag>
+          <Name>BeginSeqNo</Name>
+          <Required>Y</Required>
+          <Type>SeqNum</Type>
+          <Description>Message sequence number of first message in range to be resent.</Description>
+        </Field>
+        <Field>
+          <Tag>16</Tag>
+          <Name>EndSeqNo</Name>
+          <Required>Y</Required>
+          <Type>SeqNum</Type>
+          <Description>Message sequence number of last message in range to be resent. EndSeqNo (16) = '0' requests all messages subsequent to a particular message.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Sequence Reset (4) -->
+    <Message>
+      <Name>SequenceReset</Name>
+      <MsgType>4</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>The Sequence Reset message has two modes: Gap Fill mode and Reset mode.</Description>
+      <Fields>
+        <Field>
+          <Tag>123</Tag>
+          <Name>GapFillFlag</Name>
+          <Required>N</Required>
+          <Type>Boolean</Type>
+          <Description>Indicates that the Sequence Reset (4) message is replacing administrative or application messages which will not be resent.</Description>
+        </Field>
+        <Field>
+          <Tag>36</Tag>
+          <Name>NewSeqNo</Name>
+          <Required>Y</Required>
+          <Type>SeqNum</Type>
+          <Description>New sequence number.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Reject (3) -->
+    <Message>
+      <Name>Reject</Name>
+      <MsgType>3</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>The reject message should be issued when a message is received but cannot be properly processed due to a session-level rule violation.</Description>
+      <Fields>
+        <Field>
+          <Tag>45</Tag>
+          <Name>RefSeqNum</Name>
+          <Required>Y</Required>
+          <Type>SeqNum</Type>
+          <Description>MsgSeqNum (34) of rejected message.</Description>
+        </Field>
+        <Field>
+          <Tag>371</Tag>
+          <Name>RefTagID</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>The tag number of the FIX field being referenced.</Description>
+        </Field>
+        <Field>
+          <Tag>372</Tag>
+          <Name>RefMsgType</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Size>10</Size>
+          <Description>The MsgType (35) of the FIX message being referenced.</Description>
+        </Field>
+        <Field>
+          <Tag>373</Tag>
+          <Name>SessionRejectReason</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Code to identify reason for reject.</Description>
+        </Field>
+        <Field>
+          <Tag>58</Tag>
+          <Name>Text</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Message to explain reason for rejection.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Application Messages -->
+
+    <!-- New Order - Single (D) -->
+    <Message>
+      <Name>NewOrderSingle</Name>
+      <MsgType>D</MsgType>
+      <Category>app</Category>
+      <Origin>Client</Origin>
+      <Description>New Order - Single (D) message is used to submit new order.</Description>
+      <Fields>
+        <Field>
+          <Tag>11</Tag>
+          <Name>ClOrdID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Size>20</Size>
+          <Description>Unique identifier of the order as assigned by institution or by the intermediary with closest association with the investor. Sent in the BROKERREF field of the native MOEX Order message.</Description>
+        </Field>
+        <Component>
+          <Name>Parties</Name>
+          <Required>N</Required>
+        </Component>
+        <Field>
+          <Tag>1</Tag>
+          <Name>Account</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Size>12</Size>
+          <Description>Account mnemonic as agreed between buy and sell sides. Is used to represent trading account.</Description>
+        </Field>
+        <Field>
+          <Tag>111</Tag>
+          <Name>MaxFloor</Name>
+          <Required>N</Required>
+          <Type>Qty</Type>
+          <Description>Maximum quantity in lots within an order to be shown on the exchange floor at any given time (For iceberg orders).</Description>
+        </Field>
+        <Field>
+          <Tag>526</Tag>
+          <Name>SecondaryClOrdID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Size>12</Size>
+          <Description>This field's value is sent to the EXTREF field of native MOEX order message.</Description>
+        </Field>
+        <Group>
+          <Name>NoTradingSessions</Name>
+          <Required>Y</Required>
+        </Group>
+        <Component>
+          <Name>Instrument</Name>
+          <Required>Y</Required>
+        </Component>
+        <Field>
+          <Tag>54</Tag>
+          <Name>Side</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+          <Description>Side of the order.</Description>
+        </Field>
+        <Field>
+          <Tag>60</Tag>
+          <Name>TransactTime</Name>
+          <Required>Y</Required>
+          <Type>UTCTimestamp</Type>
+          <Description>Time this order request was initiated/released by the trader, trading system, or intermediary. Required by FIX protocol but not processed at MOEX.</Description>
+        </Field>
+        <Component>
+          <Name>OrderQtyData</Name>
+          <Required>Y</Required>
+        </Component>
+        <Field>
+          <Tag>40</Tag>
+          <Name>OrdType</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+          <Description>Order type.</Description>
+        </Field>
+        <Field>
+          <Tag>423</Tag>
+          <Name>PriceType</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Code to represent the price type (Used only for Securities market).</Description>
+        </Field>
+        <Field>
+          <Tag>44</Tag>
+          <Name>Price</Name>
+          <Required>C</Required>
+          <Type>Price</Type>
+          <Size>9</Size>
+          <Description>Order price. Expressed in 'per unit of quantity' or 'percentage' (for bonds). Required for limit OrdTypes. Must be zero for market orders at MOEX.</Description>
+        </Field>
+        <Field>
+          <Tag>5202</Tag>
+          <Name>TradeThruTime</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Code to indicate the order 'in closing auction'. Used in Securities market.</Description>
+        </Field>
+        <Field>
+          <Tag>59</Tag>
+          <Name>TimeInForce</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Specifies how long the order remains in effect. Absence of this field is interpreted as DAY.</Description>
+        </Field>
+        <Field>
+          <Tag>168</Tag>
+          <Name>EffectiveTime</Name>
+          <Required>N</Required>
+          <Type>UTCTimestamp</Type>
+          <Description>Time specified on the order at which the order should be considered valid (Used only for Securities market).</Description>
+        </Field>
+        <Field>
+          <Tag>528</Tag>
+          <Name>OrderCapacity</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Designates the capacity of the firm placing the order.</Description>
+        </Field>
+        <Field>
+          <Tag>529</Tag>
+          <Name>OrderRestrictions</Name>
+          <Required>N</Required>
+          <Type>MultipleValueString</Type>
+          <Description>Restrictions associated with an order. Can contain multiple instructions separated by space.</Description>
+        </Field>
+        <Field>
+          <Tag>1090</Tag>
+          <Name>MaxPriceLevels</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Maximum number of price levels to trade through. If not present in the message, the number of price levels is unlimited.</Description>
+        </Field>
+        <Field>
+          <Tag>18180</Tag>
+          <Name>LSecCode</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>basket asset in trading with Clearing Participation Certificates at REPO with CCP boards</Description>
+        </Field>
+        <Field>
+          <Tag>18182</Tag>
+          <Name>LiquidityType</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Only passive quotes are allowed. A quote with a price that crosses existing order or quote will be rejected.</Description>
+        </Field>
+        <Field>
+          <Tag>376</Tag>
+          <Name>ComplianceID</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Indicates the reason of placing or changing order. If this field is not present in NewOrderSingle or OrderCancelReplace messages, then new order will have this field's value ' ' (space).</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Order Cancel Request (F) -->
+    <Message>
+      <Name>OrderCancelRequest</Name>
+      <MsgType>F</MsgType>
+      <Category>app</Category>
+      <Origin>Client</Origin>
+      <Description>Order Cancel Request (F) message is used to cancel the order.</Description>
+      <Fields>
+        <Field>
+          <Tag>41</Tag>
+          <Name>OrigClOrdID</Name>
+          <Required>C</Required>
+          <Type>String</Type>
+          <Size>20</Size>
+          <Description>ClOrdID of the previous non-rejected order (NOT the initial order of the day) when canceling an order. Used only if OrderID is not specified.</Description>
+        </Field>
+        <Field>
+          <Tag>37</Tag>
+          <Name>OrderID</Name>
+          <Required>C</Required>
+          <Type>String</Type>
+          <Size>12</Size>
+          <Description>Unique identifier of most recent order as assigned by MOEX. Conditionally required if OrigClOrdID is not specified. If OrderID is specified then OrigClOrdID is ignored.</Description>
+        </Field>
+        <Field>
+          <Tag>11</Tag>
+          <Name>ClOrdID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Size>20</Size>
+          <Description>Unique ID of cancel request as assigned by the institution. Rejected via Reject (35=3) if it starts with '#'.</Description>
+        </Field>
+        <Field>
+          <Tag>54</Tag>
+          <Name>Side</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+          <Description>Side of the order. Required by FIX specifications, but ignored in processing by MOEX.</Description>
+        </Field>
+        <Field>
+          <Tag>60</Tag>
+          <Name>TransactTime</Name>
+          <Required>Y</Required>
+          <Type>UTCTimestamp</Type>
+          <Description>Time this order request was initiated/released by the trader or trading system. Required by FIX specifications, but ignored in processing by MOEX.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Order Cancel/Replace Request (G) -->
+    <Message>
+      <Name>OrderCancelReplaceRequest</Name>
+      <MsgType>G</MsgType>
+      <Category>app</Category>
+      <Origin>Client</Origin>
+      <Description>Order Cancel/Replace Request (G) message is used to replace the order.</Description>
+      <Fields>
+        <Field>
+          <Tag>11</Tag>
+          <Name>ClOrdID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Size>20</Size>
+          <Description>Unique ID of replace request as assigned by the institution. Rejected via Reject (35=3) if it starts with '#'.</Description>
+        </Field>
+        <Field>
+          <Tag>41</Tag>
+          <Name>OrigClOrdID</Name>
+          <Required>C</Required>
+          <Type>String</Type>
+          <Size>20</Size>
+          <Description>ClOrdID of the previous non-rejected order (NOT the initial order of the day) when replacing an order. Conditionally required if OrderID is not specified.</Description>
+        </Field>
+        <Field>
+          <Tag>37</Tag>
+          <Name>OrderID</Name>
+          <Required>C</Required>
+          <Type>String</Type>
+          <Size>12</Size>
+          <Description>Unique identifier of most recent order as assigned by MOEX. Conditionally required if OrigClOrdID is not specified. If OrderID is specified then OrigClOrdID is ignored.</Description>
+        </Field>
+        <Field>
+          <Tag>1</Tag>
+          <Name>Account</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Size>12</Size>
+          <Description>Must match the Account field value of an order to be amended.</Description>
+        </Field>
+        <Component>
+          <Name>Parties</Name>
+          <Required>N</Required>
+        </Component>
+        <Component>
+          <Name>Instrument</Name>
+          <Required>Y</Required>
+        </Component>
+        <Field>
+          <Tag>44</Tag>
+          <Name>Price</Name>
+          <Required>C</Required>
+          <Type>Price</Type>
+          <Description>Order price. Expressed in 'per unit of quantity' or 'percentage' (for bonds). Required for limit OrdTypes.</Description>
+        </Field>
+        <Field>
+          <Tag>38</Tag>
+          <Name>OrderQty</Name>
+          <Required>Y</Required>
+          <Type>Qty</Type>
+          <Size>10</Size>
+          <Description>Quantity ordered, expressed in number of lots.</Description>
+        </Field>
+        <Field>
+          <Tag>526</Tag>
+          <Name>SecondaryClOrdID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Size>12</Size>
+          <Description>This field's value is sent to the EXTREF field of native MOEX order to be amended.</Description>
+        </Field>
+        <Field>
+          <Tag>9619</Tag>
+          <Name>CancelOrigOnReject</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Size>1</Size>
+          <Description>If the flag not defined, then the default behavior is to not cancel original order.</Description>
+        </Field>
+        <Group>
+          <Name>NoTradingSessions</Name>
+          <Required>Y</Required>
+        </Group>
+        <Field>
+          <Tag>40</Tag>
+          <Name>OrdType</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+          <Description>Type the order for replace. Must match the value of an order to be amended.</Description>
+        </Field>
+        <Field>
+          <Tag>54</Tag>
+          <Name>Side</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+          <Description>Side of the order. Must match the value of an order to be amended.</Description>
+        </Field>
+        <Field>
+          <Tag>60</Tag>
+          <Name>TransactTime</Name>
+          <Required>Y</Required>
+          <Type>UTCTimestamp</Type>
+          <Description>Time this request was initiated/replaced by the trader, trading system, or intermediary. Required by FIX protocol but not processed at MOEX.</Description>
+        </Field>
+        <Field>
+          <Tag>376</Tag>
+          <Name>ComplianceID</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Indicates the reason of placing or changing order. If this field is not present in NewOrderSingle or OrderCancelReplace messages, then new order will have this field's value ' ' (space).</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Order Mass Cancel Request (q) -->
+    <Message>
+      <Name>OrderMassCancelRequest</Name>
+      <MsgType>q</MsgType>
+      <Category>app</Category>
+      <Origin>Client</Origin>
+      <Description>The Order Mass Cancel Request (q) message requests the cancelation of all of the remaining quantity of a group of orders matching criteria specified within the request.</Description>
+      <Fields>
+        <Field>
+          <Tag>11</Tag>
+          <Name>ClOrdID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Unique ID of Order Mass Cancel Request as assigned by the institution.</Description>
+        </Field>
+        <Field>
+          <Tag>530</Tag>
+          <Name>MassCancelRequestType</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+          <Description>Specifies the type of cancellation requested.</Description>
+        </Field>
+        <Field>
+          <Tag>336</Tag>
+          <Name>TradingSessionID</Name>
+          <Required>C*</Required>
+          <Type>String</Type>
+          <Description>Trading Session contains security board in which orders are to be canceled. Required if MassCancelRequestType (530) = '1' (Cancel orders for a security).</Description>
+        </Field>
+        <Component>
+          <Name>Instrument</Name>
+          <Required>C*</Required>
+        </Component>
+        <Field>
+          <Tag>54</Tag>
+          <Name>Side</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Optional qualifier used to indicate the side of the market for which orders are to be canceled. Absence of this field indicates that orders are to be canceled regardless of side.</Description>
+        </Field>
+        <Field>
+          <Tag>60</Tag>
+          <Name>TransactTime</Name>
+          <Required>Y</Required>
+          <Type>UTCTimestamp</Type>
+          <Description>Time this request was initiated/released by the trader or trading system. Required by FIX protocol but not processed at MOEX.</Description>
+        </Field>
+        <Field>
+          <Tag>1</Tag>
+          <Name>Account</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Size>12</Size>
+          <Description>Account mnemonic as agreed between buy and sell sides. It used to indicate the account for which orders are to be canceled.</Description>
+        </Field>
+        <Field>
+          <Tag>526</Tag>
+          <Name>SecondaryClOrdID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>If specified, only orders that have EXTREF field equal to this value will be canceled.</Description>
+        </Field>
+        <Component>
+          <Name>Parties</Name>
+          <Required>N</Required>
+        </Component>
+      </Fields>
+    </Message>
+
+    <!-- Trading Session Status (h) -->
+    <Message>
+      <Name>TradingSessionStatus</Name>
+      <MsgType>h</MsgType>
+      <Category>app</Category>
+      <Origin>Exchange</Origin>
+      <Description>Trading Session Status (h) message is used to represent connection status with appropriate MOEX market.</Description>
+      <Fields>
+        <Field>
+          <Tag>336</Tag>
+          <Name>TradingSessionID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Identifier of trading session, which contains code of super market.</Description>
+        </Field>
+        <Field>
+          <Tag>325</Tag>
+          <Name>UnsolicitedIndicator</Name>
+          <Required>N</Required>
+          <Type>Boolean</Type>
+          <Description>Indicates whether or not message is being sent as a result of a subscription request or not.</Description>
+        </Field>
+        <Field>
+          <Tag>340</Tag>
+          <Name>TradSesStatus</Name>
+          <Required>Y</Required>
+          <Type>Int</Type>
+          <Description>State of the trading session.</Description>
+        </Field>
+        <Field>
+          <Tag>58</Tag>
+          <Name>Text</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Free format text string.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Execution Report (8) -->
+    <Message>
+      <Name>ExecutionReport</Name>
+      <MsgType>8</MsgType>
+      <Category>app</Category>
+      <Origin>Exchange</Origin>
+      <Description>The Execution Report (8) message is used to confirm the receipt of an order, confirm changes to an existing order, relay order status and fill information, reject orders and relay information on pre-matched trades.</Description>
+      <Fields>
+        <Field>
+          <Tag>37</Tag>
+          <Name>OrderID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>OrderID assigned by MOEX. Unique across the given market history.</Description>
+        </Field>
+        <Field>
+          <Tag>526</Tag>
+          <Name>SecondaryClOrdID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>This field's value is sent from the EXTREF field of native MOEX ORDERS table.</Description>
+        </Field>
+        <Field>
+          <Tag>11</Tag>
+          <Name>ClOrdID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Unique identifier for Order within a day for a given SenderCompID as assigned by the buy-side. Contains the BROKERREF field of the MOEX trading system ORDERS table.</Description>
+        </Field>
+        <Field>
+          <Tag>41</Tag>
+          <Name>OrigClOrdID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>ClOrdID (11) of the previous order (NOT the initial order of the day) when canceling or replacing an order.</Description>
+        </Field>
+        <Component>
+          <Name>Parties</Name>
+          <Required>N</Required>
+        </Component>
+        <Field>
+          <Tag>17</Tag>
+          <Name>ExecID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Unique identifier of execution message as assigned by sell-side (broker, exchange, ECN). For trades at MOEX: &lt;MOEX TRADENO&gt;|&lt;B/S direction&gt;|&lt;Trade Time in HHMMSS format at Moscow time&gt;.</Description>
+        </Field>
+        <Field>
+          <Tag>150</Tag>
+          <Name>ExecType</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+          <Description>Describes the purpose of the execution report.</Description>
+        </Field>
+        <Field>
+          <Tag>39</Tag>
+          <Name>OrdStatus</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+          <Description>Describes the current state of a CHAIN of orders, same scope as OrderQty, CumQty, LeavesQty, and AvgPx.</Description>
+        </Field>
+        <Field>
+          <Tag>636</Tag>
+          <Name>WorkingIndicator</Name>
+          <Required>N</Required>
+          <Type>Boolean</Type>
+          <Description>Indicates if the order is currently being worked. Applicable only for OrdStatus = "New".</Description>
+        </Field>
+        <Field>
+          <Tag>18182</Tag>
+          <Name>LiquidityType</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Only passive quotes are allowed. A quote with a price that crosses existing order or quote will be rejected.</Description>
+        </Field>
+        <Field>
+          <Tag>103</Tag>
+          <Name>OrdRejReason</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Code to identify reason for order rejection. Usually is defined for ExecType = '8'.</Description>
+        </Field>
+        <Field>
+          <Tag>378</Tag>
+          <Name>ExecRestatementReason</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Reason of unsolicited cancel.</Description>
+        </Field>
+        <Field>
+          <Tag>1</Tag>
+          <Name>Account</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Account mnemonic as agreed between buy and sell sides. Is used to represent trading account.</Description>
+        </Field>
+        <Field>
+          <Tag>64</Tag>
+          <Name>SettlDate</Name>
+          <Required>N</Required>
+          <Type>LocalMktDate</Type>
+          <Description>Specific date of trade settlement (SettlementDate) in YYYYMMDD format</Description>
+        </Field>
+        <Field>
+          <Tag>5020</Tag>
+          <Name>OptionSettlDate</Name>
+          <Required>N</Required>
+          <Type>LocalMktDate</Type>
+          <Description>Specific date of settlement as assigned to an order (SettlementDate) in YYYYMMDD format. The field is present only for execution reports with a trade.</Description>
+        </Field>
+        <Field>
+          <Tag>5459</Tag>
+          <Name>OptionSettlType</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>MOEX settlement code for a trade</Description>
+        </Field>
+        <Component>
+          <Name>Instrument</Name>
+          <Required>N</Required>
+        </Component>
+        <Field>
+          <Tag>54</Tag>
+          <Name>Side</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Side of order.</Description>
+        </Field>
+        <Component>
+          <Name>OrderQtyData</Name>
+          <Required>N</Required>
+        </Component>
+        <Field>
+          <Tag>40</Tag>
+          <Name>OrdType</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Order type.</Description>
+        </Field>
+        <Field>
+          <Tag>423</Tag>
+          <Name>PriceType</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Code to represent the price type.</Description>
+        </Field>
+        <Field>
+          <Tag>44</Tag>
+          <Name>Price</Name>
+          <Required>C</Required>
+          <Type>Price</Type>
+          <Description>Order price expressed in 'per unit of quantity'. Required if specified on the order.</Description>
+        </Field>
+        <Field>
+          <Tag>59</Tag>
+          <Name>TimeInForce</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Specifies how long the order remains in effect. Absence of this field is interpreted as DAY.</Description>
+        </Field>
+        <Field>
+          <Tag>168</Tag>
+          <Name>EffectiveTime</Name>
+          <Required>N</Required>
+          <Type>UTCTimestamp</Type>
+          <Description>Time specified on the order at which the order should be considered valid (Used only for equities market).</Description>
+        </Field>
+        <Field>
+          <Tag>528</Tag>
+          <Name>OrderCapacity</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Designates the capacity of the firm placing the order.</Description>
+        </Field>
+        <Field>
+          <Tag>529</Tag>
+          <Name>OrderRestrictions</Name>
+          <Required>N</Required>
+          <Type>MultipleValueString</Type>
+          <Description>Restrictions associated with an order. Can contain multiple instructions separated by space.</Description>
+        </Field>
+        <Field>
+          <Tag>32</Tag>
+          <Name>LastQty</Name>
+          <Required>C</Required>
+          <Type>Qty</Type>
+          <Description>Quantity (e.g. shares) bought/sold on this (last) fill. Required if ExecType (150) = Trade.</Description>
+        </Field>
+        <Field>
+          <Tag>31</Tag>
+          <Name>LastPx</Name>
+          <Required>C</Required>
+          <Type>Price</Type>
+          <Description>Price of this (last) fill. Required if ExecType (150) = Trade.</Description>
+        </Field>
+        <Field>
+          <Tag>336</Tag>
+          <Name>TradingSessionID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Identifier for Trading Session is used to represent SECBOARD.</Description>
+        </Field>
+        <Field>
+          <Tag>625</Tag>
+          <Name>TradingSessionSubID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Period of trading session.</Description>
+        </Field>
+        <Field>
+          <Tag>151</Tag>
+          <Name>LeavesQty</Name>
+          <Required>N</Required>
+          <Type>Qty</Type>
+          <Description>Quantity open for further execution (order balance).</Description>
+        </Field>
+        <Field>
+          <Tag>14</Tag>
+          <Name>CumQty</Name>
+          <Required>N</Required>
+          <Type>Qty</Type>
+          <Description>Currently executed lots for chain of orders. This field value does not include quantity of pre-matched trades.</Description>
+        </Field>
+        <Field>
+          <Tag>18181</Tag>
+          <Name>PreMatchedCumQty</Name>
+          <Required>N</Required>
+          <Type>Qty</Type>
+          <Description>Cumulative quantity in pre-matched trades (equities market only)</Description>
+        </Field>
+        <Field>
+          <Tag>6</Tag>
+          <Name>AvgPx</Name>
+          <Required>N</Required>
+          <Type>Price</Type>
+          <Description>Calculated average price of all fills on this order. Always '0' for MOEX.</Description>
+        </Field>
+        <Field>
+          <Tag>60</Tag>
+          <Name>TransactTime</Name>
+          <Required>C*</Required>
+          <Type>UTCTimestamp</Type>
+          <Description>The time at which the Order, Order Cancel, Order Cancel Replace message was registered, or time of trade or unsolicited order modification. Tags 60 and 9412 form a microsecond precision timestamp.</Description>
+        </Field>
+        <Field>
+          <Tag>9412</Tag>
+          <Name>OrigTime</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Indicates microseconds fraction of time at which the Order was registered, replaced, withdrawn, rejected, or time of trade. Should be added to the tag 60 value to enhance its precision.</Description>
+        </Field>
+        <Field>
+          <Tag>6636</Tag>
+          <Name>StipulationValue</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Set to "Y" if Trade occurred for own iceberg-order</Description>
+        </Field>
+        <Field>
+          <Tag>6029</Tag>
+          <Name>CurrencyCode</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Settlement currency code for a trade</Description>
+        </Field>
+        <Field>
+          <Tag>5155</Tag>
+          <Name>InstitutionID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Settlement organization ID. BANKID field in TRADES table of native API</Description>
+        </Field>
+        <Field>
+          <Tag>7695</Tag>
+          <Name>CoverID</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Block collaterals on a special account for REPO trades</Description>
+        </Field>
+        <Field>
+          <Tag>7693</Tag>
+          <Name>ClientAccID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Settlement account/code ID in the settlement house. BANKACCID field in TRADES table of native API.</Description>
+        </Field>
+        <Field>
+          <Tag>9173</Tag>
+          <Name>TradeIssueDate</Name>
+          <Required>N</Required>
+          <Type>LocalMktDate</Type>
+          <Description>Trade date</Description>
+        </Field>
+        <Field>
+          <Tag>9945</Tag>
+          <Name>OrigOrderID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Exchange ID of an order that has been replaced (tag 37 value of Order Cancel Replace request)</Description>
+        </Field>
+        <Field>
+          <Tag>9580</Tag>
+          <Name>ParentID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Indicates the showcase trade number of REPO or currency swap trade for linked spot trades.</Description>
+        </Field>
+        <Component>
+          <Name>CommissionData</Name>
+          <Required>N</Required>
+        </Component>
+        <Component>
+          <Name>YieldData</Name>
+          <Required>N</Required>
+        </Component>
+        <Field>
+          <Tag>381</Tag>
+          <Name>GrossTradeAmt</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Description>Amount of this trade expressed in units of currency.</Description>
+        </Field>
+        <Field>
+          <Tag>159</Tag>
+          <Name>AccruedInterestAmt</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Description>Amount of Accrued Interest for trade (Used only for Equities market).</Description>
+        </Field>
+        <Field>
+          <Tag>119</Tag>
+          <Name>SettlCurrAmt</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Description>Value of trade by face value, expressed in the currency in which the security is nominated (Used only for Equities market).</Description>
+        </Field>
+        <Field>
+          <Tag>58</Tag>
+          <Name>Text</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Free format text string.</Description>
+        </Field>
+        <Group>
+          <Name>NoMiscFees</Name>
+          <Required>N</Required>
+        </Group>
+        <Component>
+          <Name>TrdRegTimestamps</Name>
+          <Required>N</Required>
+        </Component>
+        <Field>
+          <Tag>1090</Tag>
+          <Name>MaxPriceLevels</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Maximum number of price levels to trade through.</Description>
+        </Field>
+        <Field>
+          <Tag>278</Tag>
+          <Name>MDEntryID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>MDEntryID (278) of an order in the FAST udp multicast marketdata Order List Refresh / Snapshot feed.</Description>
+        </Field>
+        <Field>
+          <Tag>84</Tag>
+          <Name>CxlQty</Name>
+          <Required>N</Required>
+          <Type>Qty</Type>
+          <Description>Indicates order canceled quantity in replies to Order Cancel Request.</Description>
+        </Field>
+        <Field>
+          <Tag>851</Tag>
+          <Name>LastLiquidityInd</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Indicator to identify whether this fill was a result of a liquidity provider providing or liquidity taker taking the liquidity. Applicable only for OrdStatus (39) of Partial or Filled.</Description>
+        </Field>
+        <Field>
+          <Tag>5979</Tag>
+          <Name>RequestTime</Name>
+          <Required>N</Required>
+          <Type>UTCTimestamp</Type>
+          <Description>Incoming message receive timestamp per FIX gateway local clock in YYYYMMDD-HH:MM:SS.sssssssss format, in response to incoming messages of types D, G, F, q.</Description>
+        </Field>
+        <Field>
+          <Tag>9947</Tag>
+          <Name>OrdCancelReason</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Order cancellation reason code. See http://ftp.moex.com/pub/ClientsAPI/ASTS/docs/asts_order_cancel_messages.csv</Description>
+        </Field>
+        <Field>
+          <Tag>5800</Tag>
+          <Name>FIFOViolationReason</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Applicable only to FIFO MFIX Trade. Absent when the incoming message was processed in the FIFO queue.</Description>
+        </Field>
+        <Field>
+          <Tag>18180</Tag>
+          <Name>LSecCode</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>basket asset in trading with Clearing Participation Certificates at REPO with CCP boards</Description>
+        </Field>
+        <Field>
+          <Tag>5202</Tag>
+          <Name>TradeThruTime</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Type of activation order's event. Used only for Order in Closing Auction.</Description>
+        </Field>
+        <Field>
+          <Tag>376</Tag>
+          <Name>ComplianceID</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>If this field is not defined in order, then this field value will be ' ' (space)</Description>
+        </Field>
+        <Field>
+          <Tag>10529</Tag>
+          <Name>TradeSessionDate</Name>
+          <Required>N</Required>
+          <Type>LocalMktDate</Type>
+          <Description>Date of trading session where the order or trade was registered. For weekend trading this field contains calendar date of nearest normal session</Description>
+        </Field>
+        <Field>
+          <Tag>18183</Tag>
+          <Name>OrderDate</Name>
+          <Required>N</Required>
+          <Type>LocalMktDate</Type>
+          <Description>Calendar date of order entry</Description>
+        </Field>
+        <Field>
+          <Tag>75</Tag>
+          <Name>TradeDate</Name>
+          <Required>N</Required>
+          <Type>LocalMktDate</Type>
+          <Description>Calendar date of trade</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Order Mass Cancel Report (r) -->
+    <Message>
+      <Name>OrderMassCancelReport</Name>
+      <MsgType>r</MsgType>
+      <Category>app</Category>
+      <Origin>Exchange</Origin>
+      <Description>The Order Mass Cancel Report (r) is used to acknowledge an Order Mass Cancel Request (q) message or reject incorrect ones.</Description>
+      <Fields>
+        <Field>
+          <Tag>11</Tag>
+          <Name>ClOrdID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>ClOrdID provided on the Order Mass Cancel Request (q).</Description>
+        </Field>
+        <Field>
+          <Tag>526</Tag>
+          <Name>SecondaryClOrdID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>This field's value is equal to the value of this tag in the originating Order Mass Cancel Request</Description>
+        </Field>
+        <Field>
+          <Tag>37</Tag>
+          <Name>OrderID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Unique Identifier for the Order Mass Cancel Request assigned by the recipient of the Order Mass Cancel Request</Description>
+        </Field>
+        <Field>
+          <Tag>530</Tag>
+          <Name>MassCancelRequestType</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+          <Description>Order Mass Cancel Request Type accepted by the system</Description>
+        </Field>
+        <Field>
+          <Tag>531</Tag>
+          <Name>MassCancelResponse</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+          <Description>Indicates the action taken by the counterparty order handling system because of the Cancel Request. 0 - Indicates Order Mass Cancel Request was rejected.</Description>
+        </Field>
+        <Field>
+          <Tag>532</Tag>
+          <Name>MassCancelRejectReason</Name>
+          <Required>C</Required>
+          <Type>Int</Type>
+          <Description>Indicates why Order Mass Cancel Request was rejected. Required if MassCancelResponse = 0</Description>
+        </Field>
+        <Field>
+          <Tag>336</Tag>
+          <Name>TradingSessionID</Name>
+          <Required>C*</Required>
+          <Type>String</Type>
+          <Description>Trading Session contains security board in which orders were requested to be canceled. Required if MassCancelRequestType (530) = '1' (Cancel orders for a security).</Description>
+        </Field>
+        <Component>
+          <Name>Instrument</Name>
+          <Required>C*</Required>
+        </Component>
+        <Field>
+          <Tag>54</Tag>
+          <Name>Side</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Optional qualifier used to indicate the order side for which were requested to be cancelled.</Description>
+        </Field>
+        <Field>
+          <Tag>1</Tag>
+          <Name>Account</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Size>12</Size>
+          <Description>Account of which orders were requested to be cancelled.</Description>
+        </Field>
+        <Component>
+          <Name>Parties</Name>
+          <Required>N</Required>
+        </Component>
+        <Field>
+          <Tag>58</Tag>
+          <Name>Text</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Free format text string.</Description>
+        </Field>
+        <Field>
+          <Tag>60</Tag>
+          <Name>TransactTime</Name>
+          <Required>N</Required>
+          <Type>UTCTimestamp</Type>
+          <Description>The time at which the Order Mass Cancel Request was registered</Description>
+        </Field>
+        <Field>
+          <Tag>9412</Tag>
+          <Name>OrigTime</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Indicates microseconds fraction of time at which Order Mass Cancel Request was registered.</Description>
+        </Field>
+        <Field>
+          <Tag>5979</Tag>
+          <Name>RequestTime</Name>
+          <Required>N</Required>
+          <Type>UTCTimestamp</Type>
+          <Description>Incoming message receive timestamp per FIX gateway local clock in YYYYMMDD-HH:MM:SS.sssssssss format, in response to incoming messages of types D, G, F, q.</Description>
+        </Field>
+        <Field>
+          <Tag>5800</Tag>
+          <Name>FIFOViolationReason</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Applicable only to FIFO MFIX Trade. Absent when the incoming message was processed in the FIFO queue.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Order Cancel Reject (9) -->
+    <Message>
+      <Name>OrderCancelReject</Name>
+      <MsgType>9</MsgType>
+      <Category>app</Category>
+      <Origin>Exchange</Origin>
+      <Description>The Order Cancel Reject (9) message is issued by the MFIX Transactional server upon receipt of a cancel request or cancel replace message, which cannot be honored.</Description>
+      <Fields>
+        <Field>
+          <Tag>37</Tag>
+          <Name>OrderID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>OrderID of the order, which cannot be canceled. If CxlRejReason="Unknown order", specify "NONE".</Description>
+        </Field>
+        <Field>
+          <Tag>11</Tag>
+          <Name>ClOrdID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Unique identifier of cancel request.</Description>
+        </Field>
+        <Field>
+          <Tag>41</Tag>
+          <Name>OrigClOrdID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>ClOrdID, which could not be canceled.</Description>
+        </Field>
+        <Field>
+          <Tag>39</Tag>
+          <Name>OrdStatus</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+          <Description>OrdStatus indicates order status at a time when corresponding Order Cancel Request was received.</Description>
+        </Field>
+        <Field>
+          <Tag>434</Tag>
+          <Name>CxlRejResponseTo</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+          <Description>Identifies the type of request that an Order Cancel Reject (9) is in response to.</Description>
+        </Field>
+        <Field>
+          <Tag>526</Tag>
+          <Name>SecondaryClOrdID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>This field's value is sent to the EXTREF field of native MOEX WD_ORDERS message.</Description>
+        </Field>
+        <Field>
+          <Tag>102</Tag>
+          <Name>CxlRejReason</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Code to identify reason for cancel rejection.</Description>
+        </Field>
+        <Field>
+          <Tag>58</Tag>
+          <Name>Text</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Free format text string is used to represent detail reject reason.</Description>
+        </Field>
+        <Field>
+          <Tag>60</Tag>
+          <Name>TransactTime</Name>
+          <Required>N</Required>
+          <Type>UTCTimestamp</Type>
+          <Description>The time at which the rejected Order Cancel Request or Order Cancel Replace request was registered</Description>
+        </Field>
+        <Field>
+          <Tag>9412</Tag>
+          <Name>OrigTime</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Indicates microseconds fraction of time at which the rejected Order Cancel Request or Order Cancel Replace request was registered.</Description>
+        </Field>
+        <Field>
+          <Tag>84</Tag>
+          <Name>CxlQty</Name>
+          <Required>N</Required>
+          <Type>Qty</Type>
+          <Description>Indicates order canceled quantity in Order Cancel reject message for rejection to replace partially filled order if CancelOrigOnReject flag is On in the Order Cancel Replace message.</Description>
+        </Field>
+        <Field>
+          <Tag>5979</Tag>
+          <Name>RequestTime</Name>
+          <Required>N</Required>
+          <Type>UTCTimestamp</Type>
+          <Description>Incoming message receive timestamp per FIX gateway local clock in YYYYMMDD-HH:MM:SS.sssssssss format, in response to incoming messages of types D, G, F, q.</Description>
+        </Field>
+        <Field>
+          <Tag>9947</Tag>
+          <Name>OrdCancelReason</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Order cancellation reason code. See http://ftp.moex.com/pub/ClientsAPI/ASTS/docs/asts_order_cancel_messages.csv</Description>
+        </Field>
+        <Field>
+          <Tag>5800</Tag>
+          <Name>FIFOViolationReason</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Applicable only to FIFO MFIX Trade. Absent when the incoming message was processed in the FIFO queue.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Trade Capture Report (AE) -->
+    <Message>
+      <Name>TradeCaptureReport</Name>
+      <MsgType>AE</MsgType>
+      <Category>app</Category>
+      <Origin>Exchange</Origin>
+      <Description>Trade Capture Report (AE) message is used to deliver pre-matched trade information to Liquidity Provider FIX session (Equities market only).</Description>
+      <Fields>
+        <Field>
+          <Tag>571</Tag>
+          <Name>TradeReportID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Unique identifier for the Trade Capture Report (AE) message. A string composed of two parts: &lt;MOEX trade number&gt;|&lt;OrderSide&gt;.</Description>
+        </Field>
+        <Field>
+          <Tag>150</Tag>
+          <Name>ExecType</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+        </Field>
+        <Field>
+          <Tag>17</Tag>
+          <Name>ExecID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Exchanged assigned Execution ID (Trade Identifier).</Description>
+        </Field>
+        <Field>
+          <Tag>55</Tag>
+          <Name>Symbol</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Ticker symbol of the security of the pre-matched trade.</Description>
+        </Field>
+        <Field>
+          <Tag>32</Tag>
+          <Name>LastQty</Name>
+          <Required>Y</Required>
+          <Type>Qty</Type>
+          <Description>Trade Quantity.</Description>
+        </Field>
+        <Field>
+          <Tag>31</Tag>
+          <Name>LastPx</Name>
+          <Required>Y</Required>
+          <Type>Price</Type>
+          <Description>Trade Price.</Description>
+        </Field>
+        <Field>
+          <Tag>60</Tag>
+          <Name>TransactTime</Name>
+          <Required>Y</Required>
+          <Type>UTCTimestamp</Type>
+          <Description>Time the transaction represented by this Trade Capture Report (AE) occurred. Whole seconds only timestamp is available.</Description>
+        </Field>
+        <Group>
+          <Name>NoSides</Name>
+          <Required>Y</Required>
+        </Group>
+      </Fields>
+    </Message>
+
+    <!-- Trade Capture Report Ack (AR) -->
+    <Message>
+      <Name>TradeCaptureReportAck</Name>
+      <MsgType>AR</MsgType>
+      <Category>app</Category>
+      <Origin>Client</Origin>
+      <Description>Trade Capture Report Ack (AR) message is used to confirm or reject pre-matched trades by Liquidity Provider (Equity market only).</Description>
+      <Fields>
+        <Field>
+          <Tag>571</Tag>
+          <Name>TradeReportID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Unique identifier for the Trade Capture Report (AE). Contains two parts separated by the '|' symbol: pre-matched trade number in MOEX trading system and Side (1 - Buy, 2 - Sell).</Description>
+        </Field>
+        <Field>
+          <Tag>939</Tag>
+          <Name>TrdRptStatus</Name>
+          <Required>Y</Required>
+          <Type>Int</Type>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- GAP: Business Message Reject (j); the PDF says Trade Capture Report Ack (AR) processing errors are reported by 35=j (p59) but prints no layout for it -->
+
+  </Messages>
+
+  <Components>
+
+    <!-- Instrument -->
+    <Component>
+      <Name>Instrument</Name>
+      <Description>The &lt;Instrument&gt; component block describes security which is traded the exchange.</Description>
+      <Fields>
+        <Field>
+          <Tag>55</Tag>
+          <Name>Symbol</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Size>12</Size>
+          <Description>Ticker symbol. The MOEX internal instrument identifier, SecCode</Description>
+        </Field>
+        <Field>
+          <Tag>460</Tag>
+          <Name>Product</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Indicates the type of product the security is associated with. (Used only for Currency (FX) market)</Description>
+        </Field>
+        <Field>
+          <Tag>461</Tag>
+          <Name>CFICode</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Indicates the type of security using ISO 10962 standard, Classification of Financial Instruments (CFI code) values. (Used only for Currency market)</Description>
+        </Field>
+        <Field>
+          <Tag>167</Tag>
+          <Name>SecurityType</Name>
+          <Required>C</Required>
+          <Type>String</Type>
+          <Description>Indicates type of security. Conditionally required for REPO with CCP order: you should use 167=REPO tag value, otherwise REPO with CCP order will be rejected.</Description>
+        </Field>
+      </Fields>
+    </Component>
+
+    <!-- YieldData -->
+    <Component>
+      <Name>YieldData</Name>
+      <Description>The &lt;Yield Data&gt; component block describes security yield.</Description>
+      <Fields>
+        <Field>
+          <Tag>236</Tag>
+          <Name>Yield</Name>
+          <Required>N</Required>
+          <Type>Percentage</Type>
+          <Description>Yield calculated at trade price. Used only for Equities market.</Description>
+        </Field>
+      </Fields>
+    </Component>
+
+    <!-- Parties -->
+    <Component>
+      <Name>Parties</Name>
+      <Description>The &lt;Parties&gt; component block is used to define parties of order or trade.</Description>
+      <Fields>
+        <Group>
+          <Name>NoPartyID</Name>
+          <Required>N</Required>
+        </Group>
+      </Fields>
+    </Component>
+
+    <!-- CommissionData -->
+    <Component>
+      <Name>CommissionData</Name>
+      <Description>The &lt;Commission Data&gt; component block defines total trade commission.</Description>
+      <Fields>
+        <Field>
+          <Tag>12</Tag>
+          <Name>Commission</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Size>16</Size>
+          <Decimals>2</Decimals>
+          <Description>Commission, expressed in unit of currency as defined by trading rules for each instrument</Description>
+        </Field>
+        <Field>
+          <Tag>13</Tag>
+          <Name>CommType</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Commission type Equities</Description>
+        </Field>
+      </Fields>
+    </Component>
+
+    <!-- OrderQtyData -->
+    <Component>
+      <Name>OrderQtyData</Name>
+      <Description>The &lt;Order Qty Data&gt; component block defines number of lots in order or trade.</Description>
+      <Fields>
+        <Field>
+          <Tag>38</Tag>
+          <Name>OrderQty</Name>
+          <Required>C</Required>
+          <Type>Qty</Type>
+          <Size>10</Size>
+          <Description>Quantity ordered, expressed in number of lots. Lot size is different for different Symbol + Board combinations and should be determined from the marketdata feeds.</Description>
+        </Field>
+        <Field>
+          <Tag>152</Tag>
+          <Name>CashOrderQty</Name>
+          <Required>C</Required>
+          <Type>Qty</Type>
+          <Description>Specifies the approximate "monetary quantity" for the order. Note that unless otherwise specified, only one of CashOrderQty (152) or OrderQty (38) should be specified.</Description>
+        </Field>
+      </Fields>
+    </Component>
+
+    <!-- TrdRegTimestamps -->
+    <Component>
+      <Name>TrdRegTimestamps</Name>
+      <Description>The &lt;TrdRegTimestamps&gt; component block is used to represent time when order was registered in Trading System.</Description>
+      <Fields>
+        <Group>
+          <Name>NoTrdRegTimestamps</Name>
+          <Required>N</Required>
+        </Group>
+      </Fields>
+    </Component>
+
+
+  </Components>
+
+  <Groups>
+
+    <!-- NoPartyID (453) -->
+    <Group>
+      <Name>NoPartyID</Name>
+      <AnchorTag>453</AnchorTag>
+      <Fields>
+        <Field>
+          <Tag>448</Tag>
+          <Name>PartyID</Name>
+          <Required>C</Required>
+          <Type>String</Type>
+          <Size>12</Size>
+          <Description>Party identifier/code. Required if PartyIDSource is specified. Required if NoPartyIDs &gt; 0.</Description>
+        </Field>
+        <Field>
+          <Tag>447</Tag>
+          <Name>PartyIDSource</Name>
+          <Required>C</Required>
+          <Type>Char</Type>
+          <Description>Identifies class or source of the PartyID (448) value. Required if PartyID (448) is specified. Only constant value 'D' is used.</Description>
+        </Field>
+        <Field>
+          <Tag>452</Tag>
+          <Name>PartyRole</Name>
+          <Required>C</Required>
+          <Type>Int</Type>
+          <Size>2</Size>
+          <Description>Identifies the type or role of the PartyID (448) specified.</Description>
+        </Field>
+      </Fields>
+    </Group>
+
+    <!-- NoTradingSessions (386) -->
+    <Group>
+      <Name>NoTradingSessions</Name>
+      <AnchorTag>386</AnchorTag>
+      <Fields>
+        <Field>
+          <Tag>336</Tag>
+          <Name>TradingSessionID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Size>4</Size>
+          <Description>Identifier for Trading Session which contains MOEX security board (SECBOARD).</Description>
+        </Field>
+      </Fields>
+    </Group>
+
+    <!-- NoTrdRegTimestamps (768) -->
+    <Group>
+      <Name>NoTrdRegTimestamps</Name>
+      <AnchorTag>768</AnchorTag>
+      <Fields>
+        <Field>
+          <Tag>769</Tag>
+          <Name>TrdRegTimestamp</Name>
+          <Required>C</Required>
+          <Type>UTCTimestamp</Type>
+          <Description>Traded / Regulatory timestamp value e.g. Order creation time. Required if NoTrdRegTimestamps (768) &gt;0.</Description>
+        </Field>
+        <Field>
+          <Tag>770</Tag>
+          <Name>TrdRegTimestampType</Name>
+          <Required>C</Required>
+          <Type>Int</Type>
+          <Description>Traded / Regulatory timestamp type. Required if NoTrdRegTimestamps (768) &gt;0.</Description>
+        </Field>
+      </Fields>
+    </Group>
+
+    <!-- NoMiscFees (136) -->
+    <Group>
+      <Name>NoMiscFees</Name>
+      <AnchorTag>136</AnchorTag>
+      <Fields>
+        <Field>
+          <Tag>137</Tag>
+          <Name>MiscFeeAmt</Name>
+          <Required>C</Required>
+          <Type>Amt</Type>
+          <Description>Miscellaneous fee value is used to represent the amount of trade commission. Required if NoMiscFees (136) &gt; 0 (Used only for Equities market).</Description>
+        </Field>
+        <Field>
+          <Tag>139</Tag>
+          <Name>MiscFeeType</Name>
+          <Required>C</Required>
+          <Type>Int</Type>
+          <Description>Miscellaneous fee value is used to represent type of trade commission. Required if NoMiscFees (136) &gt; 0.</Description>
+        </Field>
+      </Fields>
+    </Group>
+
+    <!-- NoSides (552) -->
+    <Group>
+      <Name>NoSides</Name>
+      <AnchorTag>552</AnchorTag>
+      <Fields>
+        <Field>
+          <Tag>54</Tag>
+          <Name>Side</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+          <Description>Side of order.</Description>
+        </Field>
+        <Field>
+          <Tag>37</Tag>
+          <Name>OrderID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>MOEX assigned Order number that resulted in a trade.</Description>
+        </Field>
+        <Field>
+          <Tag>11</Tag>
+          <Name>ClOrdID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Unique identifier of the order as assigned by institution or by the intermediary. Contains the BROKERREF field of an order in the native MOEX trading system ORDERS table.</Description>
+        </Field>
+        <Field>
+          <Tag>1</Tag>
+          <Name>Account</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Account mnemonic as agreed between buy and sell sides. This field is used to represent trading account.</Description>
+        </Field>
+        <Field>
+          <Tag>336</Tag>
+          <Name>TradingSessionID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Identifier for Trading Session is used to represent SECBOARD.</Description>
+        </Field>
+        <Field>
+          <Tag>625</Tag>
+          <Name>TradingSessionSubID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Period of trading session.</Description>
+        </Field>
+      </Fields>
+    </Group>
+
+  </Groups>
+
+  <Values>
+
+    <!-- BeginString -->
+    <Value>
+      <Type>BeginString</Type>
+      <Enum>FIX.4.4</Enum>
+      <Kind>Static</Kind>
+      <Description>FIX 4.4</Description>
+    </Value>
+
+    <!-- MsgType -->
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>A</Enum>
+      <Description>Logon</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>5</Enum>
+      <Description>Logout</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>0</Enum>
+      <Description>Heartbeat</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>1</Enum>
+      <Description>Test Request</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>2</Enum>
+      <Description>Resend Request</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>4</Enum>
+      <Description>Sequence Reset</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>3</Enum>
+      <Description>Reject</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>D</Enum>
+      <Description>New Order - Single</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>F</Enum>
+      <Description>Order Cancel Request</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>G</Enum>
+      <Description>Order Cancel/Replace Request</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>q</Enum>
+      <Description>Order Mass Cancel Request</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>h</Enum>
+      <Description>Trading Session Status</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>8</Enum>
+      <Description>Execution Report</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>r</Enum>
+      <Description>Order Mass Cancel Report</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>9</Enum>
+      <Description>Order Cancel Reject</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>AE</Enum>
+      <Description>Trade Capture Report</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>AR</Enum>
+      <Description>Trade Capture Report Ack</Description>
+    </Value>
+
+    <!-- PossDupFlag -->
+    <Value>
+      <Type>PossDupFlag</Type>
+      <Enum>Y</Enum>
+      <Description>Possible duplicate</Description>
+    </Value>
+
+    <Value>
+      <Type>PossDupFlag</Type>
+      <Enum>N</Enum>
+      <Description>Original transmission</Description>
+    </Value>
+
+    <!-- PossResend -->
+    <Value>
+      <Type>PossResend</Type>
+      <Enum>Y</Enum>
+      <Description>Possible resend</Description>
+    </Value>
+
+    <Value>
+      <Type>PossResend</Type>
+      <Enum>N</Enum>
+      <Description>Original transmission</Description>
+    </Value>
+
+    <!-- Product -->
+    <Value>
+      <Type>Product</Type>
+      <Enum>4</Enum>
+      <Description>Currency</Description>
+    </Value>
+
+    <!-- CFICode -->
+    <Value>
+      <Type>CFICode</Type>
+      <Enum>MRCXXX</Enum>
+      <Description>Misc, Referential Instrument, Currency [FOR]</Description>
+    </Value>
+
+    <!-- SecurityType -->
+    <Value>
+      <Type>SecurityType</Type>
+      <Enum>FXSPOT</Enum>
+      <Description>FX Spot</Description>
+    </Value>
+
+    <Value>
+      <Type>SecurityType</Type>
+      <Enum>FXSWAP</Enum>
+      <Description>FX Swap</Description>
+    </Value>
+
+    <Value>
+      <Type>SecurityType</Type>
+      <Enum>FXFWD</Enum>
+      <Description>FX Forward</Description>
+    </Value>
+
+    <Value>
+      <Type>SecurityType</Type>
+      <Enum>FXBKT</Enum>
+      <Description>FXBKT</Description>
+    </Value>
+
+    <Value>
+      <Type>SecurityType</Type>
+      <Enum>REPO</Enum>
+      <Description>REPO with CCP</Description>
+    </Value>
+
+    <Value>
+      <Type>SecurityType</Type>
+      <Enum>FOR</Enum>
+      <Description>deliverable FX futures</Description>
+    </Value>
+
+    <!-- PartyIDSource -->
+    <Value>
+      <Type>PartyIDSource</Type>
+      <Enum>D</Enum>
+      <Description>Proprietary/Custom code</Description>
+    </Value>
+
+    <!-- PartyRole -->
+    <Value>
+      <Type>PartyRole</Type>
+      <Enum>1</Enum>
+      <Description>Executing Firm</Description>
+    </Value>
+
+    <Value>
+      <Type>PartyRole</Type>
+      <Enum>3</Enum>
+      <Description>Client ID</Description>
+    </Value>
+
+    <Value>
+      <Type>PartyRole</Type>
+      <Enum>12</Enum>
+      <Description>Executing Trader</Description>
+    </Value>
+
+    <Value>
+      <Type>PartyRole</Type>
+      <Enum>17</Enum>
+      <Description>Contra Firm</Description>
+    </Value>
+
+    <!-- CommType -->
+    <Value>
+      <Type>CommType</Type>
+      <Enum>3</Enum>
+      <Description>absolute (total monetary amount)</Description>
+    </Value>
+
+    <Value>
+      <Type>CommType</Type>
+      <Enum>100</Enum>
+      <Description>points per quick settlement instruction</Description>
+    </Value>
+
+    <!-- TrdRegTimestampType -->
+    <Value>
+      <Type>TrdRegTimestampType</Type>
+      <Enum>2</Enum>
+      <Description>Time In</Description>
+    </Value>
+
+    <!-- EncryptMethod -->
+    <Value>
+      <Type>EncryptMethod</Type>
+      <Enum>0</Enum>
+      <Description>None</Description>
+    </Value>
+
+    <!-- ResetSeqNumFlag -->
+    <Value>
+      <Type>ResetSeqNumFlag</Type>
+      <Enum>Y</Enum>
+      <Description>Yes</Description>
+    </Value>
+
+    <Value>
+      <Type>ResetSeqNumFlag</Type>
+      <Enum>N</Enum>
+      <Description>No</Description>
+    </Value>
+
+    <!-- SessionStatus -->
+    <Value>
+      <Type>SessionStatus</Type>
+      <Enum>0</Enum>
+      <Description>Session Active</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionStatus</Type>
+      <Enum>3</Enum>
+      <Description>New password doesn't comply with the policy</Description>
+    </Value>
+
+    <!-- CancelOnDisconnect -->
+    <Value>
+      <Type>CancelOnDisconnect</Type>
+      <Enum>A</Enum>
+      <Description>COD is activated until the next logon</Description>
+    </Value>
+
+    <!-- LanguageID -->
+    <Value>
+      <Type>LanguageID</Type>
+      <Enum>R</Enum>
+      <Description>Russian</Description>
+    </Value>
+
+    <Value>
+      <Type>LanguageID</Type>
+      <Enum>E</Enum>
+      <Description>English</Description>
+    </Value>
+
+    <!-- GapFillFlag -->
+    <Value>
+      <Type>GapFillFlag</Type>
+      <Enum>Y</Enum>
+      <Description>Gap Fill message, MsgSeqNum field valid</Description>
+    </Value>
+
+    <Value>
+      <Type>GapFillFlag</Type>
+      <Enum>N</Enum>
+      <Description>Sequence Reset, ignore MsgSeqNum</Description>
+    </Value>
+
+    <!-- SessionRejectReason -->
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>0</Enum>
+      <Description>Invalid tag number</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>1</Enum>
+      <Description>Required tag missing</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>2</Enum>
+      <Description>Tag not defined for this message type</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>3</Enum>
+      <Description>Undefined tag</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>4</Enum>
+      <Description>Tag specified without a value</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>5</Enum>
+      <Description>Value is incorrect (out of range) for this tag</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>6</Enum>
+      <Description>Incorrect data format for value</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>7</Enum>
+      <Description>Decryption problem</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>8</Enum>
+      <Description>Signature problem</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>9</Enum>
+      <Description>CompID problem</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>10</Enum>
+      <Description>SendingTime accuracy problem</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>11</Enum>
+      <Description>Invalid MsgType</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>12</Enum>
+      <Description>XML validation error</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>13</Enum>
+      <Description>Tag appears more than once</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>14</Enum>
+      <Description>Tag specified out of required order</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>15</Enum>
+      <Description>Repeating group fields out of order</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>16</Enum>
+      <Description>Incorrect NumInGroup count for repeating group</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>17</Enum>
+      <Description>Non "data" value includes field delimiter</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>99</Enum>
+      <Description>Other</Description>
+    </Value>
+
+    <!-- Side -->
+    <Value>
+      <Type>Side</Type>
+      <Enum>1</Enum>
+      <Description>Buy</Description>
+    </Value>
+
+    <Value>
+      <Type>Side</Type>
+      <Enum>2</Enum>
+      <Description>Sell</Description>
+    </Value>
+
+    <!-- OrdType -->
+    <Value>
+      <Type>OrdType</Type>
+      <Enum>1</Enum>
+      <Description>Market</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdType</Type>
+      <Enum>2</Enum>
+      <Description>Limit</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdType</Type>
+      <Enum>W</Enum>
+      <Description>Weighted-average price</Description>
+    </Value>
+
+    <!-- PriceType -->
+    <Value>
+      <Type>PriceType</Type>
+      <Enum>1</Enum>
+      <Description>Percentage</Description>
+    </Value>
+
+    <Value>
+      <Type>PriceType</Type>
+      <Enum>2</Enum>
+      <Description>Per unit</Description>
+    </Value>
+
+    <Value>
+      <Type>PriceType</Type>
+      <Enum>9</Enum>
+      <Description>Yield</Description>
+    </Value>
+
+    <!-- TradeThruTime -->
+    <Value>
+      <Type>TradeThruTime</Type>
+      <Enum>C</Enum>
+      <Description>Order in Closing Auction</Description>
+    </Value>
+
+    <!-- TimeInForce -->
+    <Value>
+      <Type>TimeInForce</Type>
+      <Enum>0</Enum>
+      <Description>Day</Description>
+    </Value>
+
+    <Value>
+      <Type>TimeInForce</Type>
+      <Enum>3</Enum>
+      <Description>Immediate or Cancel</Description>
+    </Value>
+
+    <Value>
+      <Type>TimeInForce</Type>
+      <Enum>4</Enum>
+      <Description>Fill or Kill</Description>
+    </Value>
+
+    <Value>
+      <Type>TimeInForce</Type>
+      <Enum>z</Enum>
+      <Description>passive only</Description>
+    </Value>
+
+    <Value>
+      <Type>TimeInForce</Type>
+      <Enum>7</Enum>
+      <Description>At the Close</Description>
+    </Value>
+
+    <!-- OrderCapacity -->
+    <Value>
+      <Type>OrderCapacity</Type>
+      <Enum>P</Enum>
+      <Description>Principal</Description>
+    </Value>
+
+    <!-- OrderRestrictions -->
+    <Value>
+      <Type>OrderRestrictions</Type>
+      <Enum>5</Enum>
+      <Description>Acting as Market Maker or Specialist in the security</Description>
+    </Value>
+
+    <!-- MaxPriceLevels -->
+    <Value>
+      <Type>MaxPriceLevels</Type>
+      <Enum>1</Enum>
+      <Description>non-split price</Description>
+    </Value>
+
+    <!-- LiquidityType -->
+    <Value>
+      <Type>LiquidityType</Type>
+      <Enum>E</Enum>
+      <Description>quote</Description>
+    </Value>
+
+    <Value>
+      <Type>LiquidityType</Type>
+      <Enum>I</Enum>
+      <Description>Internal liquidity only</Description>
+    </Value>
+
+    <Value>
+      <Type>LiquidityType</Type>
+      <Enum>" "</Enum>
+      <Description>any liquidity</Description>
+    </Value>
+
+    <!-- ComplianceID -->
+    <Value>
+      <Type>ComplianceID</Type>
+      <Enum>A</Enum>
+      <Description>because of auto-following algorithm</Description>
+    </Value>
+
+    <Value>
+      <Type>ComplianceID</Type>
+      <Enum>R</Enum>
+      <Description>by algorithmic code</Description>
+    </Value>
+
+    <Value>
+      <Type>ComplianceID</Type>
+      <Enum>S</Enum>
+      <Description>Stop Loss/Take Profit</Description>
+    </Value>
+
+    <Value>
+      <Type>ComplianceID</Type>
+      <Enum>D</Enum>
+      <Description>Position closing due to not executed Margin Call</Description>
+    </Value>
+
+    <Value>
+      <Type>ComplianceID</Type>
+      <Enum>" "</Enum>
+      <Description>not defined</Description>
+    </Value>
+
+    <Value>
+      <Type>ComplianceID</Type>
+      <Enum>M</Enum>
+      <Description>Manual entry</Description>
+    </Value>
+
+    <!-- CancelOrigOnReject -->
+    <Value>
+      <Type>CancelOrigOnReject</Type>
+      <Enum>Y</Enum>
+      <Description>cancel original order if new order cannot be placed</Description>
+    </Value>
+
+    <Value>
+      <Type>CancelOrigOnReject</Type>
+      <Enum>N</Enum>
+      <Description>do not cancel original order if new order cannot be placed</Description>
+    </Value>
+
+    <!-- MassCancelRequestType -->
+    <Value>
+      <Type>MassCancelRequestType</Type>
+      <Enum>1</Enum>
+      <Description>Cancel orders for a security</Description>
+    </Value>
+
+    <Value>
+      <Type>MassCancelRequestType</Type>
+      <Enum>7</Enum>
+      <Description>Cancel all orders</Description>
+    </Value>
+
+    <Value>
+      <Type>MassCancelRequestType</Type>
+      <Enum>0</Enum>
+      <Description>Cancel Request Rejected</Description>
+    </Value>
+
+    <!-- UnsolicitedIndicator -->
+    <Value>
+      <Type>UnsolicitedIndicator</Type>
+      <Enum>Y</Enum>
+      <Description>Yes</Description>
+    </Value>
+
+    <!-- TradSesStatus -->
+    <Value>
+      <Type>TradSesStatus</Type>
+      <Enum>100</Enum>
+      <Description>Trading system restarted</Description>
+    </Value>
+
+    <Value>
+      <Type>TradSesStatus</Type>
+      <Enum>101</Enum>
+      <Description>Connection to MOEX market established</Description>
+    </Value>
+
+    <Value>
+      <Type>TradSesStatus</Type>
+      <Enum>102</Enum>
+      <Description>Connection to MOEX market terminated correctly</Description>
+    </Value>
+
+    <Value>
+      <Type>TradSesStatus</Type>
+      <Enum>103</Enum>
+      <Description>Connection to MOEX market terminated non-gracefully</Description>
+    </Value>
+
+    <Value>
+      <Type>TradSesStatus</Type>
+      <Enum>104</Enum>
+      <Description>Reconnecting to MOEX market</Description>
+    </Value>
+
+    <!-- ExecType -->
+    <Value>
+      <Type>ExecType</Type>
+      <Enum>0</Enum>
+      <Description>New</Description>
+    </Value>
+
+    <Value>
+      <Type>ExecType</Type>
+      <Enum>4</Enum>
+      <Description>Canceled</Description>
+    </Value>
+
+    <Value>
+      <Type>ExecType</Type>
+      <Enum>5</Enum>
+      <Description>Replace</Description>
+    </Value>
+
+    <Value>
+      <Type>ExecType</Type>
+      <Enum>6</Enum>
+      <Description>Pending Cancel</Description>
+    </Value>
+
+    <Value>
+      <Type>ExecType</Type>
+      <Enum>8</Enum>
+      <Description>Rejected</Description>
+    </Value>
+
+    <Value>
+      <Type>ExecType</Type>
+      <Enum>F</Enum>
+      <Description>Trade</Description>
+    </Value>
+
+    <Value>
+      <Type>ExecType</Type>
+      <Enum>L</Enum>
+      <Description>pre-matched trade</Description>
+    </Value>
+
+    <Value>
+      <Type>ExecType</Type>
+      <Enum>H</Enum>
+      <Description>pre-matched trade canceled</Description>
+    </Value>
+
+    <!-- OrdStatus -->
+    <Value>
+      <Type>OrdStatus</Type>
+      <Enum>0</Enum>
+      <Description>New</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdStatus</Type>
+      <Enum>1</Enum>
+      <Description>Partially filled</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdStatus</Type>
+      <Enum>2</Enum>
+      <Description>Filled</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdStatus</Type>
+      <Enum>4</Enum>
+      <Description>Canceled</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdStatus</Type>
+      <Enum>6</Enum>
+      <Description>Pending Cancel</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdStatus</Type>
+      <Enum>8</Enum>
+      <Description>Rejected</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdStatus</Type>
+      <Enum>9</Enum>
+      <Description>Suspended</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdStatus</Type>
+      <Enum>E</Enum>
+      <Description>Pending Replace</Description>
+    </Value>
+
+    <!-- WorkingIndicator -->
+    <Value>
+      <Type>WorkingIndicator</Type>
+      <Enum>N</Enum>
+      <Description>No</Description>
+    </Value>
+
+    <Value>
+      <Type>WorkingIndicator</Type>
+      <Enum>Y</Enum>
+      <Description>Yes</Description>
+    </Value>
+
+    <!-- OrdRejReason -->
+    <Value>
+      <Type>OrdRejReason</Type>
+      <Enum>1</Enum>
+      <Description>Unknown symbol</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdRejReason</Type>
+      <Enum>3</Enum>
+      <Description>Order exceeds limit</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdRejReason</Type>
+      <Enum>5</Enum>
+      <Description>Unknown Order</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdRejReason</Type>
+      <Enum>6</Enum>
+      <Description>Duplicate Order (e.g. dupe ClOrdID (11) )</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdRejReason</Type>
+      <Enum>11</Enum>
+      <Description>Unsupported order characteristic</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdRejReason</Type>
+      <Enum>13</Enum>
+      <Description>Incorrect quantity</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdRejReason</Type>
+      <Enum>15</Enum>
+      <Description>Unknown account(s)</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdRejReason</Type>
+      <Enum>99</Enum>
+      <Description>Other</Description>
+    </Value>
+
+    <!-- ExecRestatementReason -->
+    <Value>
+      <Type>ExecRestatementReason</Type>
+      <Enum>97</Enum>
+      <Description>Cancel when can't be filled immediately</Description>
+    </Value>
+
+    <Value>
+      <Type>ExecRestatementReason</Type>
+      <Enum>98</Enum>
+      <Description>Cancel at the end of trading session or cancel when attempt to make cross trade</Description>
+    </Value>
+
+    <Value>
+      <Type>ExecRestatementReason</Type>
+      <Enum>100</Enum>
+      <Description>Cancel on disconnect</Description>
+    </Value>
+
+    <!-- TradingSessionSubID -->
+    <Value>
+      <Type>TradingSessionSubID</Type>
+      <Enum>OPEN</Enum>
+      <Description>opening period</Description>
+    </Value>
+
+    <Value>
+      <Type>TradingSessionSubID</Type>
+      <Enum>S</Enum>
+      <Description>opening auction period</Description>
+    </Value>
+
+    <Value>
+      <Type>TradingSessionSubID</Type>
+      <Enum>NORM</Enum>
+      <Description>normal trading period</Description>
+    </Value>
+
+    <Value>
+      <Type>TradingSessionSubID</Type>
+      <Enum>CLOS</Enum>
+      <Description>closing period</Description>
+    </Value>
+
+    <Value>
+      <Type>TradingSessionSubID</Type>
+      <Enum>CA</Enum>
+      <Description>closing auction</Description>
+    </Value>
+
+    <Value>
+      <Type>TradingSessionSubID</Type>
+      <Enum>D</Enum>
+      <Description>dark pool auction period</Description>
+    </Value>
+
+    <Value>
+      <Type>TradingSessionSubID</Type>
+      <Enum>I</Enum>
+      <Description>discrete auction period</Description>
+    </Value>
+
+    <Value>
+      <Type>TradingSessionSubID</Type>
+      <Enum>E</Enum>
+      <Description>Trading at the closing auction price period</Description>
+    </Value>
+
+    <!-- StipulationValue -->
+    <Value>
+      <Type>StipulationValue</Type>
+      <Enum>Y</Enum>
+      <Description>Yes</Description>
+    </Value>
+
+    <Value>
+      <Type>StipulationValue</Type>
+      <Enum>N</Enum>
+      <Description>No</Description>
+    </Value>
+
+    <!-- CoverID -->
+    <Value>
+      <Type>CoverID</Type>
+      <Enum>Y</Enum>
+      <Description>Yes</Description>
+    </Value>
+
+    <Value>
+      <Type>CoverID</Type>
+      <Enum>N</Enum>
+      <Description>No</Description>
+    </Value>
+
+    <!-- MiscFeeType -->
+    <Value>
+      <Type>MiscFeeType</Type>
+      <Enum>4</Enum>
+      <Description>Exchange fees</Description>
+    </Value>
+
+    <Value>
+      <Type>MiscFeeType</Type>
+      <Enum>98</Enum>
+      <Description>Clearing fees</Description>
+    </Value>
+
+    <Value>
+      <Type>MiscFeeType</Type>
+      <Enum>99</Enum>
+      <Description>Technical access fees</Description>
+    </Value>
+
+    <!-- LastLiquidityInd -->
+    <Value>
+      <Type>LastLiquidityInd</Type>
+      <Enum>1</Enum>
+      <Description>Added Liquidity</Description>
+    </Value>
+
+    <Value>
+      <Type>LastLiquidityInd</Type>
+      <Enum>2</Enum>
+      <Description>Removed Liquidity</Description>
+    </Value>
+
+    <!-- FIFOViolationReason -->
+    <Value>
+      <Type>FIFOViolationReason</Type>
+      <Enum>0</Enum>
+      <Description>message is processed out of FIFO for other reason</Description>
+    </Value>
+
+    <Value>
+      <Type>FIFOViolationReason</Type>
+      <Enum>1</Enum>
+      <Description>message is processed out of FIFO queue due to waiting for reply to previous message of this FIX session</Description>
+    </Value>
+
+    <!-- MassCancelResponse -->
+    <Value>
+      <Type>MassCancelResponse</Type>
+      <Enum>0</Enum>
+      <Description>Cancel Request Rejected</Description>
+    </Value>
+
+    <Value>
+      <Type>MassCancelResponse</Type>
+      <Enum>1</Enum>
+      <Description>Cancel orders for a security</Description>
+    </Value>
+
+    <Value>
+      <Type>MassCancelResponse</Type>
+      <Enum>7</Enum>
+      <Description>Cancel all orders</Description>
+    </Value>
+
+    <!-- MassCancelRejectReason -->
+    <Value>
+      <Type>MassCancelRejectReason</Type>
+      <Enum>0</Enum>
+      <Description>Mass Cancel Not Supported</Description>
+    </Value>
+
+    <Value>
+      <Type>MassCancelRejectReason</Type>
+      <Enum>1</Enum>
+      <Description>Invalid or unknown Security</Description>
+    </Value>
+
+    <Value>
+      <Type>MassCancelRejectReason</Type>
+      <Enum>99</Enum>
+      <Description>Other</Description>
+    </Value>
+
+    <!-- CxlRejResponseTo -->
+    <Value>
+      <Type>CxlRejResponseTo</Type>
+      <Enum>1</Enum>
+      <Description>Order Cancel Request</Description>
+    </Value>
+
+    <Value>
+      <Type>CxlRejResponseTo</Type>
+      <Enum>2</Enum>
+      <Description>Order Cancel/Replace Request</Description>
+    </Value>
+
+    <!-- CxlRejReason -->
+    <Value>
+      <Type>CxlRejReason</Type>
+      <Enum>0</Enum>
+      <Description>Too late to cancel</Description>
+    </Value>
+
+    <Value>
+      <Type>CxlRejReason</Type>
+      <Enum>1</Enum>
+      <Description>Unknown order</Description>
+    </Value>
+
+    <Value>
+      <Type>CxlRejReason</Type>
+      <Enum>3</Enum>
+      <Description>Order already in Pending Cancel or Pending Replace status</Description>
+    </Value>
+
+    <Value>
+      <Type>CxlRejReason</Type>
+      <Enum>6</Enum>
+      <Description>Duplicate ClOrdID (11) received</Description>
+    </Value>
+
+    <Value>
+      <Type>CxlRejReason</Type>
+      <Enum>11</Enum>
+      <Description>Value ClOrdID more than 20 symbols</Description>
+    </Value>
+
+    <Value>
+      <Type>CxlRejReason</Type>
+      <Enum>99</Enum>
+      <Description>Other</Description>
+    </Value>
+
+    <!-- TrdRptStatus -->
+    <Value>
+      <Type>TrdRptStatus</Type>
+      <Enum>0</Enum>
+      <Description>Accepted</Description>
+    </Value>
+
+    <Value>
+      <Type>TrdRptStatus</Type>
+      <Enum>1</Enum>
+      <Description>Rejected</Description>
+    </Value>
+
+    <!-- GAP: OrdCancelReason (9947) codes; the PDF moves them to http://ftp.moex.com/pub/ClientsAPI/ASTS/docs/asts_order_cancel_messages.csv (8.1, p75), which is not this document -->
+
+  </Values>
+
+</OmiFixPdf>

@@ -210,6 +210,7 @@
 | SapphireOptions | DropCopy | Fix | 2.0 | [files](Miax.SapphireOptions.DropCopy.Fix.v2.0/) |
 | SapphireOptions | DropCopy | Fix | 2.1 | [files](Miax.SapphireOptions.DropCopy.Fix.v2.1/) |
 | SapphireOptions | DropCopy | Fix | 2.1.a | [files](Miax.SapphireOptions.DropCopy.Fix.v2.1.a/) |
+| SapphireOptions | DropCopy | Fix | 2.1.b | [files](Miax.SapphireOptions.DropCopy.Fix.v2.1.b/) |
 | SapphireOptions | ExpressOrders | Meo | 1.1 | [files](Miax.SapphireOptions.ExpressOrders.Meo.v1.1/) |
 | SapphireOptions | ExpressOrders | Meo | 1.1.d | [files](Miax.SapphireOptions.ExpressOrders.Meo.v1.1.d/) |
 | SapphireOptions | ExpressOrders | Meo | 1.1.e | [files](Miax.SapphireOptions.ExpressOrders.Meo.v1.1.e/) |

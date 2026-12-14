@@ -7,6 +7,7 @@
 | --- | --- | --- | --- |
 | MarketDataFeed | Aspen | 1.4 | [files](CixAts.CixAspen.MarketDataFeed.Aspen.v1.4/) |
 | OrderEntry | Fix | 1.4 | [files](CixAts.CixAspen.OrderEntry.Fix.v1.4/) |
+| OrderEntry | Fix | 1.5 | [files](CixAts.CixAspen.OrderEntry.Fix.v1.5/) |
 | Rerequest | Aspen | 1.1 | [files](CixAts.CixAspen.Rerequest.Aspen.v1.1/) |
 | Snapshot | TcpOut | 1.1 | [files](CixAts.CixAspen.Snapshot.TcpOut.v1.1/) |
 

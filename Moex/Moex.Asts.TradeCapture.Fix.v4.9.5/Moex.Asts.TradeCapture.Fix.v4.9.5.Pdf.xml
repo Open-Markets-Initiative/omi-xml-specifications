@@ -1,0 +1,1772 @@
+<OmiFixPdf>
+
+  <Header>
+    <Fields>
+      <Field>
+        <Tag>8</Tag>
+        <Name>BeginString</Name>
+        <Required>Y</Required>
+        <Type>String</Type>
+        <Size>7</Size>
+        <Fixed>Y</Fixed>
+        <Description>Identifies beginning of new message and protocol version. Always unencrypted, must be first field in message.</Description>
+      </Field>
+      <Field>
+        <Tag>9</Tag>
+        <Name>BodyLength</Name>
+        <Required>Y</Required>
+        <Type>Length</Type>
+        <Fixed>Y</Fixed>
+        <Description>Message length, in bytes, forward to the CheckSum field. Always unencrypted, must be second field in message.</Description>
+      </Field>
+      <Field>
+        <Tag>35</Tag>
+        <Name>MsgType</Name>
+        <Required>Y</Required>
+        <Type>String</Type>
+        <Size>10</Size>
+        <Fixed>Y</Fixed>
+        <Description>Defines message type. Always unencrypted, must be third field in message.</Description>
+      </Field>
+      <Field>
+        <Tag>49</Tag>
+        <Name>SenderCompID</Name>
+        <Required>Y</Required>
+        <Type>String</Type>
+        <Size>12</Size>
+        <Description>Assigned value used to identify firm sending message. Sent to MOEX it contains the USERID assigned to a trader by MOEX; sent from MOEX it contains the MOEX server identifier.</Description>
+      </Field>
+      <Field>
+        <Tag>56</Tag>
+        <Name>TargetCompID</Name>
+        <Required>Y</Required>
+        <Type>String</Type>
+        <Description>Assigned value used to identify receiving firm. Sent from MOEX it contains the USERID assigned to a trader by MOEX; sent to MOEX it contains the MOEX server identifier.</Description>
+      </Field>
+      <Field>
+        <Tag>34</Tag>
+        <Name>MsgSeqNum</Name>
+        <Required>Y</Required>
+        <Type>SeqNum</Type>
+        <Description>Integer message sequence number.</Description>
+      </Field>
+      <Field>
+        <Tag>43</Tag>
+        <Name>PossDupFlag</Name>
+        <Required>N</Required>
+        <Type>Boolean</Type>
+        <Description>Indicates possible retransmission of message with this sequence number. Required for retransmitted messages.</Description>
+      </Field>
+      <Field>
+        <Tag>97</Tag>
+        <Name>PossResend</Name>
+        <Required>N</Required>
+        <Type>Boolean</Type>
+        <Description>Indicates that message may contain information that has been sent under another sequence number.</Description>
+      </Field>
+      <Field>
+        <Tag>52</Tag>
+        <Name>SendingTime</Name>
+        <Required>Y</Required>
+        <Type>UTCTimestamp</Type>
+        <Description>Time of message transmission (expressed in UTC). Field format for server-initiated messages is YYYYMMDD-HH:MM:SS.sssssssss; client initiated messages may use any timestamp precision.</Description>
+      </Field>
+      <Field>
+        <Tag>122</Tag>
+        <Name>OrigSendingTime</Name>
+        <Required>N</Required>
+        <Type>UTCTimestamp</Type>
+        <Description>Original time of message transmission when transmitting messages as the result of resend request (expressed in UTC). Field format for server initiated messages is YYYYMMDD-HH:MM:SS.sssssssss.</Description>
+      </Field>
+    </Fields>
+  </Header>
+
+  <Trailer>
+    <Fields>
+      <Field>
+        <Tag>10</Tag>
+        <Name>CheckSum</Name>
+        <Required>Y</Required>
+        <Type>String</Type>
+        <Size>3</Size>
+        <Fixed>Y</Fixed>
+        <Description>Three byte, simple checksum. Always unencrypted, always last field in message.</Description>
+      </Field>
+    </Fields>
+  </Trailer>
+
+  <Messages>
+
+    <!-- Session Messages -->
+
+    <!-- Logon (A) -->
+    <Message>
+      <Name>Logon</Name>
+      <MsgType>A</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>The logon message is used to initiate FIX session and to confirm the establishing of it.</Description>
+      <Fields>
+        <Field>
+          <Tag>98</Tag>
+          <Name>EncryptMethod</Name>
+          <Required>Y</Required>
+          <Type>Int</Type>
+          <Description>Method of encryption. Always unencrypted. Encryption is not supported by MOEX.</Description>
+        </Field>
+        <Field>
+          <Tag>108</Tag>
+          <Name>HeartBtInt</Name>
+          <Required>Y</Required>
+          <Type>Int</Type>
+          <Range>1 to 60</Range>
+          <Description>Heartbeat interval (seconds). Values must fit in limits between 1 and 60; out of range is answered by Logout with a text description of the error.</Description>
+        </Field>
+        <Field>
+          <Tag>141</Tag>
+          <Name>ResetSeqNumFlag</Name>
+          <Required>N</Required>
+          <Type>Boolean</Type>
+          <Description>Indicates if the both sides of the FIX session should reset sequence numbers. Default value: "No"</Description>
+        </Field>
+        <Field>
+          <Tag>554</Tag>
+          <Name>Password</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Size>8</Size>
+          <Description>User password. The maximum length is 8 characters. Required field at MOEX.</Description>
+        </Field>
+        <Field>
+          <Tag>925</Tag>
+          <Name>NewPassword</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Size>8</Size>
+          <Description>The new password for the SenderCompID (49). The maximum length is 8 characters. Available for MFIX Trade service only.</Description>
+        </Field>
+        <Field>
+          <Tag>1409</Tag>
+          <Name>SessionStatus</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Status of the request to change the password. Required if the message is generated by the server.</Description>
+        </Field>
+        <Field>
+          <Tag>6867</Tag>
+          <Name>CancelOnDisconnect</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Cancel on Disconnect (COD) service, if enabled, automatically cancels all active orders in the event of logoff, disconnection on failure, forced disconnection, FIX gateway failure.</Description>
+        </Field>
+        <Field>
+          <Tag>6936</Tag>
+          <Name>LanguageID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Language of Trading System messages.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Logout (5) -->
+    <Message>
+      <Name>Logout</Name>
+      <MsgType>5</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>The logout message initiates or confirms the termination of a FIX session.</Description>
+      <Fields>
+        <Field>
+          <Tag>58</Tag>
+          <Name>Text</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Logout reason.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Heartbeat (0) -->
+    <Message>
+      <Name>Heartbeat</Name>
+      <MsgType>0</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>The Heartbeat monitors the status of the communication link and identifies when the last of a string of messages was not received.</Description>
+      <Fields>
+        <Field>
+          <Tag>112</Tag>
+          <Name>TestReqID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Identifier included in Test Request (1) message to be returned in resulting Heartbeat (0).</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Test Request (1) -->
+    <Message>
+      <Name>TestRequest</Name>
+      <MsgType>1</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>The test request message forces a heartbeat from the opposing application.</Description>
+      <Fields>
+        <Field>
+          <Tag>112</Tag>
+          <Name>TestReqID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Identifier included in Test Request (1) message to be returned in resulting Heartbeat (0).</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Resend Request (2) -->
+    <Message>
+      <Name>ResendRequest</Name>
+      <MsgType>2</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>The resend request is sent by the receiving application to initiate the retransmission of messages. A request for more than 2000 messages is rejected.</Description>
+      <Fields>
+        <Field>
+          <Tag>7</Tag>
+          <Name>BeginSeqNo</Name>
+          <Required>Y</Required>
+          <Type>SeqNum</Type>
+          <Description>Message sequence number of first message in range to be resent.</Description>
+        </Field>
+        <Field>
+          <Tag>16</Tag>
+          <Name>EndSeqNo</Name>
+          <Required>Y</Required>
+          <Type>SeqNum</Type>
+          <Description>Message sequence number of last message in range to be resent. EndSeqNo (16) = '0' requests all messages subsequent to a particular message.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Sequence Reset (4) -->
+    <Message>
+      <Name>SequenceReset</Name>
+      <MsgType>4</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>The Sequence Reset message has two modes: Gap Fill mode and Reset mode.</Description>
+      <Fields>
+        <Field>
+          <Tag>123</Tag>
+          <Name>GapFillFlag</Name>
+          <Required>N</Required>
+          <Type>Boolean</Type>
+          <Description>Indicates that the Sequence Reset (4) message is replacing administrative or application messages which will not be resent.</Description>
+        </Field>
+        <Field>
+          <Tag>36</Tag>
+          <Name>NewSeqNo</Name>
+          <Required>Y</Required>
+          <Type>SeqNum</Type>
+          <Description>New sequence number.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Reject (3) -->
+    <Message>
+      <Name>Reject</Name>
+      <MsgType>3</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>The reject message should be issued when a message is received but cannot be properly processed due to a session-level rule violation.</Description>
+      <Fields>
+        <Field>
+          <Tag>45</Tag>
+          <Name>RefSeqNum</Name>
+          <Required>Y</Required>
+          <Type>SeqNum</Type>
+          <Description>MsgSeqNum (34) of rejected message.</Description>
+        </Field>
+        <Field>
+          <Tag>371</Tag>
+          <Name>RefTagID</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>The tag number of the FIX field being referenced.</Description>
+        </Field>
+        <Field>
+          <Tag>372</Tag>
+          <Name>RefMsgType</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Size>10</Size>
+          <Description>The MsgType (35) of the FIX message being referenced.</Description>
+        </Field>
+        <Field>
+          <Tag>373</Tag>
+          <Name>SessionRejectReason</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Code to identify reason for reject.</Description>
+        </Field>
+        <Field>
+          <Tag>58</Tag>
+          <Name>Text</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Message to explain reason for rejection.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Application Messages -->
+
+    <!-- Trading Session Status (h) -->
+    <Message>
+      <Name>TradingSessionStatus</Name>
+      <MsgType>h</MsgType>
+      <Category>app</Category>
+      <Origin>Exchange</Origin>
+      <Description>Trading Session Status (h) message is used to represent connection status with appropriate MOEX market.</Description>
+      <Fields>
+        <Field>
+          <Tag>336</Tag>
+          <Name>TradingSessionID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Identifier of trading session, which contains code of super market.</Description>
+        </Field>
+        <Field>
+          <Tag>325</Tag>
+          <Name>UnsolicitedIndicator</Name>
+          <Required>N</Required>
+          <Type>Boolean</Type>
+          <Description>Indicates whether or not message is being sent as a result of a subscription request or not.</Description>
+        </Field>
+        <Field>
+          <Tag>340</Tag>
+          <Name>TradSesStatus</Name>
+          <Required>Y</Required>
+          <Type>Int</Type>
+          <Description>State of the trading session.</Description>
+        </Field>
+        <Field>
+          <Tag>58</Tag>
+          <Name>Text</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Free format text string.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Trade Capture Report (AE) -->
+    <Message>
+      <Name>TradeCaptureReport</Name>
+      <MsgType>AE</MsgType>
+      <Category>app</Category>
+      <Origin>Exchange</Origin>
+      <Description>This message represents trade data. Trade Capture Reports are sent automatically and do not require sending the Trade Capture Report Request to initiate their publishing.</Description>
+      <Fields>
+        <Field>
+          <Tag>571</Tag>
+          <Name>TradeReportID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Unique identifier for the Trade Capture Report (AE) message.</Description>
+        </Field>
+        <Field>
+          <Tag>828</Tag>
+          <Name>TrdType</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Type of Trade.</Description>
+        </Field>
+        <Field>
+          <Tag>829</Tag>
+          <Name>TrdSubType</Name>
+          <Required>C*</Required>
+          <Type>Int</Type>
+          <Description>Further qualification to the trade type. Required for TrdType (828) = '53' (Repurchase agreement) and for settlement trades for SWAPs and currency baskets. (Used for equities and Currency markets)</Description>
+        </Field>
+        <Field>
+          <Tag>818</Tag>
+          <Name>SecondaryTradeReportID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Secondary trade report identifier - used as an identifier of original REPO trade. (Used for only equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>150</Tag>
+          <Name>ExecType</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+          <Description>Type of Execution being reported: Uses subset of ExecType for Trade Capture Reports.</Description>
+        </Field>
+        <Field>
+          <Tag>17</Tag>
+          <Name>ExecID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Exchanged assigned Execution ID (Trade Identifier).</Description>
+        </Field>
+        <Field>
+          <Tag>570</Tag>
+          <Name>PreviouslyReported</Name>
+          <Required>Y</Required>
+          <Type>Boolean</Type>
+          <Description>Indicates if the trade capture report was previously reported to the counterparty.</Description>
+        </Field>
+        <Component>
+          <Name>Instrument</Name>
+          <Required>Y</Required>
+        </Component>
+        <Component>
+          <Name>FinancingDetails</Name>
+          <Required>N</Required>
+        </Component>
+        <Component>
+          <Name>YieldData</Name>
+          <Required>N</Required>
+        </Component>
+        <Group>
+          <Name>NoUnderlyings</Name>
+          <Required>N</Required>
+        </Group>
+        <Field>
+          <Tag>32</Tag>
+          <Name>LastQty</Name>
+          <Required>Y</Required>
+          <Type>Qty</Type>
+          <Description>Trade Quantity.</Description>
+        </Field>
+        <Field>
+          <Tag>31</Tag>
+          <Name>LastPx</Name>
+          <Required>Y</Required>
+          <Type>Price</Type>
+          <Description>Trade Price.</Description>
+        </Field>
+        <Field>
+          <Tag>1056</Tag>
+          <Name>CalculatedCcyLastQty</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Description>Trade quantity expressed in the units of security. Calculated as, LastQty (32)* LotSize (the number of securities in one lot).</Description>
+        </Field>
+        <Field>
+          <Tag>75</Tag>
+          <Name>TradeDate</Name>
+          <Required>Y</Required>
+          <Type>LocalMktDate</Type>
+          <Description>Indicates date of trade referenced in this message in YYYYMMDD format. Absence of this field indicates current day (expressed in local time at place of trade).</Description>
+        </Field>
+        <Field>
+          <Tag>60</Tag>
+          <Name>TransactTime</Name>
+          <Required>Y</Required>
+          <Type>UTCTimestamp</Type>
+          <Description>Time the transaction represented by this Trade Capture Report (AE) occurred. Whole seconds only timestamp is available (time could be skipped if presented a negotiated deal report in this case only deal date could be available here).</Description>
+        </Field>
+        <Field>
+          <Tag>63</Tag>
+          <Name>SettlType</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Indicates order settlement period.</Description>
+        </Field>
+        <Field>
+          <Tag>64</Tag>
+          <Name>SettlDate</Name>
+          <Required>N</Required>
+          <Type>LocalMktDate</Type>
+          <Description>Specific date of trade settlement (SettlementDate) in YYYYMMDD format.</Description>
+        </Field>
+        <Field>
+          <Tag>5459</Tag>
+          <Name>OptionSettlType</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>MOEX settlement code for a trade</Description>
+        </Field>
+        <Group>
+          <Name>NoSides</Name>
+          <Required>Y</Required>
+        </Group>
+        <Field>
+          <Tag>640</Tag>
+          <Name>Price2</Name>
+          <Required>N</Required>
+          <Type>Price</Type>
+          <Description>Price of the future part. (Used only for equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>44</Tag>
+          <Name>Price</Name>
+          <Required>N</Required>
+          <Type>Price</Type>
+          <Description>Price per unit of quantity.</Description>
+        </Field>
+        <Field>
+          <Tag>423</Tag>
+          <Name>PriceType</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Code to represent the price type.</Description>
+        </Field>
+        <Field>
+          <Tag>5155</Tag>
+          <Name>InstitutionID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Settlement organization ID. BANKID field in TRADES table of native API</Description>
+        </Field>
+        <Field>
+          <Tag>5202</Tag>
+          <Name>TradeThruTime</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Type of order's activation event. Used only for Order in Closing Auction.</Description>
+        </Field>
+        <Field>
+          <Tag>5440</Tag>
+          <Name>ClearingStatus</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Clearing status. (Used only for equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>5934</Tag>
+          <Name>ClearingRefNo</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>A unique reference number assigned by the clearing system. (Used only for equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>6029</Tag>
+          <Name>CurrencyCode</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Settlement currency code for a trade</Description>
+        </Field>
+        <Field>
+          <Tag>7693</Tag>
+          <Name>ClientAccID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Settlement account/code ID in the settlement house. BANKACCID field in TRADES table of native API.</Description>
+        </Field>
+        <Field>
+          <Tag>9580</Tag>
+          <Name>ParentID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Indicates the showcase trade number of REPO or currency swap trade for linked spot trades.</Description>
+        </Field>
+        <Field>
+          <Tag>9938</Tag>
+          <Name>ClearingHandlingType</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Type of clearing.</Description>
+        </Field>
+        <Field>
+          <Tag>10003</Tag>
+          <Name>OperationType</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Operation type.</Description>
+        </Field>
+        <Field>
+          <Tag>10104</Tag>
+          <Name>Price1</Name>
+          <Required>N</Required>
+          <Type>Price</Type>
+          <Description>Price of the first REPO leg. (Used only for equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>10105</Tag>
+          <Name>CurrentRepoValue</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Description>REPO value calculated for the current date. (Used only for equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>10106</Tag>
+          <Name>CurrentRepoBackValue</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Description>Current value of the 2nd (buy-back) REPO leg calculated for the settlement date. (Used only for equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>10110</Tag>
+          <Name>TradeBalance</Name>
+          <Required>N</Required>
+          <Type>Qty</Type>
+          <Description>Volume of unmatched part of an order. (Used only for equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>10111</Tag>
+          <Name>TotalAmount</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Description>Total value of the trade.</Description>
+        </Field>
+        <Field>
+          <Tag>10117</Tag>
+          <Name>LastCouponPaymentValue</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Description>Value of coupon payment since the last security trading day. (Used only for equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>10118</Tag>
+          <Name>LastCouponPaymentDate</Name>
+          <Required>N</Required>
+          <Type>LocalMktDate</Type>
+          <Description>Date of the last coupon payment. (Used only for equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>10119</Tag>
+          <Name>LastPrincipalPaymentValue</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Description>Principal debt payment. (Used only for equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>10120</Tag>
+          <Name>LastPrincipalPaymentDate</Name>
+          <Required>N</Required>
+          <Type>LocalMktDate</Type>
+          <Description>Date of principal debt payment. (Used only for equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>10121</Tag>
+          <Name>ExpectedDiscount</Name>
+          <Required>N</Required>
+          <Type>Price</Type>
+          <Description>Discount after deposit. (Used only for equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>10122</Tag>
+          <Name>ExpectedQty</Name>
+          <Required>N</Required>
+          <Type>Qty</Type>
+          <Description>Quantity after deposit. (Used only for equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>10123</Tag>
+          <Name>ExpectedRepoValue</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Description>Value after deposit. (Used only for equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>10124</Tag>
+          <Name>ExpectedRepoBackValue</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Description>Repurchase value after deposit. (Used only for equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>10125</Tag>
+          <Name>ExpectedReturnValue</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Description>Return value after deposit. (Used only for equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>851</Tag>
+          <Name>LastLiquidityInd</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Indicator to identify whether this fill was a result of a liquidity provider providing or liquidity taker taking the liquidity. Applicable only for OrdStatus (39) of Partial or Filled.</Description>
+        </Field>
+        <Field>
+          <Tag>6636</Tag>
+          <Name>StipulationValue</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Set to "Y" if Trade occurred for replenishment of own iceberg-order</Description>
+        </Field>
+        <Field>
+          <Tag>10126</Tag>
+          <Name>PreciseBalance</Name>
+          <Required>N</Required>
+          <Type>Qty</Type>
+          <Description>Precise shares quantity. (Used only for equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>10529</Tag>
+          <Name>TradeSessionDate</Name>
+          <Required>N</Required>
+          <Type>LocalMktDate</Type>
+          <Description>Date of trading session where the order or trade was registered. For weekend trading this field contains calendar date of nearest normal session</Description>
+        </Field>
+        <Field>
+          <Tag>18183</Tag>
+          <Name>OrderDate</Name>
+          <Required>N</Required>
+          <Type>LocalMktDate</Type>
+          <Description>Calendar date of order entry</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+  </Messages>
+
+  <Components>
+
+    <!-- Instrument -->
+    <Component>
+      <Name>Instrument</Name>
+      <Description>The &lt;Instrument&gt; component block describes security which is traded the exchange.</Description>
+      <Fields>
+        <Field>
+          <Tag>55</Tag>
+          <Name>Symbol</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Size>12</Size>
+          <Description>Ticker symbol. The MOEX internal instrument identifier, SecCode</Description>
+        </Field>
+        <Field>
+          <Tag>460</Tag>
+          <Name>Product</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Indicates the type of product the security is associated with. (Used only for Currency (FX) market)</Description>
+        </Field>
+        <Field>
+          <Tag>461</Tag>
+          <Name>CFICode</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Indicates the type of security using ISO 10962 standard, Classification of Financial Instruments (CFI code) values. (Used only for Currency market)</Description>
+        </Field>
+        <Field>
+          <Tag>167</Tag>
+          <Name>SecurityType</Name>
+          <Required>C</Required>
+          <Type>String</Type>
+          <Description>Indicates type of security. Conditionally required for REPO with CCP order: you should use 167=REPO tag value, otherwise REPO with CCP order will be rejected.</Description>
+        </Field>
+      </Fields>
+    </Component>
+
+    <!-- YieldData -->
+    <Component>
+      <Name>YieldData</Name>
+      <Description>The &lt;Yield Data&gt; component block describes security yield.</Description>
+      <Fields>
+        <Field>
+          <Tag>236</Tag>
+          <Name>Yield</Name>
+          <Required>N</Required>
+          <Type>Percentage</Type>
+          <Description>Yield calculated at trade price. Used only for Equities market.</Description>
+        </Field>
+      </Fields>
+    </Component>
+
+    <!-- Parties -->
+    <Component>
+      <Name>Parties</Name>
+      <Description>The &lt;Parties&gt; component block is used to define parties of order or trade.</Description>
+      <Fields>
+        <Group>
+          <Name>NoPartyID</Name>
+          <Required>N</Required>
+        </Group>
+      </Fields>
+    </Component>
+
+    <!-- CommissionData -->
+    <Component>
+      <Name>CommissionData</Name>
+      <Description>The &lt;Commission Data&gt; component block defines total trade commission.</Description>
+      <Fields>
+        <Field>
+          <Tag>12</Tag>
+          <Name>Commission</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Size>16</Size>
+          <Decimals>2</Decimals>
+          <Description>Commission, expressed in unit of currency as defined by trading rules for each instrument</Description>
+        </Field>
+        <Field>
+          <Tag>13</Tag>
+          <Name>CommType</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Commission type Equities</Description>
+        </Field>
+      </Fields>
+    </Component>
+
+    <!-- FinancingDetails -->
+    <Component>
+      <Name>FinancingDetails</Name>
+      <Description>The &lt;Financing Details&gt; component block is used to define the financing details of a deal.</Description>
+      <Fields>
+        <Field>
+          <Tag>916</Tag>
+          <Name>StartDate</Name>
+          <Required>N</Required>
+          <Type>LocalMktDate</Type>
+          <Description>Start date of a financing deal, i.e. the date the buyer pays the seller cash and takes control of the collateral.</Description>
+        </Field>
+        <Field>
+          <Tag>917</Tag>
+          <Name>EndDate</Name>
+          <Required>N</Required>
+          <Type>LocalMktDate</Type>
+          <Description>End date of a financing deal, i.e. the date the seller reimburses the buyer and takes back control of the collateral. (Used only for equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>919</Tag>
+          <Name>DeliveryType</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Identifies type of settlement.</Description>
+        </Field>
+      </Fields>
+    </Component>
+
+    <!-- UnderlyingInstrument -->
+    <Component>
+      <Name>UnderlyingInstrument</Name>
+      <Description>The &lt;Underlying Instrument&gt; component block is used to provide additional information about security.</Description>
+      <Fields>
+        <Field>
+          <Tag>311</Tag>
+          <Name>UnderlyingSymbol</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Underlying security's Symbol. (Used only for equities market)</Description>
+        </Field>
+        <Component>
+          <Name>UnderlyingStipulations</Name>
+          <Required>N</Required>
+        </Component>
+      </Fields>
+    </Component>
+
+    <!-- UnderlyingStipulations -->
+    <Component>
+      <Name>UnderlyingStipulations</Name>
+      <Description>The &lt;Underlying Stipulations&gt; component block is used to provide additional information about discounts.</Description>
+      <Fields>
+        <Group>
+          <Name>NoUnderlyingStips</Name>
+          <Required>N</Required>
+        </Group>
+      </Fields>
+    </Component>
+
+  </Components>
+
+  <Groups>
+
+    <!-- NoPartyID (453) -->
+    <Group>
+      <Name>NoPartyID</Name>
+      <AnchorTag>453</AnchorTag>
+      <Fields>
+        <Field>
+          <Tag>448</Tag>
+          <Name>PartyID</Name>
+          <Required>C</Required>
+          <Type>String</Type>
+          <Size>12</Size>
+          <Description>Party identifier/code. Required if PartyIDSource is specified. Required if NoPartyIDs &gt; 0.</Description>
+        </Field>
+        <Field>
+          <Tag>447</Tag>
+          <Name>PartyIDSource</Name>
+          <Required>C</Required>
+          <Type>Char</Type>
+          <Description>Identifies class or source of the PartyID (448) value. Required if PartyID (448) is specified. Only constant value 'D' is used.</Description>
+        </Field>
+        <Field>
+          <Tag>452</Tag>
+          <Name>PartyRole</Name>
+          <Required>C</Required>
+          <Type>Int</Type>
+          <Size>2</Size>
+          <Description>Identifies the type or role of the PartyID (448) specified.</Description>
+        </Field>
+      </Fields>
+    </Group>
+
+    <!-- NoUnderlyings (711) -->
+    <Group>
+      <Name>NoUnderlyings</Name>
+      <AnchorTag>711</AnchorTag>
+      <Fields>
+        <Component>
+          <Name>UnderlyingInstrument</Name>
+          <Required>N</Required>
+        </Component>
+      </Fields>
+    </Group>
+
+    <!-- NoUnderlyingStips (887) -->
+    <Group>
+      <Name>NoUnderlyingStips</Name>
+      <AnchorTag>887</AnchorTag>
+      <Fields>
+        <Field>
+          <Tag>888</Tag>
+          <Name>UnderlyingStipType</Name>
+          <Required>C</Required>
+          <Type>String</Type>
+          <Description>Type of stipulation. Required if NoUnderlyingStips (887) &gt;0. (Used only for Equities market)</Description>
+        </Field>
+        <Field>
+          <Tag>889</Tag>
+          <Name>UnderlyingStipValue</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Value of stipulation. (Used only for equities market)</Description>
+        </Field>
+      </Fields>
+    </Group>
+
+    <!-- NoSides (552) -->
+    <Group>
+      <Name>NoSides</Name>
+      <AnchorTag>552</AnchorTag>
+      <Fields>
+        <Field>
+          <Tag>54</Tag>
+          <Name>Side</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+          <Description>Side of order.</Description>
+        </Field>
+        <Field>
+          <Tag>37</Tag>
+          <Name>OrderID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>MOEX assigned Order number that resulted in a trade.</Description>
+        </Field>
+        <Field>
+          <Tag>11</Tag>
+          <Name>ClOrdID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Unique identifier of the order as assigned by institution or by the intermediary with closest association with the investor. Contains the value of BROKERREF field of an order in the native MOEX trading system ORDERS table; can be nonunique when the order was not placed via MFIX Transactional.</Description>
+        </Field>
+        <Field>
+          <Tag>526</Tag>
+          <Name>SecondaryClOrdID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>EXTREF field of executed order in the MOEX trading system Orders table.</Description>
+        </Field>
+        <Component>
+          <Name>Parties</Name>
+          <Required>N</Required>
+        </Component>
+        <Field>
+          <Tag>1</Tag>
+          <Name>Account</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Account mnemonic as agreed between buy and sell sides. This field is used to represent trading account.</Description>
+        </Field>
+        <Field>
+          <Tag>336</Tag>
+          <Name>TradingSessionID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Identifier for Trading Session is used to represent SECBOARD.</Description>
+        </Field>
+        <Field>
+          <Tag>625</Tag>
+          <Name>TradingSessionSubID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Period of trading session.</Description>
+        </Field>
+        <Component>
+          <Name>CommissionData</Name>
+          <Required>N</Required>
+        </Component>
+        <Field>
+          <Tag>381</Tag>
+          <Name>GrossTradeAmt</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Description>Amount of this trade expressed in units of currency.</Description>
+        </Field>
+        <Field>
+          <Tag>159</Tag>
+          <Name>AccruedInterestAmt</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Description>Amount of Accrued Interest for convertible bonds and fixed income (Used only for Equities market).</Description>
+        </Field>
+        <Field>
+          <Tag>119</Tag>
+          <Name>SettlCurrAmt</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Description>Value of trade by face value, expressed in the currency in which the Security is nominated (Used only for equities market).</Description>
+        </Field>
+        <Field>
+          <Tag>920</Tag>
+          <Name>EndAccruedInterestAmt</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Description>Accrued Interest Amount applicable to a financing transaction on the End Date (Used only for equities market).</Description>
+        </Field>
+        <Field>
+          <Tag>921</Tag>
+          <Name>StartCash</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Description>Starting dirty cash consideration of a financing deal i.e. paid to the seller on the Start Date (Used only for Equities market).</Description>
+        </Field>
+        <Field>
+          <Tag>922</Tag>
+          <Name>EndCash</Name>
+          <Required>N</Required>
+          <Type>Amt</Type>
+          <Description>Ending dirty cash consideration of a financing deal. i.e. reimbursed to the buyer on the End Date (Used only for Equities market).</Description>
+        </Field>
+        <Group>
+          <Name>NoMiscFees</Name>
+          <Required>N</Required>
+        </Group>
+        <Field>
+          <Tag>162</Tag>
+          <Name>SettlInstID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Unique identifier for Settlement Instruction.</Description>
+        </Field>
+      </Fields>
+    </Group>
+
+    <!-- NoMiscFees (136) -->
+    <Group>
+      <Name>NoMiscFees</Name>
+      <AnchorTag>136</AnchorTag>
+      <Fields>
+        <Field>
+          <Tag>137</Tag>
+          <Name>MiscFeeAmt</Name>
+          <Required>C</Required>
+          <Type>Amt</Type>
+          <Description>Miscellaneous fee value is used to represent the amount of trade commission. Required if NoMiscFees (136) &gt; 0.</Description>
+        </Field>
+        <Field>
+          <Tag>139</Tag>
+          <Name>MiscFeeType</Name>
+          <Required>C</Required>
+          <Type>Int</Type>
+          <Description>Miscellaneous fee value is used to represent type of trade commission. Required if NoMiscFees (136) &gt; 0.</Description>
+        </Field>
+      </Fields>
+    </Group>
+
+  </Groups>
+
+  <Values>
+
+    <!-- BeginString -->
+    <Value>
+      <Type>BeginString</Type>
+      <Enum>FIX.4.4</Enum>
+      <Kind>Static</Kind>
+      <Description>FIX 4.4</Description>
+    </Value>
+
+    <!-- MsgType -->
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>A</Enum>
+      <Description>Logon</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>5</Enum>
+      <Description>Logout</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>0</Enum>
+      <Description>Heartbeat</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>1</Enum>
+      <Description>Test Request</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>2</Enum>
+      <Description>Resend Request</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>4</Enum>
+      <Description>Sequence Reset</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>3</Enum>
+      <Description>Reject</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>h</Enum>
+      <Description>Trading Session Status</Description>
+    </Value>
+
+    <Value>
+      <Type>MsgType</Type>
+      <Enum>AE</Enum>
+      <Description>Trade Capture Report</Description>
+    </Value>
+
+    <!-- PossDupFlag -->
+    <Value>
+      <Type>PossDupFlag</Type>
+      <Enum>Y</Enum>
+      <Description>Possible duplicate</Description>
+    </Value>
+
+    <Value>
+      <Type>PossDupFlag</Type>
+      <Enum>N</Enum>
+      <Description>Original transmission</Description>
+    </Value>
+
+    <!-- PossResend -->
+    <Value>
+      <Type>PossResend</Type>
+      <Enum>Y</Enum>
+      <Description>Possible resend</Description>
+    </Value>
+
+    <Value>
+      <Type>PossResend</Type>
+      <Enum>N</Enum>
+      <Description>Original transmission</Description>
+    </Value>
+
+    <!-- Product -->
+    <Value>
+      <Type>Product</Type>
+      <Enum>4</Enum>
+      <Description>Currency</Description>
+    </Value>
+
+    <!-- CFICode -->
+    <Value>
+      <Type>CFICode</Type>
+      <Enum>MRCXXX</Enum>
+      <Description>Misc, Referential Instrument, Currency [FOR]</Description>
+    </Value>
+
+    <!-- SecurityType -->
+    <Value>
+      <Type>SecurityType</Type>
+      <Enum>FXSPOT</Enum>
+      <Description>FX Spot</Description>
+    </Value>
+
+    <Value>
+      <Type>SecurityType</Type>
+      <Enum>FXSWAP</Enum>
+      <Description>FX Swap</Description>
+    </Value>
+
+    <Value>
+      <Type>SecurityType</Type>
+      <Enum>FXFWD</Enum>
+      <Description>FX Forward</Description>
+    </Value>
+
+    <Value>
+      <Type>SecurityType</Type>
+      <Enum>FXBKT</Enum>
+      <Description>FXBKT</Description>
+    </Value>
+
+    <Value>
+      <Type>SecurityType</Type>
+      <Enum>REPO</Enum>
+      <Description>REPO with CCP</Description>
+    </Value>
+
+    <Value>
+      <Type>SecurityType</Type>
+      <Enum>FOR</Enum>
+      <Description>deliverable FX futures</Description>
+    </Value>
+
+    <!-- PartyIDSource -->
+    <Value>
+      <Type>PartyIDSource</Type>
+      <Enum>D</Enum>
+      <Description>Proprietary/Custom code</Description>
+    </Value>
+
+    <!-- PartyRole -->
+    <Value>
+      <Type>PartyRole</Type>
+      <Enum>1</Enum>
+      <Description>Executing Firm</Description>
+    </Value>
+
+    <Value>
+      <Type>PartyRole</Type>
+      <Enum>3</Enum>
+      <Description>Client ID</Description>
+    </Value>
+
+    <Value>
+      <Type>PartyRole</Type>
+      <Enum>12</Enum>
+      <Description>Executing Trader</Description>
+    </Value>
+
+    <Value>
+      <Type>PartyRole</Type>
+      <Enum>17</Enum>
+      <Description>Contra Firm</Description>
+    </Value>
+
+    <!-- CommType -->
+    <Value>
+      <Type>CommType</Type>
+      <Enum>3</Enum>
+      <Description>absolute (total monetary amount)</Description>
+    </Value>
+
+    <Value>
+      <Type>CommType</Type>
+      <Enum>100</Enum>
+      <Description>points per quick settlement instruction</Description>
+    </Value>
+
+    <!-- DeliveryType -->
+    <Value>
+      <Type>DeliveryType</Type>
+      <Enum>3</Enum>
+      <Description>Hold In Custody</Description>
+    </Value>
+
+    <!-- EncryptMethod -->
+    <Value>
+      <Type>EncryptMethod</Type>
+      <Enum>0</Enum>
+      <Description>None</Description>
+    </Value>
+
+    <!-- ResetSeqNumFlag -->
+    <Value>
+      <Type>ResetSeqNumFlag</Type>
+      <Enum>Y</Enum>
+      <Description>Yes</Description>
+    </Value>
+
+    <Value>
+      <Type>ResetSeqNumFlag</Type>
+      <Enum>N</Enum>
+      <Description>No</Description>
+    </Value>
+
+    <!-- SessionStatus -->
+    <Value>
+      <Type>SessionStatus</Type>
+      <Enum>0</Enum>
+      <Description>Session Active</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionStatus</Type>
+      <Enum>3</Enum>
+      <Description>New password doesn't comply with the policy</Description>
+    </Value>
+
+    <!-- CancelOnDisconnect -->
+    <Value>
+      <Type>CancelOnDisconnect</Type>
+      <Enum>A</Enum>
+      <Description>COD is activated until the next logon</Description>
+    </Value>
+
+    <!-- LanguageID -->
+    <Value>
+      <Type>LanguageID</Type>
+      <Enum>R</Enum>
+      <Description>Russian</Description>
+    </Value>
+
+    <Value>
+      <Type>LanguageID</Type>
+      <Enum>E</Enum>
+      <Description>English</Description>
+    </Value>
+
+    <!-- GapFillFlag -->
+    <Value>
+      <Type>GapFillFlag</Type>
+      <Enum>Y</Enum>
+      <Description>Gap Fill message, MsgSeqNum field valid</Description>
+    </Value>
+
+    <Value>
+      <Type>GapFillFlag</Type>
+      <Enum>N</Enum>
+      <Description>Sequence Reset, ignore MsgSeqNum</Description>
+    </Value>
+
+    <!-- SessionRejectReason -->
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>0</Enum>
+      <Description>Invalid tag number</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>1</Enum>
+      <Description>Required tag missing</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>2</Enum>
+      <Description>Tag not defined for this message type</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>3</Enum>
+      <Description>Undefined tag</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>4</Enum>
+      <Description>Tag specified without a value</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>5</Enum>
+      <Description>Value is incorrect (out of range) for this tag</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>6</Enum>
+      <Description>Incorrect data format for value</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>7</Enum>
+      <Description>Decryption problem</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>8</Enum>
+      <Description>Signature problem</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>9</Enum>
+      <Description>CompID problem</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>10</Enum>
+      <Description>SendingTime accuracy problem</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>11</Enum>
+      <Description>Invalid MsgType</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>12</Enum>
+      <Description>XML validation error</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>13</Enum>
+      <Description>Tag appears more than once</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>14</Enum>
+      <Description>Tag specified out of required order</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>15</Enum>
+      <Description>Repeating group fields out of order</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>16</Enum>
+      <Description>Incorrect NumInGroup count for repeating group</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>17</Enum>
+      <Description>Non "data" value includes field delimiter</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>99</Enum>
+      <Description>Other</Description>
+    </Value>
+
+    <!-- UnsolicitedIndicator -->
+    <Value>
+      <Type>UnsolicitedIndicator</Type>
+      <Enum>Y</Enum>
+      <Description>Yes</Description>
+    </Value>
+
+    <!-- TradSesStatus -->
+    <Value>
+      <Type>TradSesStatus</Type>
+      <Enum>100</Enum>
+      <Description>Trading system restarted</Description>
+    </Value>
+
+    <Value>
+      <Type>TradSesStatus</Type>
+      <Enum>101</Enum>
+      <Description>Connection to MOEX market established</Description>
+    </Value>
+
+    <Value>
+      <Type>TradSesStatus</Type>
+      <Enum>102</Enum>
+      <Description>Connection to MOEX market terminated correctly</Description>
+    </Value>
+
+    <Value>
+      <Type>TradSesStatus</Type>
+      <Enum>103</Enum>
+      <Description>Connection to MOEX market terminated non-gracefully</Description>
+    </Value>
+
+    <Value>
+      <Type>TradSesStatus</Type>
+      <Enum>104</Enum>
+      <Description>Reconnecting to MOEX market</Description>
+    </Value>
+
+    <!-- TrdType -->
+    <Value>
+      <Type>TrdType</Type>
+      <Enum>0</Enum>
+      <Description>Regular Trade</Description>
+    </Value>
+
+    <Value>
+      <Type>TrdType</Type>
+      <Enum>2</Enum>
+      <Description>REPO with CCP</Description>
+    </Value>
+
+    <Value>
+      <Type>TrdType</Type>
+      <Enum>22</Enum>
+      <Description>Privately Negotiated Trades</Description>
+    </Value>
+
+    <Value>
+      <Type>TrdType</Type>
+      <Enum>53</Enum>
+      <Description>Repurchase agreement</Description>
+    </Value>
+
+    <Value>
+      <Type>TrdType</Type>
+      <Enum>101</Enum>
+      <Description>Margin call</Description>
+    </Value>
+
+    <Value>
+      <Type>TrdType</Type>
+      <Enum>102</Enum>
+      <Description>REPO with CCP assets refund technical deal</Description>
+    </Value>
+
+    <Value>
+      <Type>TrdType</Type>
+      <Enum>F</Enum>
+      <Description>Money/Securities transfer</Description>
+    </Value>
+
+    <!-- TrdSubType -->
+    <Value>
+      <Type>TrdSubType</Type>
+      <Enum>1</Enum>
+      <Description>1st REPO leg</Description>
+    </Value>
+
+    <Value>
+      <Type>TrdSubType</Type>
+      <Enum>2</Enum>
+      <Description>2nd REPO leg</Description>
+    </Value>
+
+    <Value>
+      <Type>TrdSubType</Type>
+      <Enum>3</Enum>
+      <Description>Settlement trade for SWAP</Description>
+    </Value>
+
+    <Value>
+      <Type>TrdSubType</Type>
+      <Enum>4</Enum>
+      <Description>Settlement trade for currency basket</Description>
+    </Value>
+
+    <Value>
+      <Type>TrdSubType</Type>
+      <Enum>5</Enum>
+      <Description>REPO with CCP</Description>
+    </Value>
+
+    <Value>
+      <Type>TrdSubType</Type>
+      <Enum>6</Enum>
+      <Description>1st REPO with CCP leg</Description>
+    </Value>
+
+    <Value>
+      <Type>TrdSubType</Type>
+      <Enum>7</Enum>
+      <Description>2nd REPO with CCP leg</Description>
+    </Value>
+
+    <Value>
+      <Type>TrdSubType</Type>
+      <Enum>8</Enum>
+      <Description>Negotiated REPO with CCP deal</Description>
+    </Value>
+
+    <Value>
+      <Type>TrdSubType</Type>
+      <Enum>9</Enum>
+      <Description>1st negotiated REPO with CCP deal leg</Description>
+    </Value>
+
+    <Value>
+      <Type>TrdSubType</Type>
+      <Enum>10</Enum>
+      <Description>2nd negotiated REPO with CCP deal leg</Description>
+    </Value>
+
+    <!-- ExecType -->
+    <Value>
+      <Type>ExecType</Type>
+      <Enum>F</Enum>
+      <Description>Trade</Description>
+    </Value>
+
+    <!-- PreviouslyReported -->
+    <Value>
+      <Type>PreviouslyReported</Type>
+      <Enum>N</Enum>
+      <Description>not reported to counterparty</Description>
+    </Value>
+
+    <!-- SettlType -->
+    <Value>
+      <Type>SettlType</Type>
+      <Enum>1</Enum>
+      <Description>Cash</Description>
+    </Value>
+
+    <Value>
+      <Type>SettlType</Type>
+      <Enum>2</Enum>
+      <Description>Next Day (T+1)</Description>
+    </Value>
+
+    <Value>
+      <Type>SettlType</Type>
+      <Enum>3</Enum>
+      <Description>T+2</Description>
+    </Value>
+
+    <Value>
+      <Type>SettlType</Type>
+      <Enum>4</Enum>
+      <Description>T+3</Description>
+    </Value>
+
+    <Value>
+      <Type>SettlType</Type>
+      <Enum>5</Enum>
+      <Description>T+4</Description>
+    </Value>
+
+    <Value>
+      <Type>SettlType</Type>
+      <Enum>6</Enum>
+      <Description>Future</Description>
+    </Value>
+
+    <!-- GAP: SettlType (63) 'Dx', 'Wx', 'Mx' and 'Yx' (amount of days, weeks, months, years); patterns with a count x, not fixed codes -->
+
+    <!-- Side -->
+    <Value>
+      <Type>Side</Type>
+      <Enum>1</Enum>
+      <Description>Buy</Description>
+    </Value>
+
+    <Value>
+      <Type>Side</Type>
+      <Enum>2</Enum>
+      <Description>Sell</Description>
+    </Value>
+
+    <!-- TradingSessionSubID -->
+    <Value>
+      <Type>TradingSessionSubID</Type>
+      <Enum>OPEN</Enum>
+      <Description>opening period</Description>
+    </Value>
+
+    <Value>
+      <Type>TradingSessionSubID</Type>
+      <Enum>S</Enum>
+      <Description>opening auction period</Description>
+    </Value>
+
+    <Value>
+      <Type>TradingSessionSubID</Type>
+      <Enum>N</Enum>
+      <Description>normal trading period</Description>
+    </Value>
+
+    <Value>
+      <Type>TradingSessionSubID</Type>
+      <Enum>CLOS</Enum>
+      <Description>closing period</Description>
+    </Value>
+
+    <Value>
+      <Type>TradingSessionSubID</Type>
+      <Enum>L</Enum>
+      <Description>closing auction</Description>
+    </Value>
+
+    <Value>
+      <Type>TradingSessionSubID</Type>
+      <Enum>D</Enum>
+      <Description>dark pool auction period</Description>
+    </Value>
+
+    <Value>
+      <Type>TradingSessionSubID</Type>
+      <Enum>I</Enum>
+      <Description>discrete auction period</Description>
+    </Value>
+
+    <Value>
+      <Type>TradingSessionSubID</Type>
+      <Enum>E</Enum>
+      <Description>Trading at the closing auction price period</Description>
+    </Value>
+
+    <Value>
+      <Type>TradingSessionSubID</Type>
+      <Enum>IPO</Enum>
+      <Description>primary distribution</Description>
+    </Value>
+
+    <!-- MiscFeeType -->
+    <Value>
+      <Type>MiscFeeType</Type>
+      <Enum>4</Enum>
+      <Description>Exchange fees</Description>
+    </Value>
+
+    <Value>
+      <Type>MiscFeeType</Type>
+      <Enum>98</Enum>
+      <Description>Clearing fees</Description>
+    </Value>
+
+    <Value>
+      <Type>MiscFeeType</Type>
+      <Enum>99</Enum>
+      <Description>Technical support fees</Description>
+    </Value>
+
+    <!-- TradeThruTime -->
+    <Value>
+      <Type>TradeThruTime</Type>
+      <Enum>C</Enum>
+      <Description>Order in Closing Auction</Description>
+    </Value>
+
+    <!-- LastLiquidityInd -->
+    <Value>
+      <Type>LastLiquidityInd</Type>
+      <Enum>1</Enum>
+      <Description>Added Liquidity</Description>
+    </Value>
+
+    <Value>
+      <Type>LastLiquidityInd</Type>
+      <Enum>2</Enum>
+      <Description>Removed Liquidity</Description>
+    </Value>
+
+    <!-- StipulationValue -->
+    <Value>
+      <Type>StipulationValue</Type>
+      <Enum>Y</Enum>
+      <Description>Yes</Description>
+    </Value>
+
+    <Value>
+      <Type>StipulationValue</Type>
+      <Enum>N</Enum>
+      <Description>No</Description>
+    </Value>
+
+  </Values>
+
+</OmiFixPdf>

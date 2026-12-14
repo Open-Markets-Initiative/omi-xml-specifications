@@ -14,6 +14,7 @@
 | IexEquities | IexTpGapFill | Tcp | 1.26 | [files](Iex.IexEquities.IexTpGapFill.Tcp.v1.26/) |
 | IexEquities | IexTpHeader | Udp | 1.0 | [files](Iex.IexEquities.IexTpHeader.Udp.v1.0/) |
 | IexEquities | OrderEntry | Fix | 2.91 | [files](Iex.IexEquities.OrderEntry.Fix.v2.91/) |
+| IexEquities | OrderEntry | Fix | 3.12 | [files](Iex.IexEquities.OrderEntry.Fix.v3.12/) |
 | IexEquities | Tops | IexTp | 1.56 | [files](Iex.IexEquities.Tops.IexTp.v1.56/) |
 | IexEquities | Tops | IexTp | 1.64 | [files](Iex.IexEquities.Tops.IexTp.v1.64/) |
 | IexEquities | Tops | IexTp | 1.66 | [files](Iex.IexEquities.Tops.IexTp.v1.66/) |
@@ -23,6 +24,7 @@
 | IexOptions | MarketData | Sbe | 1.03 | [files](Iex.IexOptions.MarketData.Sbe.v1.03/) |
 | IexOptions | MarketData | Sbe | 1.04 | [files](Iex.IexOptions.MarketData.Sbe.v1.04/) |
 | IexOptions | OrderEntry | Fix | 1.01 | [files](Iex.IexOptions.OrderEntry.Fix.v1.01/) |
+| IexOptions | OrderEntry | Fix | 1.04 | [files](Iex.IexOptions.OrderEntry.Fix.v1.04/) |
 | IexOptions | Session | Sbe | 1.01 | [files](Iex.IexOptions.Session.Sbe.v1.01/) |
 
 

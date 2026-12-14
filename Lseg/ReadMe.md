@@ -100,12 +100,15 @@
 | TradeEcho | Mifid2PostTrade | Gtp | 24.4 | private |
 | TradeEcho | Mifid2PostTrade | Gtp | 27.2.2 | private |
 | TradeEcho | Mifid2PostTrade | Gtp | 28.2.1 | private |
+| TradeEcho | Mifid2PostTrade | Gtp | 29.2.1 | private |
 | TradeEcho | Mifid2PostTradeRecovery | Gtp | 24.4 | private |
 | TradeEcho | Mifid2PostTradeRecovery | Gtp | 27.2.2 | private |
 | TradeEcho | Mifid2PostTradeRecovery | Gtp | 28.2.1 | private |
+| TradeEcho | Mifid2PostTradeRecovery | Gtp | 29.2.1 | private |
 | TradeEcho | Mifid2PostTradeReplay | Gtp | 24.4 | private |
 | TradeEcho | Mifid2PostTradeReplay | Gtp | 27.2.2 | private |
 | TradeEcho | Mifid2PostTradeReplay | Gtp | 28.2.1 | private |
+| TradeEcho | Mifid2PostTradeReplay | Gtp | 29.2.1 | private |
 | Turquoise | Analytics | Gtp | 24.4 | private |
 | Turquoise | Analytics | Gtp | 26.3 | private |
 | Turquoise | Level1 | Gtp | 24.4 | private |

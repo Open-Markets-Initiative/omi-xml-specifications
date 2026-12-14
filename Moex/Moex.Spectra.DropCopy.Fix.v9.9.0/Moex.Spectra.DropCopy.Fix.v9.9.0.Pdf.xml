@@ -1,0 +1,980 @@
+<OmiFixPdf>
+
+  <!-- Standard Header (2.2, p8-9) -->
+  <Header>
+    <Fields>
+      <Field>
+        <Tag>8</Tag>
+        <Name>BeginString</Name>
+        <Required>Y</Required>
+        <Type>String</Type>
+        <Size>7</Size>
+        <Fixed>Y</Fixed>
+        <Description>Specifies message start and protocol version.</Description>
+      </Field>
+      <Field>
+        <Tag>9</Tag>
+        <Name>BodyLength</Name>
+        <Required>Y</Required>
+        <Type>Length</Type>
+        <Fixed>Y</Fixed>
+        <Description>Message body length. Calculated in accordance with the standards.</Description>
+      </Field>
+      <Field>
+        <Tag>35</Tag>
+        <Name>MsgType</Name>
+        <Required>Y</Required>
+        <Type>String</Type>
+        <Size>10</Size>
+        <Fixed>Y</Fixed>
+        <Description>The MsgType ID which is unique for every message.</Description>
+      </Field>
+      <Field>
+        <Tag>49</Tag>
+        <Name>SenderCompID</Name>
+        <Required>Y</Required>
+        <Type>String</Type>
+        <Size>64</Size>
+        <Description>Sender ID. The allowable values are specified by the exchange individually for every trading firm (broker firm).</Description>
+      </Field>
+      <Field>
+        <Tag>56</Tag>
+        <Name>TargetCompID</Name>
+        <Required>Y</Required>
+        <Type>String</Type>
+        <Description>Recipient ID. (FIX-gate ID).</Description>
+      </Field>
+      <Field>
+        <Tag>34</Tag>
+        <Name>MsgSeqNum</Name>
+        <Required>Y</Required>
+        <Type>SeqNum</Type>
+        <Description>Message sequential number.</Description>
+      </Field>
+      <Field>
+        <Tag>52</Tag>
+        <Name>SendingTime</Name>
+        <Required>Y</Required>
+        <Type>UTCTimestamp</Type>
+        <Description>Message sending time.</Description>
+      </Field>
+      <Field>
+        <Tag>122</Tag>
+        <Name>OrigSendingTime</Name>
+        <Required>N</Required>
+        <Type>UTCTimestamp</Type>
+        <Description>Original message transmission time when resending messages in reply to resend request (message Resend Request (2)), in UTC. Mandatory if a message is sent in reply to resend request.</Description>
+      </Field>
+      <Field>
+        <Tag>97</Tag>
+        <Name>PossResend</Name>
+        <Required>N</Required>
+        <Type>Boolean</Type>
+        <Description>Indicates the message containing some data which had been already sent with another sequential number.</Description>
+      </Field>
+      <Field>
+        <Tag>43</Tag>
+        <Name>PossDupFlag</Name>
+        <Required>N</Required>
+        <Type>Boolean</Type>
+        <Description>Indicates the allowance for resending message using the same sequential number.</Description>
+      </Field>
+    </Fields>
+  </Header>
+
+  <!-- Standard Trailer (2.3, p9) -->
+  <Trailer>
+    <Fields>
+      <Field>
+        <Tag>10</Tag>
+        <Name>CheckSum</Name>
+        <Required>Y</Required>
+        <Type>String</Type>
+        <Size>3</Size>
+        <Fixed>Y</Fixed>
+        <Description>Message checksum. For calculation method description see FIX, Volume 2: 'Checksum Calculation'.</Description>
+      </Field>
+    </Fields>
+  </Trailer>
+
+  <Messages>
+
+    <!-- Session Messages (5.1, p36: the standard FIX session; tables from 3.1) -->
+    <!-- Logon (A), 3.1.1, p15 -->
+    <Message>
+      <Name>Logon</Name>
+      <MsgType>A</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>Initiates or confirms session start. This message must be the first in every session.</Description>
+      <Fields>
+        <Field>
+          <Tag>98</Tag>
+          <Name>EncryptMethod</Name>
+          <Required>Y</Required>
+          <Type>Int</Type>
+          <Description>Encryption method. Must be set to '0' - NONE_OTHER - no message encryption.</Description>
+        </Field>
+        <Field>
+          <Tag>108</Tag>
+          <Name>HeartBtInt</Name>
+          <Required>Y</Required>
+          <Type>Int</Type>
+          <Description>Heartbeat messages sending interval.</Description>
+        </Field>
+        <Field>
+          <Tag>141</Tag>
+          <Name>ResetSeqNumFlag</Name>
+          <Required>N</Required>
+          <Type>Boolean</Type>
+          <Description>Reset messages sequence for both parties.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Logout (5), 3.1.2, p15 -->
+    <Message>
+      <Name>Logout</Name>
+      <MsgType>5</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>Initiates or confirms session termination.</Description>
+      <Fields>
+        <Field>
+          <Tag>58</Tag>
+          <Name>Text</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Reason for session termination</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Heartbeat (0), 3.1.3, p15 -->
+    <Message>
+      <Name>Heartbeat</Name>
+      <MsgType>0</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>Ensures that session is up and running.</Description>
+      <Fields>
+        <Field>
+          <Tag>112</Tag>
+          <Name>TestReqID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Mandatory if sent in response to the 'Test Request' message.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- TestRequest (1), 3.1.4, p15 -->
+    <Message>
+      <Name>TestRequest</Name>
+      <MsgType>1</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>The message calls/initiates/requests the 'Heartbeat' message from the opposite party.</Description>
+      <Fields>
+        <Field>
+          <Tag>112</Tag>
+          <Name>TestReqID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Description>Request message ID, returned in the 'Heartbeat' message.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- Reject (3), 3.1.5, p16 -->
+    <Message>
+      <Name>Reject</Name>
+      <MsgType>3</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>The reject message should be issued when a message is received but cannot be properly processed due to a session-level rule violation.</Description>
+      <Fields>
+        <Field>
+          <Tag>45</Tag>
+          <Name>RefSeqNum</Name>
+          <Required>Y</Required>
+          <Type>SeqNum</Type>
+          <Description>Rejected message number.</Description>
+        </Field>
+        <Field>
+          <Tag>371</Tag>
+          <Name>RefTagID</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Invalid field number.</Description>
+        </Field>
+        <Field>
+          <Tag>372</Tag>
+          <Name>RefMsgType</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Rejected message type.</Description>
+        </Field>
+        <Field>
+          <Tag>373</Tag>
+          <Name>SessionRejectReason</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Rejection reason ID.</Description>
+        </Field>
+        <Field>
+          <Tag>58</Tag>
+          <Name>Text</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>Rejection reason details.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- ResendRequest (2), 3.1.6, p16 -->
+    <Message>
+      <Name>ResendRequest</Name>
+      <MsgType>2</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>The message initiates resending of a particular message range.</Description>
+      <Fields>
+        <Field>
+          <Tag>7</Tag>
+          <Name>BeginSeqNo</Name>
+          <Required>Y</Required>
+          <Type>SeqNum</Type>
+          <Description>Number of the first message to resend.</Description>
+        </Field>
+        <Field>
+          <Tag>16</Tag>
+          <Name>EndSeqNo</Name>
+          <Required>Y</Required>
+          <Type>SeqNum</Type>
+          <Description>Number of the last message to resend.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+    <!-- SequenceReset (4), 3.1.7, p16 -->
+    <Message>
+      <Name>SequenceReset</Name>
+      <MsgType>4</MsgType>
+      <Category>admin</Category>
+      <Origin>Client,Exchange</Origin>
+      <Description>Sequence Reset message has Gap Fill and Reset modes.</Description>
+      <Fields>
+        <Field>
+          <Tag>123</Tag>
+          <Name>GapFillFlag</Name>
+          <Required>N</Required>
+          <Type>Boolean</Type>
+          <Description>Mode.</Description>
+        </Field>
+        <Field>
+          <Tag>36</Tag>
+          <Name>NewSeqNo</Name>
+          <Required>Y</Required>
+          <Type>SeqNum</Type>
+          <Description>New sequence number.</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+
+    <!-- Application Messages -->
+    <!-- ExecutionReport (8), union of 5.2.1-5.2.2 and 5.3.1-5.3.5, p36-42 -->
+    <Message>
+      <Name>ExecutionReport</Name>
+      <MsgType>8</MsgType>
+      <Category>app</Category>
+      <Origin>Exchange</Origin>
+      <Description>Order reports and trades are translated by sending messages 'Execution Report' to clients.</Description>
+      <Fields>
+        <Field>
+          <Tag>11</Tag>
+          <Name>ClOrdID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Size>20</Size>
+          <Description>Order user's ID.</Description>
+        </Field>
+        <Field>
+          <Tag>583</Tag>
+          <Name>ClOrdLinkID</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>External ID.</Description>
+        </Field>
+        <Field>
+          <Tag>41</Tag>
+          <Name>OrigClOrdID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Size>20</Size>
+          <Description>Client's ID of canceled/replaced order.</Description>
+        </Field>
+        <Field>
+          <Tag>150</Tag>
+          <Name>ExecType</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+          <Description>Order status report type (Execution Report).</Description>
+        </Field>
+        <Field>
+          <Tag>39</Tag>
+          <Name>OrdStatus</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+          <Description>Order status.</Description>
+        </Field>
+        <Field>
+          <Tag>17</Tag>
+          <Name>ExecID</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Size>64</Size>
+          <Description>The unique ID generated by FIX Gate for every outcoming 'Execution Report' message.</Description>
+        </Field>
+        <Field>
+          <Tag>37</Tag>
+          <Name>OrderID</Name>
+          <Required>Y</Required>
+          <Type>Int</Type>
+          <Description>Order ID within SPECTRA. The prefix 'DC:F:' stays for futures or multi-leg instruments. The prefix 'DC:O:' stays for option contracts.</Description>
+        </Field>
+        <Field>
+          <Tag>198</Tag>
+          <Name>SecondaryOrderID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Size>64</Size>
+          <Description>Additional order ID. The prefix 'F:' stays for futures or multi-leg instruments. The prefix 'O:' stays for option contracts.</Description>
+        </Field>
+        <Field>
+          <Tag>336</Tag>
+          <Name>TradingSessionID</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Trading session ID.</Description>
+        </Field>
+        <Field>
+          <Tag>1</Tag>
+          <Name>Account</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Size>7</Size>
+          <Description>Client account ID.</Description>
+        </Field>
+        <Field>
+          <Tag>60</Tag>
+          <Name>TransactTime</Name>
+          <Required>N</Required>
+          <Type>UTCTimestamp</Type>
+          <Description>Order status change time. Date format: YYYYMMDD-HH:MM:SS.sssssssss.</Description>
+        </Field>
+        <Field>
+          <Tag>55</Tag>
+          <Name>Symbol</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Size>25</Size>
+          <Description>Instrument symbol ID.</Description>
+        </Field>
+        <Field>
+          <Tag>54</Tag>
+          <Name>Side</Name>
+          <Required>Y</Required>
+          <Type>Char</Type>
+          <Description>Operation direction.</Description>
+        </Field>
+        <Field>
+          <Tag>44</Tag>
+          <Name>Price</Name>
+          <Required>N</Required>
+          <Type>Price</Type>
+          <Decimals>5</Decimals>
+          <Description>Price.</Description>
+        </Field>
+        <Field>
+          <Tag>38</Tag>
+          <Name>OrderQty</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Instrument units quantity (for iceberg order - instrument units quantity for the entire order).</Description>
+        </Field>
+        <Field>
+          <Tag>151</Tag>
+          <Name>LeavesQty</Name>
+          <Required>Y</Required>
+          <Type>Int</Type>
+          <Description>Order amount left to be exercised.</Description>
+        </Field>
+        <Field>
+          <Tag>14</Tag>
+          <Name>CumQty</Name>
+          <Required>Y</Required>
+          <Type>Int</Type>
+          <Description>Total quantity of instruments bought or sold by the order.</Description>
+        </Field>
+        <Field>
+          <Tag>32</Tag>
+          <Name>LastQty</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Instrument quantity in trade.</Description>
+        </Field>
+        <Field>
+          <Tag>6</Tag>
+          <Name>AvgPx</Name>
+          <Required>N</Required>
+          <Type>Price</Type>
+          <Decimals>5</Decimals>
+          <Description>=0</Description>
+        </Field>
+        <Field>
+          <Tag>526</Tag>
+          <Name>SecondaryClOrdID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Size>20</Size>
+          <Description>Comment.</Description>
+        </Field>
+        <Group>
+          <Name>NoPartyIDs</Name>
+          <Required>N</Required>
+        </Group>
+        <Field>
+          <Tag>527</Tag>
+          <Name>SecondaryExecID</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Trade ID.</Description>
+        </Field>
+        <Field>
+          <Tag>31</Tag>
+          <Name>LastPx</Name>
+          <Required>N</Required>
+          <Type>Price</Type>
+          <Decimals>5</Decimals>
+          <Description>Trade price.</Description>
+        </Field>
+        <Group>
+          <Name>NoMiscFees</Name>
+          <Required>N</Required>
+        </Group>
+        <Group>
+          <Name>NoLegs</Name>
+          <Required>N</Required>
+        </Group>
+        <Field>
+          <Tag>377</Tag>
+          <Name>SolicitedFlag</Name>
+          <Required>N</Required>
+          <Type>Boolean</Type>
+          <Description>='N' (Was not solicited)</Description>
+        </Field>
+        <Field>
+          <Tag>797</Tag>
+          <Name>CopyMsgIndicator</Name>
+          <Required>N</Required>
+          <Type>Boolean</Type>
+          <Description>='Y'</Description>
+        </Field>
+        <Field>
+          <Tag>40</Tag>
+          <Name>OrdType</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>=Limit</Description>
+        </Field>
+        <Field>
+          <Tag>20008</Tag>
+          <Name>Flags</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Operation flags.</Description>
+        </Field>
+        <Field>
+          <Tag>20035</Tag>
+          <Name>NccRequest</Name>
+          <Required>Y</Required>
+          <Type>Boolean</Type>
+          <Description>Request to NCC for performing trades with Trading Member (Y/N).</Description>
+        </Field>
+        <Field>
+          <Tag>1138</Tag>
+          <Name>DisplayQty</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>The number of instrument units in the constant component of the volume of the pop-up (visible part) iceberg order. It is broadcast for iceberg orders.</Description>
+        </Field>
+        <Field>
+          <Tag>20036</Tag>
+          <Name>DisplayVarianceQty</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>The value of the random deviation of the volume of the pop-up part of the iceberg order. It is broadcast for iceberg orders.</Description>
+        </Field>
+        <Field>
+          <Tag>1084</Tag>
+          <Name>DisplayMethod</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>= 3 - Random (randomize value). It is broadcast for iceberg orders.</Description>
+        </Field>
+        <Field>
+          <Tag>278</Tag>
+          <Name>MDEntryID</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>The identifier of the pop-up part on the Iceberg order, assigned by the trading system. ID corresponds to the 'MDEntryID' field in the anonymous stream of orders and trades. It is broadcast for iceberg orders.</Description>
+        </Field>
+        <Field>
+          <Tag>20038</Tag>
+          <Name>FirstOrderID</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>ID number of the first order. The prefix 'DC:F:' stays for futures or multi-leg instruments. The prefix 'DC:O:' stays for option contracts.</Description>
+        </Field>
+        <Field>
+          <Tag>9945</Tag>
+          <Name>OrigOrderID</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>ID number of the remote order. The prefix 'DC:F:' stays for futures or multi-leg instruments. The prefix 'DC:O:' stays for option contracts.</Description>
+        </Field>
+        <Field>
+          <Tag>20051</Tag>
+          <Name>Flags2</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Operation flags extension (in addition to the 'Flags' field).</Description>
+        </Field>
+      </Fields>
+    </Message>
+
+  </Messages>
+
+  <Groups>
+
+    <!-- NoPartyIDs (453), 2.5, p9-10; <'Parties' group> rows in 5.2.1-5.3.5 -->
+    <Group>
+      <Name>NoPartyIDs</Name>
+      <AnchorTag>453</AnchorTag>
+      <Fields>
+        <Field>
+          <Tag>448</Tag>
+          <Name>PartyID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Size>64</Size>
+          <Description>Counterparty ID.</Description>
+        </Field>
+        <Field>
+          <Tag>447</Tag>
+          <Name>PartyIDSource</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>PartyID source type.</Description>
+        </Field>
+        <Field>
+          <Tag>452</Tag>
+          <Name>PartyRole</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>ID type.</Description>
+        </Field>
+      </Fields>
+    </Group>
+
+    <!-- NoMiscFees (136), 2.8, p10; '=>' rows in 5.2.1-5.2.2, 5.3.4-5.3.5 -->
+    <Group>
+      <Name>NoMiscFees</Name>
+      <AnchorTag>136</AnchorTag>
+      <Fields>
+        <Field>
+          <Tag>137</Tag>
+          <Name>MiscFeeAmt</Name>
+          <Required>Y</Required>
+          <Type>Price</Type>
+          <Decimals>5</Decimals>
+          <Description>Fee amount.</Description>
+        </Field>
+        <Field>
+          <Tag>139</Tag>
+          <Name>MiscFeeType</Name>
+          <Required>Y</Required>
+          <Type>Int</Type>
+          <Description>Fee type.</Description>
+        </Field>
+      </Fields>
+    </Group>
+
+    <!-- NoLegs (555), 2.7, p10; '=>' rows in 5.2.2, 5.3.5 -->
+    <Group>
+      <Name>NoLegs</Name>
+      <AnchorTag>555</AnchorTag>
+      <Fields>
+        <Field>
+          <Tag>600</Tag>
+          <Name>LegSymbol</Name>
+          <Required>Y</Required>
+          <Type>String</Type>
+          <Size>25</Size>
+          <Description>Symbol ID of a calendar spread futures.</Description>
+        </Field>
+        <Field>
+          <Tag>623</Tag>
+          <Name>LegRatioQty</Name>
+          <Required>N</Required>
+          <Type>Int</Type>
+          <Description>Quantity ratio.</Description>
+        </Field>
+        <Field>
+          <Tag>624</Tag>
+          <Name>LegSide</Name>
+          <Required>N</Required>
+          <Type>Char</Type>
+          <Description>Direction.</Description>
+        </Field>
+        <Field>
+          <Tag>637</Tag>
+          <Name>LegLastPrice</Name>
+          <Required>N</Required>
+          <Type>Price</Type>
+          <Decimals>5</Decimals>
+          <Description>All legs price.</Description>
+        </Field>
+      </Fields>
+    </Group>
+
+  </Groups>
+
+  <Values>
+
+    <!-- BeginString (8) static. Source: Allowable values ="FIX.4.4" (2.2, p8) -->
+    <Value>
+      <Type>BeginString</Type>
+      <Enum>FIX.4.4</Enum>
+      <Kind>Static</Kind>
+      <Description>FIX 4.4</Description>
+    </Value>
+
+    <!-- EncryptMethod (98). Source: Logon (3.1.1, p15) -->
+    <Value>
+      <Type>EncryptMethod</Type>
+      <Enum>0</Enum>
+      <Description>NONE_OTHER - no message encryption</Description>
+    </Value>
+
+    <!-- GapFillFlag (123). Source: Sequence Reset (3.1.7, p16) -->
+    <Value>
+      <Type>GapFillFlag</Type>
+      <Enum>Y</Enum>
+      <Description>Gap Fill mode</Description>
+    </Value>
+
+    <Value>
+      <Type>GapFillFlag</Type>
+      <Enum>N</Enum>
+      <Description>Reset mode</Description>
+    </Value>
+
+    <!-- OrdStatus (39). Source: values printed in 5.2.1-5.3.5 (p36-42), descriptions from 2.10, p11 -->
+    <Value>
+      <Type>OrdStatus</Type>
+      <Enum>0</Enum>
+      <Description>New</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdStatus</Type>
+      <Enum>1</Enum>
+      <Description>Partially filled</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdStatus</Type>
+      <Enum>2</Enum>
+      <Description>Filled</Description>
+    </Value>
+
+    <Value>
+      <Type>OrdStatus</Type>
+      <Enum>4</Enum>
+      <Description>Canceled</Description>
+    </Value>
+
+    <!-- Side (54). Source: 2.10, p11 -->
+    <Value>
+      <Type>Side</Type>
+      <Enum>1</Enum>
+      <Description>Buy</Description>
+    </Value>
+
+    <Value>
+      <Type>Side</Type>
+      <Enum>2</Enum>
+      <Description>Sell</Description>
+    </Value>
+
+    <!-- ExecType (150). Source: values printed in 5.2.1-5.3.5 (p36-42), descriptions from 2.10, p12 -->
+    <Value>
+      <Type>ExecType</Type>
+      <Enum>0</Enum>
+      <Description>New</Description>
+    </Value>
+
+    <Value>
+      <Type>ExecType</Type>
+      <Enum>4</Enum>
+      <Description>Canceled</Description>
+    </Value>
+
+    <Value>
+      <Type>ExecType</Type>
+      <Enum>5</Enum>
+      <Description>Replaced</Description>
+    </Value>
+
+    <Value>
+      <Type>ExecType</Type>
+      <Enum>F</Enum>
+      <Description>Trade</Description>
+    </Value>
+
+
+    <!-- SessionRejectReason (373). Source: 2.10, p12 -->
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>0</Enum>
+      <Description>Incorrect tag</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>1</Enum>
+      <Description>Mandatory field missing</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>2</Enum>
+      <Description>Undefined tag for this message type</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>3</Enum>
+      <Description>Undefined tag</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>4</Enum>
+      <Description>Value missing for this tag</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>5</Enum>
+      <Description>Incorrect value for this tag (vale limits exceeded)</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>6</Enum>
+      <Description>Incorrect data format for this value</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>7</Enum>
+      <Description>Decoding error</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>8</Enum>
+      <Description>Signature error</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>9</Enum>
+      <Description>'CompID' error</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>10</Enum>
+      <Description>'SendingTime' accuracy error</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>11</Enum>
+      <Description>Incorrect message type</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>12</Enum>
+      <Description>XML validation error</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>13</Enum>
+      <Description>Tag already exists</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>14</Enum>
+      <Description>Tags definition order error</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>15</Enum>
+      <Description>Group fields definition order error</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>16</Enum>
+      <Description>Group elements number calculation error ('NumInGroup')</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>17</Enum>
+      <Description>Non-data field contains separator</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>99</Enum>
+      <Description>Other</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>7100</Enum>
+      <Description>Messages limit exceeded</Description>
+    </Value>
+
+    <Value>
+      <Type>SessionRejectReason</Type>
+      <Enum>7101</Enum>
+      <Description>System error</Description>
+    </Value>
+
+
+    <!-- NccRequest (20035). Source: 2.10, p14 -->
+    <Value>
+      <Type>NccRequest</Type>
+      <Enum>Y</Enum>
+      <Description>Request to NCC / Trade resulting from request to NCC</Description>
+    </Value>
+
+    <Value>
+      <Type>NccRequest</Type>
+      <Enum>N</Enum>
+      <Description>Market order / trade</Description>
+    </Value>
+
+    <!-- PartyIDSource (447). Source: 2.5, p9 -->
+    <Value>
+      <Type>PartyIDSource</Type>
+      <Enum>C</Enum>
+      <Description>Generally accepted market participant identifier</Description>
+    </Value>
+
+    <!-- PartyRole (452). Source: 2.5, p9-10 -->
+    <Value>
+      <Type>PartyRole</Type>
+      <Enum>1</Enum>
+      <Description>Executing Firm</Description>
+    </Value>
+
+    <Value>
+      <Type>PartyRole</Type>
+      <Enum>3</Enum>
+      <Description>Client ID</Description>
+    </Value>
+
+    <Value>
+      <Type>PartyRole</Type>
+      <Enum>7</Enum>
+      <Description>EnteringFirm</Description>
+    </Value>
+
+    <Value>
+      <Type>PartyRole</Type>
+      <Enum>17</Enum>
+      <Description>Contra Firm</Description>
+    </Value>
+
+    <Value>
+      <Type>PartyRole</Type>
+      <Enum>18</Enum>
+      <Description>Contra Clearing Firm</Description>
+    </Value>
+
+    <!-- LegSide (624). Source: 2.7, p10 -->
+    <Value>
+      <Type>LegSide</Type>
+      <Enum>1</Enum>
+      <Description>buy</Description>
+    </Value>
+
+    <Value>
+      <Type>LegSide</Type>
+      <Enum>2</Enum>
+      <Description>sell</Description>
+    </Value>
+
+    <!-- MiscFeeType (139). Source: 2.8, p10; 5.2.1-5.2.2, 5.3.4-5.3.5 -->
+    <Value>
+      <Type>MiscFeeType</Type>
+      <Enum>4</Enum>
+      <Description>Exchange Fees</Description>
+    </Value>
+
+    <!-- DisplayMethod (1084). Source: 2.9, p11; 5.3.1, p38 -->
+    <Value>
+      <Type>DisplayMethod</Type>
+      <Enum>3</Enum>
+      <Description>Random (randomize value)</Description>
+    </Value>
+
+    <!-- OrdType (40). Source: '=Limit' in 5.3.1-5.3.3 (p38-40); code '2' from New Order Single (4.1.1, p19) -->
+    <Value>
+      <Type>OrdType</Type>
+      <Enum>2</Enum>
+      <Description>Limit</Description>
+    </Value>
+
+    <!-- SolicitedFlag (377). Source: 5.2.1-5.2.2, 5.3.4-5.3.5 (p36-42) -->
+    <Value>
+      <Type>SolicitedFlag</Type>
+      <Enum>N</Enum>
+      <Description>Was not solicited</Description>
+    </Value>
+
+    <!-- CopyMsgIndicator (797). Source: ='Y' in 5.2.1-5.2.2, 5.3.4-5.3.5 (p36-42); 'Y' = True/Yes from Boolean (2.1, p8) -->
+    <Value>
+      <Type>CopyMsgIndicator</Type>
+      <Enum>Y</Enum>
+      <Description>True/Yes</Description>
+    </Value>
+
+    <!-- GAP: Flags (20008) bit masks (2.10, p13-14); a bitmask has no FIX enum form, and section 5 does not say which of the 2.10 'Flags' masks apply to Drop Copy Execution Reports -->
+
+  </Values>
+
+</OmiFixPdf>

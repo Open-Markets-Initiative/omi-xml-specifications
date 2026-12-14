@@ -1,0 +1,101 @@
+[![NseIndia](https://github.com/Open-Markets-Initiative/Open-Markets-Initiative/raw/main/Organizations/NseIndia/Images/Logo.png)](https://www.nseindia.com)
+
+
+## National Stock Exchange of India Ltd
+
+| Division | Protocol | Encoding | Version | Specification |
+| --- | --- | --- | --- | --- |
+| NseCd | DropCopy | NnfDirect | 1.7 | [files](NseIndia.NseCd.DropCopy.NnfDirect.v1.7/) |
+| NseCd | Mtbt | Tbt | 6.8 | [files](NseIndia.NseCd.Mtbt.Tbt.v6.8/) |
+| NseCd | Mtbt | Tbt | 6.9 | [files](NseIndia.NseCd.Mtbt.Tbt.v6.9/) |
+| NseCd | Mtbt | Tbt | 7.0 | [files](NseIndia.NseCd.Mtbt.Tbt.v7.0/) |
+| NseCd | Mtbt | Tbt | 7.1 | [files](NseIndia.NseCd.Mtbt.Tbt.v7.1/) |
+| NseCd | MtbtNdal | Tbt | 6.5 | [files](NseIndia.NseCd.MtbtNdal.Tbt.v6.5/) |
+| NseCd | OrderEntry | Nnf | 6.3 | [files](NseIndia.NseCd.OrderEntry.Nnf.v6.3/) |
+| NseCd | OrderEntry | Nnf | 6.4 | [files](NseIndia.NseCd.OrderEntry.Nnf.v6.4/) |
+| NseCd | Recovery | Tbt | 6.8 | [files](NseIndia.NseCd.Recovery.Tbt.v6.8/) |
+| NseCd | Recovery | Tbt | 6.9 | [files](NseIndia.NseCd.Recovery.Tbt.v6.9/) |
+| NseCd | Recovery | Tbt | 7.0 | [files](NseIndia.NseCd.Recovery.Tbt.v7.0/) |
+| NseCd | Recovery | Tbt | 7.1 | [files](NseIndia.NseCd.Recovery.Tbt.v7.1/) |
+| NseCd | Snapshot | Tbt | 6.8 | [files](NseIndia.NseCd.Snapshot.Tbt.v6.8/) |
+| NseCd | Snapshot | Tbt | 6.9 | [files](NseIndia.NseCd.Snapshot.Tbt.v6.9/) |
+| NseCd | Snapshot | Tbt | 7.0 | [files](NseIndia.NseCd.Snapshot.Tbt.v7.0/) |
+| NseCd | Snapshot | Tbt | 7.1 | [files](NseIndia.NseCd.Snapshot.Tbt.v7.1/) |
+| NseCm | Broadcast | NnfBcast | 6.6 | [files](NseIndia.NseCm.Broadcast.NnfBcast.v6.6/) |
+| NseCm | Broadcast | NnfBcast | 6.8 | [files](NseIndia.NseCm.Broadcast.NnfBcast.v6.8/) |
+| NseCm | DropCopy | NnfDc | 3.0 | [files](NseIndia.NseCm.DropCopy.NnfDc.v3.0/) |
+| NseCm | Mtbt | Tbt | 6.8 | [files](NseIndia.NseCm.Mtbt.Tbt.v6.8/) |
+| NseCm | Mtbt | Tbt | 6.9 | [files](NseIndia.NseCm.Mtbt.Tbt.v6.9/) |
+| NseCm | Mtbt | Tbt | 7.0 | [files](NseIndia.NseCm.Mtbt.Tbt.v7.0/) |
+| NseCm | Mtbt | Tbt | 7.1 | [files](NseIndia.NseCm.Mtbt.Tbt.v7.1/) |
+| NseCm | MtbtNdal | Tbt | 6.5 | [files](NseIndia.NseCm.MtbtNdal.Tbt.v6.5/) |
+| NseCm | OrderEntry | Nnf | 6.6 | [files](NseIndia.NseCm.OrderEntry.Nnf.v6.6/) |
+| NseCm | OrderEntry | Nnf | 6.8 | [files](NseIndia.NseCm.OrderEntry.Nnf.v6.8/) |
+| NseCm | OrderEntry | NnfDirect | 6.6 | [files](NseIndia.NseCm.OrderEntry.NnfDirect.v6.6/) |
+| NseCm | OrderEntry | NnfDirect | 6.8 | [files](NseIndia.NseCm.OrderEntry.NnfDirect.v6.8/) |
+| NseCm | OrderEntry | NnfTrimmed | 6.6 | [files](NseIndia.NseCm.OrderEntry.NnfTrimmed.v6.6/) |
+| NseCm | OrderEntry | NnfTrimmed | 6.8 | [files](NseIndia.NseCm.OrderEntry.NnfTrimmed.v6.8/) |
+| NseCm | Recovery | Tbt | 6.8 | [files](NseIndia.NseCm.Recovery.Tbt.v6.8/) |
+| NseCm | Recovery | Tbt | 6.9 | [files](NseIndia.NseCm.Recovery.Tbt.v6.9/) |
+| NseCm | Recovery | Tbt | 7.0 | [files](NseIndia.NseCm.Recovery.Tbt.v7.0/) |
+| NseCm | Recovery | Tbt | 7.1 | [files](NseIndia.NseCm.Recovery.Tbt.v7.1/) |
+| NseCm | Snapshot | Tbt | 6.8 | [files](NseIndia.NseCm.Snapshot.Tbt.v6.8/) |
+| NseCm | Snapshot | Tbt | 6.9 | [files](NseIndia.NseCm.Snapshot.Tbt.v6.9/) |
+| NseCm | Snapshot | Tbt | 7.0 | [files](NseIndia.NseCm.Snapshot.Tbt.v7.0/) |
+| NseCm | Snapshot | Tbt | 7.1 | [files](NseIndia.NseCm.Snapshot.Tbt.v7.1/) |
+| NseCom | DropCopy | NnfDirect | 1.5 | [files](NseIndia.NseCom.DropCopy.NnfDirect.v1.5/) |
+| NseCom | Mtbt | Tbt | 6.8 | [files](NseIndia.NseCom.Mtbt.Tbt.v6.8/) |
+| NseCom | Mtbt | Tbt | 6.9 | [files](NseIndia.NseCom.Mtbt.Tbt.v6.9/) |
+| NseCom | Mtbt | Tbt | 7.0 | [files](NseIndia.NseCom.Mtbt.Tbt.v7.0/) |
+| NseCom | Mtbt | Tbt | 7.1 | [files](NseIndia.NseCom.Mtbt.Tbt.v7.1/) |
+| NseCom | OrderEntry | Nnf | 3.5 | [files](NseIndia.NseCom.OrderEntry.Nnf.v3.5/) |
+| NseCom | OrderEntry | Nnf | 3.6 | [files](NseIndia.NseCom.OrderEntry.Nnf.v3.6/) |
+| NseCom | Recovery | Tbt | 6.8 | [files](NseIndia.NseCom.Recovery.Tbt.v6.8/) |
+| NseCom | Recovery | Tbt | 6.9 | [files](NseIndia.NseCom.Recovery.Tbt.v6.9/) |
+| NseCom | Recovery | Tbt | 7.0 | [files](NseIndia.NseCom.Recovery.Tbt.v7.0/) |
+| NseCom | Recovery | Tbt | 7.1 | [files](NseIndia.NseCom.Recovery.Tbt.v7.1/) |
+| NseCom | Snapshot | Tbt | 6.8 | [files](NseIndia.NseCom.Snapshot.Tbt.v6.8/) |
+| NseCom | Snapshot | Tbt | 6.9 | [files](NseIndia.NseCom.Snapshot.Tbt.v6.9/) |
+| NseCom | Snapshot | Tbt | 7.0 | [files](NseIndia.NseCom.Snapshot.Tbt.v7.0/) |
+| NseCom | Snapshot | Tbt | 7.1 | [files](NseIndia.NseCom.Snapshot.Tbt.v7.1/) |
+| NseEgr | Broadcast | NnfBcast | 1.3 | [files](NseIndia.NseEgr.Broadcast.NnfBcast.v1.3/) |
+| NseEgr | OrderEntry | Nnf | 1.3 | [files](NseIndia.NseEgr.OrderEntry.Nnf.v1.3/) |
+| NseEgr | OrderEntry | NnfDirect | 1.3 | [files](NseIndia.NseEgr.OrderEntry.NnfDirect.v1.3/) |
+| NseEgr | OrderEntry | NnfTrimmed | 1.3 | [files](NseIndia.NseEgr.OrderEntry.NnfTrimmed.v1.3/) |
+| NseFo | Broadcast | NnfBcast | 9.50 | [files](NseIndia.NseFo.Broadcast.NnfBcast.v9.50/) |
+| NseFo | Broadcast | NnfBcast | 9.51 | [files](NseIndia.NseFo.Broadcast.NnfBcast.v9.51/) |
+| NseFo | DropCopy | NnfDc | 3.0 | [files](NseIndia.NseFo.DropCopy.NnfDc.v3.0/) |
+| NseFo | Mtbt | Tbt | 6.8 | [files](NseIndia.NseFo.Mtbt.Tbt.v6.8/) |
+| NseFo | Mtbt | Tbt | 6.9 | [files](NseIndia.NseFo.Mtbt.Tbt.v6.9/) |
+| NseFo | Mtbt | Tbt | 7.0 | [files](NseIndia.NseFo.Mtbt.Tbt.v7.0/) |
+| NseFo | Mtbt | Tbt | 7.1 | [files](NseIndia.NseFo.Mtbt.Tbt.v7.1/) |
+| NseFo | OrderEntry | Nnf | 9.50 | [files](NseIndia.NseFo.OrderEntry.Nnf.v9.50/) |
+| NseFo | OrderEntry | Nnf | 9.51 | [files](NseIndia.NseFo.OrderEntry.Nnf.v9.51/) |
+| NseFo | OrderEntry | NnfDirect | 9.50 | [files](NseIndia.NseFo.OrderEntry.NnfDirect.v9.50/) |
+| NseFo | OrderEntry | NnfDirect | 9.50.Basic | [files](NseIndia.NseFo.OrderEntry.NnfDirect.v9.50.Basic/) |
+| NseFo | OrderEntry | NnfDirect | 9.51 | [files](NseIndia.NseFo.OrderEntry.NnfDirect.v9.51/) |
+| NseFo | OrderEntry | NnfTrimmed | 9.50 | [files](NseIndia.NseFo.OrderEntry.NnfTrimmed.v9.50/) |
+| NseFo | OrderEntry | NnfTrimmed | 9.51 | [files](NseIndia.NseFo.OrderEntry.NnfTrimmed.v9.51/) |
+| NseFo | Recovery | Tbt | 6.8 | [files](NseIndia.NseFo.Recovery.Tbt.v6.8/) |
+| NseFo | Recovery | Tbt | 6.9 | [files](NseIndia.NseFo.Recovery.Tbt.v6.9/) |
+| NseFo | Recovery | Tbt | 7.0 | [files](NseIndia.NseFo.Recovery.Tbt.v7.0/) |
+| NseFo | Recovery | Tbt | 7.1 | [files](NseIndia.NseFo.Recovery.Tbt.v7.1/) |
+| NseFo | Snapshot | Tbt | 6.8 | [files](NseIndia.NseFo.Snapshot.Tbt.v6.8/) |
+| NseFo | Snapshot | Tbt | 6.9 | [files](NseIndia.NseFo.Snapshot.Tbt.v6.9/) |
+| NseFo | Snapshot | Tbt | 7.0 | [files](NseIndia.NseFo.Snapshot.Tbt.v7.0/) |
+| NseFo | Snapshot | Tbt | 7.1 | [files](NseIndia.NseFo.Snapshot.Tbt.v7.1/) |
+| NseIx | Broadcast | NnfBcast | 1.12 | [files](NseIndia.NseIx.Broadcast.NnfBcast.v1.12/) |
+| NseIx | DropCopy | NnfDirect | 1.6 | [files](NseIndia.NseIx.DropCopy.NnfDirect.v1.6/) |
+| NseIx | Mtbt | Tbt | 1.4 | [files](NseIndia.NseIx.Mtbt.Tbt.v1.4/) |
+| NseIx | MtbtNdal | Tbt | 1.5 | [files](NseIndia.NseIx.MtbtNdal.Tbt.v1.5/) |
+| NseIx | OrderEntry | Nnf | 1.12 | [files](NseIndia.NseIx.OrderEntry.Nnf.v1.12/) |
+| NseIx | OrderEntry | NnfDirect | 1.12 | [files](NseIndia.NseIx.OrderEntry.NnfDirect.v1.12/) |
+| NseIx | OrderEntry | NnfTrimmed | 1.12 | [files](NseIndia.NseIx.OrderEntry.NnfTrimmed.v1.12/) |
+| NseIx | Recovery | Tbt | 1.4 | [files](NseIndia.NseIx.Recovery.Tbt.v1.4/) |
+| NseIx | Snapshot | Tbt | 1.4 | [files](NseIndia.NseIx.Snapshot.Tbt.v1.4/) |
+| NseSlbm | Broadcast | NnfBcast | 2.7 | [files](NseIndia.NseSlbm.Broadcast.NnfBcast.v2.7/) |
+| NseSlbm | OrderEntry | NnfDirect | 2.7 | [files](NseIndia.NseSlbm.OrderEntry.NnfDirect.v2.7/) |
+
+
+NseIndia: [website](https://www.nseindia.com "Go to National Stock Exchange of India Ltd")
+

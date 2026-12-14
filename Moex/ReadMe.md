@@ -5,14 +5,19 @@
 
 | Division | Protocol | Encoding | Version | Specification |
 | --- | --- | --- | --- | --- |
+| Asts | DropCopy | Fix | 4.9.5 | [files](Moex.Asts.DropCopy.Fix.v4.9.5/) |
 | Asts | InstrumentDefinitions | Simba | 1.13 | [files](Moex.Asts.InstrumentDefinitions.Simba.v1.13/) |
 | Asts | InstrumentDefinitions | Simba | 1.2 | [files](Moex.Asts.InstrumentDefinitions.Simba.v1.2/) |
 | Asts | InstrumentStatus | Simba | 1.13 | [files](Moex.Asts.InstrumentStatus.Simba.v1.13/) |
 | Asts | InstrumentStatus | Simba | 1.2 | [files](Moex.Asts.InstrumentStatus.Simba.v1.2/) |
+| Asts | OrderEntry | Fix | 4.9.5 | [files](Moex.Asts.OrderEntry.Fix.v4.9.5/) |
+| Asts | OrderEntry | Twime | 1.2 | [files](Moex.Asts.OrderEntry.Twime.v1.2/) |
 | Asts | OrderListIncremental | Simba | 1.13 | [files](Moex.Asts.OrderListIncremental.Simba.v1.13/) |
 | Asts | OrderListIncremental | Simba | 1.2 | [files](Moex.Asts.OrderListIncremental.Simba.v1.2/) |
 | Asts | OrderListSnapshot | Simba | 1.13 | [files](Moex.Asts.OrderListSnapshot.Simba.v1.13/) |
 | Asts | OrderListSnapshot | Simba | 1.2 | [files](Moex.Asts.OrderListSnapshot.Simba.v1.2/) |
+| Asts | TradeCapture | Fix | 4.9.5 | [files](Moex.Asts.TradeCapture.Fix.v4.9.5/) |
+| Spectra | DropCopy | Fix | 9.9.0 | [files](Moex.Spectra.DropCopy.Fix.v9.9.0/) |
 | Spectra | FutInfoIncremental | Simba | 1.0.4 | [files](Moex.Spectra.FutInfoIncremental.Simba.v1.0.4/) |
 | Spectra | FutInfoIncremental | Simba | 2.2.0 | [files](Moex.Spectra.FutInfoIncremental.Simba.v2.2.0/) |
 | Spectra | FutInfoIncremental | Simba | 3.1.0 | [files](Moex.Spectra.FutInfoIncremental.Simba.v3.1.0/) |
@@ -49,6 +54,7 @@
 | Spectra | OptInfoReplay | Simba | 8.0.0 | [files](Moex.Spectra.OptInfoReplay.Simba.v8.0.0/) |
 | Spectra | OptInfoReplay | Simba | 9.12.0 | [files](Moex.Spectra.OptInfoReplay.Simba.v9.12.0/) |
 | Spectra | OptInfoReplay | Simba | 9.9.0 | [files](Moex.Spectra.OptInfoReplay.Simba.v9.9.0/) |
+| Spectra | OrderEntry | Fix | 9.9.0 | [files](Moex.Spectra.OrderEntry.Fix.v9.9.0/) |
 | Spectra | OrderEntry | Twime | 9.12.0 | [files](Moex.Spectra.OrderEntry.Twime.v9.12.0/) |
 | Spectra | OrdersLogIncremental | Simba | 1.0.4 | [files](Moex.Spectra.OrdersLogIncremental.Simba.v1.0.4/) |
 | Spectra | OrdersLogIncremental | Simba | 2.2.0 | [files](Moex.Spectra.OrdersLogIncremental.Simba.v2.2.0/) |
