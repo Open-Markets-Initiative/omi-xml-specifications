@@ -117,7 +117,9 @@
 | NordicEquities | DropCopy | Fix | 2.02.0 | [files](Nasdaq.NordicEquities.DropCopy.Fix.v2.02.0/) |
 | NordicEquities | DropCopy | Fix | 2.02.2 | [files](Nasdaq.NordicEquities.DropCopy.Fix.v2.02.2/) |
 | NordicEquities | DropCopy | Fix | 2.02.3 | [files](Nasdaq.NordicEquities.DropCopy.Fix.v2.02.3/) |
+| NordicEquities | DropCopy | Fix | 2.02.4 | [files](Nasdaq.NordicEquities.DropCopy.Fix.v2.02.4/) |
 | NordicEquities | LastSale | Itch | 1.2.11 | [files](Nasdaq.NordicEquities.LastSale.Itch.v1.2.11/) |
+| NordicEquities | LastSale | Itch | 1.2.12 | [files](Nasdaq.NordicEquities.LastSale.Itch.v1.2.12/) |
 | NordicEquities | LastSale | Itch | 1.2.9 | [files](Nasdaq.NordicEquities.LastSale.Itch.v1.2.9/) |
 | NordicEquities | OrderEntry | Fix | 2.01.8 | [files](Nasdaq.NordicEquities.OrderEntry.Fix.v2.01.8/) |
 | NordicEquities | OrderEntry | Fix | 2.02.0 | [files](Nasdaq.NordicEquities.OrderEntry.Fix.v2.02.0/) |
@@ -126,6 +128,7 @@
 | NordicEquities | OrderEntry | Fix | 2.02.4 | [files](Nasdaq.NordicEquities.OrderEntry.Fix.v2.02.4/) |
 | NordicEquities | OrderEntry | Ouch | 5.01.14 | [files](Nasdaq.NordicEquities.OrderEntry.Ouch.v5.01.14/) |
 | NordicEquities | OrderEntry | Ouch | 5.02.11 | [files](Nasdaq.NordicEquities.OrderEntry.Ouch.v5.02.11/) |
+| NordicEquities | OrderEntry | Ouch | 5.02.12 | [files](Nasdaq.NordicEquities.OrderEntry.Ouch.v5.02.12/) |
 | NordicEquities | OrderEntry | Ouch | 5.02.6 | [files](Nasdaq.NordicEquities.OrderEntry.Ouch.v5.02.6/) |
 | NordicEquities | RiskControl | Prm | 1.00.1 | [files](Nasdaq.NordicEquities.RiskControl.Prm.v1.00.1/) |
 | NordicEquities | TotalView | Glimpse | 3.00.1 | [files](Nasdaq.NordicEquities.TotalView.Glimpse.v3.00.1/) |

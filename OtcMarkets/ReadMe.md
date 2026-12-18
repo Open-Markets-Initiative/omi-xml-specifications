@@ -6,6 +6,7 @@
 | Division | Protocol | Encoding | Version | Specification |
 | --- | --- | --- | --- | --- |
 | LinkAts | ExtendedTrade | Link | 4.10.4 | [files](OtcMarkets.LinkAts.ExtendedTrade.Link.v4.10.4/) |
+| LinkAts | ExtendedTrade | Link | 4.13 | [files](OtcMarkets.LinkAts.ExtendedTrade.Link.v4.13/) |
 | LinkAts | Headers | Link | 1 | [files](OtcMarkets.LinkAts.Headers.Link.v1/) |
 | LinkAts | Multicast | Link | 4.10.4 | [files](OtcMarkets.LinkAts.Multicast.Link.v4.10.4/) |
 | LinkAts | Multicast | Link | 4.13 | [files](OtcMarkets.LinkAts.Multicast.Link.v4.13/) |
@@ -27,6 +28,7 @@
 | LinkAts | ReferenceDataNoCusip | Link | 4.10.4 | [files](OtcMarkets.LinkAts.ReferenceDataNoCusip.Link.v4.10.4/) |
 | LinkAts | ReferenceDataNoCusip | Link | 4.13 | [files](OtcMarkets.LinkAts.ReferenceDataNoCusip.Link.v4.13/) |
 | LinkAts | Trade | Link | 4.10.4 | [files](OtcMarkets.LinkAts.Trade.Link.v4.10.4/) |
+| LinkAts | Trade | Link | 4.13 | [files](OtcMarkets.LinkAts.Trade.Link.v4.13/) |
 | LinkAts | TradeMessaging | Fix | 1.16 | [files](OtcMarkets.LinkAts.TradeMessaging.Fix.v1.16/) |
 | LinkEcn | OrderEntry | Fix | 1.3.31 | [files](OtcMarkets.LinkEcn.OrderEntry.Fix.v1.3.31/) |
 | LinkNqb | DepthOfBook | Link | 1.18 | [files](OtcMarkets.LinkNqb.DepthOfBook.Link.v1.18/) |

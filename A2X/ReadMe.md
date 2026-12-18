@@ -5,6 +5,8 @@
 
 | Protocol | Encoding | Version | Specification |
 | --- | --- | --- | --- |
+| CrossTrade | Fix | 1.0 | [files](A2X.A2XEquities.CrossTrade.Fix.v1.0/) |
+| CrossTrade | Fix | 1.1 | [files](A2X.A2XEquities.CrossTrade.Fix.v1.1/) |
 | OrderEntry | Fix | 2.0 | [files](A2X.A2XEquities.OrderEntry.Fix.v2.0/) |
 | OrderEntry | Fix | 3.0 | [files](A2X.A2XEquities.OrderEntry.Fix.v3.0/) |
 | Rtmdf | Amd | 1.3.2 | [files](A2X.A2XEquities.Rtmdf.Amd.v1.3.2/) |

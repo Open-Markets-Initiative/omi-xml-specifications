@@ -11,6 +11,7 @@
 | NseCd | Mtbt | Tbt | 7.0 | [files](NseIndia.NseCd.Mtbt.Tbt.v7.0/) |
 | NseCd | Mtbt | Tbt | 7.1 | [files](NseIndia.NseCd.Mtbt.Tbt.v7.1/) |
 | NseCd | MtbtNdal | Tbt | 6.5 | [files](NseIndia.NseCd.MtbtNdal.Tbt.v6.5/) |
+| NseCd | MtbtNdal | Tbt | 6.6 | [files](NseIndia.NseCd.MtbtNdal.Tbt.v6.6/) |
 | NseCd | OrderEntry | Nnf | 6.3 | [files](NseIndia.NseCd.OrderEntry.Nnf.v6.3/) |
 | NseCd | OrderEntry | Nnf | 6.4 | [files](NseIndia.NseCd.OrderEntry.Nnf.v6.4/) |
 | NseCd | Recovery | Tbt | 6.8 | [files](NseIndia.NseCd.Recovery.Tbt.v6.8/) |
@@ -29,12 +30,16 @@
 | NseCm | Mtbt | Tbt | 7.0 | [files](NseIndia.NseCm.Mtbt.Tbt.v7.0/) |
 | NseCm | Mtbt | Tbt | 7.1 | [files](NseIndia.NseCm.Mtbt.Tbt.v7.1/) |
 | NseCm | MtbtNdal | Tbt | 6.5 | [files](NseIndia.NseCm.MtbtNdal.Tbt.v6.5/) |
+| NseCm | MtbtNdal | Tbt | 6.6 | [files](NseIndia.NseCm.MtbtNdal.Tbt.v6.6/) |
 | NseCm | OrderEntry | Nnf | 6.6 | [files](NseIndia.NseCm.OrderEntry.Nnf.v6.6/) |
 | NseCm | OrderEntry | Nnf | 6.8 | [files](NseIndia.NseCm.OrderEntry.Nnf.v6.8/) |
+| NseCm | OrderEntry | Nnf | 6.9 | [files](NseIndia.NseCm.OrderEntry.Nnf.v6.9/) |
 | NseCm | OrderEntry | NnfDirect | 6.6 | [files](NseIndia.NseCm.OrderEntry.NnfDirect.v6.6/) |
 | NseCm | OrderEntry | NnfDirect | 6.8 | [files](NseIndia.NseCm.OrderEntry.NnfDirect.v6.8/) |
+| NseCm | OrderEntry | NnfDirect | 6.9 | [files](NseIndia.NseCm.OrderEntry.NnfDirect.v6.9/) |
 | NseCm | OrderEntry | NnfTrimmed | 6.6 | [files](NseIndia.NseCm.OrderEntry.NnfTrimmed.v6.6/) |
 | NseCm | OrderEntry | NnfTrimmed | 6.8 | [files](NseIndia.NseCm.OrderEntry.NnfTrimmed.v6.8/) |
+| NseCm | OrderEntry | NnfTrimmed | 6.9 | [files](NseIndia.NseCm.OrderEntry.NnfTrimmed.v6.9/) |
 | NseCm | Recovery | Tbt | 6.8 | [files](NseIndia.NseCm.Recovery.Tbt.v6.8/) |
 | NseCm | Recovery | Tbt | 6.9 | [files](NseIndia.NseCm.Recovery.Tbt.v6.9/) |
 | NseCm | Recovery | Tbt | 7.0 | [files](NseIndia.NseCm.Recovery.Tbt.v7.0/) |

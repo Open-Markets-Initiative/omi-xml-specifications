@@ -72,6 +72,7 @@
 | MiaxOptions | DropCopy | Fix | 2.6 | [files](Miax.MiaxOptions.DropCopy.Fix.v2.6/) |
 | MiaxOptions | DropCopy | Fix | 2.6.b | [files](Miax.MiaxOptions.DropCopy.Fix.v2.6.b/) |
 | MiaxOptions | DropCopy | Fix | 2.6.c | [files](Miax.MiaxOptions.DropCopy.Fix.v2.6.c/) |
+| MiaxOptions | DropCopy | Fix | 2.6.d | [files](Miax.MiaxOptions.DropCopy.Fix.v2.6.d/) |
 | MiaxOptions | ExpressInterface | Mei | 1.3.c | [files](Miax.MiaxOptions.ExpressInterface.Mei.v1.3.c/) |
 | MiaxOptions | ExpressInterface | Mei | 1.4 | [files](Miax.MiaxOptions.ExpressInterface.Mei.v1.4/) |
 | MiaxOptions | ExpressInterface | Mei | 1.7.c | [files](Miax.MiaxOptions.ExpressInterface.Mei.v1.7.c/) |
@@ -101,6 +102,7 @@
 | MiaxOptions | OrderEntry | Fix | 2.6.d | [files](Miax.MiaxOptions.OrderEntry.Fix.v2.6.d/) |
 | MiaxOptions | OrderEntry | Fix | 2.7 | [files](Miax.MiaxOptions.OrderEntry.Fix.v2.7/) |
 | MiaxOptions | OrderEntry | Fix | 2.7.a | [files](Miax.MiaxOptions.OrderEntry.Fix.v2.7.a/) |
+| MiaxOptions | OrderEntry | Fix | 2.7.b | [files](Miax.MiaxOptions.OrderEntry.Fix.v2.7.b/) |
 | MiaxOptions | OrderFeed | Mach | 1.1 | [files](Miax.MiaxOptions.OrderFeed.Mach.v1.1/) |
 | MiaxOptions | OrderFeed | Mach | 2.1.c | [files](Miax.MiaxOptions.OrderFeed.Mach.v2.1.c/) |
 | MiaxOptions | OrderFeed | Mach | 2.3 | [files](Miax.MiaxOptions.OrderFeed.Mach.v2.3/) |
