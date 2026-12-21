@@ -1,6 +1,6 @@
 <OmiFixPdf>
 
-  <!-- x — Purge -->
+  <!-- Cboe Futures Exchange FIX Specification v1.3.17 — Purge -->
 
   <Header>
     <Fields>
@@ -112,6 +112,13 @@
         <Type>String</Type>
         <Description>Returns On Behalf Of Sub IDoptionally sent by client</Description>
       </Field>
+      <Field>
+        <Tag>142</Tag>
+        <Name>SenderLocationID</Name>
+        <Required>Y</Required>
+        <Type>String</Type>
+        <Description>Identifies the country code of the person or system submitting the order using the ISO 3166 two-character code (must be entered using uppercase letters only). An order with a country code for a comprehensively sanctioned country will be rejected.</Description>
+      </Field>
     </Fields>
   </Header>
 
@@ -142,7 +149,7 @@
           <Name>PossResend</Name>
           <Required>N</Required>
           <Type>Boolean</Type>
-          <Description>Y=Indicates an application level unsolicited resend. If Cl Ord ID has not yet been seen, the cancel is treated as normal. If Cl Ord IDalready exists, the resent cancel is ignored. N=(default) indicates a new cancel.</Description>
+          <Description>Y=Indicates an application level unsolicited resend. If ClOrdID has not yet been seen, the cancel is treated as normal. If ClOrdID already exists, the resent cancel is ignored. N=(default) indicates a new cancel.</Description>
         </Field>
         <Field>
           <Tag>60</Tag>
@@ -156,7 +163,7 @@
           <Name>MassCancelInst</Name>
           <Required>Y</Required>
           <Type>String</Type>
-          <Description>At least one character must be provided (Clearing Firm Filter). Contiguous characters must be specified up to total length. Truncated/unspecified characters will default to values indicated (Default) below. 11sstt CChhaarraacctteerr :: CClleeaarriinngg FFiirrmm FFiilltteerr</Description>
+          <Description>At least one character must be provided (Clearing Firm Filter). Contiguous characters must be specified up to total length. Truncated/unspecified characters will default to values indicated (Default) below. 1st Character : Clearing Firm Filter A=No filtering by clearing firm relationship is performed. F=All orders sent under the clearing relationship specified in OnBehalfOfCompId (115) will be cancelled. 2nd Character : Acknowledgement Style M=(Default) Individual Execution Reports are sent for each cancelled order. S=Single summary Execution Report sent once all cancels have been processed. Single Execution Report will contain MassCancelId (7695) and CancelledOrderCount (7696). MassCancelId (7695) must be specified or the Order Cancel Request will be rejected. B=Both individual Execution Reports and single summary Execution report. Also requires MassCancelId (7695) to be specified. 3rd Character : Lockout Instruction N=(Default) No lockout L=Lockout until corresponding Risk Reset received. Lockout can be used only with Clearing Firm Filter set to ‘F’, otherwise the Order Cancel Request will be rejected. Lockout will apply to all new orders and cancel/replace orders for the EFID (and Symbol (55) or CustomGroupId (7699), if specified), regardless of other filtering in the MassCancelInst. 4th Character : Instrument Type Filter B=(Default) Cancel both Simple and Spread orders S=Cancel Simple orders only C=Cancel Spread orders only 5th Character : GTC Order Filter C=(Default) Cancel GTC and GTD orders P=Don’t cancel (preserve) GTC and GTD orders 6th Character : Security Type F=(D) Cancel orders (Futures only) O=Cancel orders (Options only) A=Cancel Both Futures and Options orders If Symbol (55) is specified, it must contain a valid product symbol (e.g., ‘VX’), in which case only orders associated with the specified product will be cancelled. A self-imposed lockout can be released using the RiskReset (7692) field of the New Order Single message. If Symbol (55) is not specified a zero CustomGroupId (7699) values are specified, a Firm level reset is required. If Symbol is specified, a Product level reset is required. If one or more CustomGroupId values are provided a Custom Group level reset is required. For more information, refer to the CFE Risk Management Specification.</Description>
         </Field>
         <Field>
           <Tag>7695</Tag>
@@ -170,21 +177,25 @@
           <Name>Symbol</Name>
           <Required>N</Required>
           <Type>String</Type>
-          <Description>Symbol N Futures product symbol (upper case). Limits cancellations to only orders with the specified product.</Description>
+          <Description>Futures product symbol (upper case). Limits cancellations to only orders with the specified product.</Description>
         </Field>
+        <Group>
+          <Name>CustomGroupIDCnt</Name>
+          <Required>N</Required>
+        </Group>
         <Field>
           <Tag>1028</Tag>
-          <Name></Name>
-          <Required>N</Required>
+          <Name>ManualOrderIndicator</Name>
+          <Required>Y</Required>
           <Type>String</Type>
-          <Description>Manual Order Indicator Y Y=Manual order entry N=Automated order entry</Description>
+          <Description>Y=Manual order entry N=Automated order entry</Description>
         </Field>
         <Field>
           <Tag>25004</Tag>
-          <Name></Name>
-          <Required>N</Required>
+          <Name>OEOID</Name>
+          <Required>Y</Required>
           <Type>String</Type>
-          <Description>OEOID Y Identifies the Order Entry Operator responsible for this message. Minimum and maximum length is 3 and 18 characters, respectively. Characters in ASCII range 33-126 are allowed, except for comma, semicolon, and pipe.</Description>
+          <Description>Identifies the Order Entry Operator responsible for this message. Minimum and maximum length is 3 and 18 characters, respectively. Characters in ASCII range 33-126 are allowed, except for comma, semicolon, and pipe.</Description>
         </Field>
       </Fields>
     </Message>
@@ -216,6 +227,13 @@
           <Required>N</Required>
           <Type>String</Type>
           <Description>Copied from original Purge Request.</Description>
+        </Field>
+        <Field>
+          <Tag>7696</Tag>
+          <Name>CancelledOrderCount</Name>
+          <Required>N</Required>
+          <Type>int</Type>
+          <Description>Number of orders cancelled from a Purge Request with the specified MassCancelID.</Description>
         </Field>
       </Fields>
     </Message>
@@ -267,6 +285,25 @@
 
   </Messages>
 
+  <Groups>
+
+    <!-- CustomGroupIDCnt (7698) -->
+    <Group>
+      <Name>CustomGroupIDCnt</Name>
+      <AnchorTag>7698</AnchorTag>
+      <Fields>
+        <Field>
+          <Tag>7699</Tag>
+          <Name>CustomGroupID</Name>
+          <Required>N</Required>
+          <Type>String</Type>
+          <Description>CustomGroupID (7699) to cancel. Only present if CustomGroupIDCnt (7698) is non-zero. Number of repeating groups must match number specified in CustomGroupIDCnt (7698).</Description>
+        </Field>
+      </Fields>
+    </Group>
+
+  </Groups>
+
   <Values>
 
     <!-- BeginString (8) static. Source: "FIX.4.2 Must be first field in message" -->
@@ -275,45 +312,6 @@
       <Enum>FIX.4.2</Enum>
       <Kind>Static</Kind>
       <Description>FIX 4.2</Description>
-    </Value>
-
-    <!--  -->
-    <Value>
-      <Type></Type>
-      <Enum>1</Enum>
-      <Description>Accept As-Is (legs were not modified)</Description>
-    </Value>
-
-    <Value>
-      <Type></Type>
-      <Enum>Y</Enum>
-      <Description>Manual order entry</Description>
-    </Value>
-
-    <!-- CancelOrigOnReject -->
-    <Value>
-      <Type>CancelOrigOnReject</Type>
-      <Enum>N</Enum>
-      <Description>Leave original order alone.</Description>
-    </Value>
-
-    <!-- CustOrderHandlingInst -->
-    <Value>
-      <Type>CustOrderHandlingInst</Type>
-      <Enum>W</Enum>
-      <Description>Desk (high touch)</Description>
-    </Value>
-
-    <Value>
-      <Type>CustOrderHandlingInst</Type>
-      <Enum>C</Enum>
-      <Description>Vendor-provided platform, billed by Executing Broker</Description>
-    </Value>
-
-    <Value>
-      <Type>CustOrderHandlingInst</Type>
-      <Enum>D</Enum>
-      <Description>Other, including other-provided screen</Description>
     </Value>
 
     <!-- CxlRejReason -->
@@ -334,13 +332,6 @@
       <Type>CxlRejResponseTo</Type>
       <Enum>1</Enum>
       <Description>Cancel</Description>
-    </Value>
-
-    <!-- ExecRestatementReason -->
-    <Value>
-      <Type>ExecRestatementReason</Type>
-      <Enum>1</Enum>
-      <Description>GTC and GTD Restatement</Description>
     </Value>
 
     <!-- ExecTransType -->
@@ -406,62 +397,17 @@
       <Description>Manual order entry</Description>
     </Value>
 
+    <Value>
+      <Type>ManualOrderIndicator</Type>
+      <Enum>N</Enum>
+      <Description>Automated order entry</Description>
+    </Value>
+
     <!-- MassCancelInst -->
     <Value>
       <Type>MassCancelInst</Type>
       <Enum>A</Enum>
-      <Description>No filtering by EFID is performed.</Description>
-    </Value>
-
-    <!-- MultilegReportingType -->
-    <Value>
-      <Type>MultilegReportingType</Type>
-      <Enum>1</Enum>
-      <Description>Simple instrument execution</Description>
-    </Value>
-
-    <Value>
-      <Type>MultilegReportingType</Type>
-      <Enum>3</Enum>
-      <Description>Spread instrument execution.</Description>
-    </Value>
-
-    <!-- OpenClose -->
-    <Value>
-      <Type>OpenClose</Type>
-      <Enum>O</Enum>
-      <Description>Open</Description>
-    </Value>
-
-    <Value>
-      <Type>OpenClose</Type>
-      <Enum>N</Enum>
-      <Description>None (same as not present)</Description>
-    </Value>
-
-    <!-- OrdRejReason -->
-    <Value>
-      <Type>OrdRejReason</Type>
-      <Enum>0</Enum>
-      <Description>Broker option</Description>
-    </Value>
-
-    <Value>
-      <Type>OrdRejReason</Type>
-      <Enum>2</Enum>
-      <Description>Exchange closed</Description>
-    </Value>
-
-    <Value>
-      <Type>OrdRejReason</Type>
-      <Enum>5</Enum>
-      <Description>Unknown order</Description>
-    </Value>
-
-    <Value>
-      <Type>OrdRejReason</Type>
-      <Enum>8</Enum>
-      <Description>Stale order</Description>
+      <Description>No filtering by clearing firm relationship is performed.</Description>
     </Value>
 
     <!-- OrdStatus -->
@@ -495,104 +441,11 @@
       <Description>Calculated</Description>
     </Value>
 
-    <!-- OrdType -->
-    <Value>
-      <Type>OrdType</Type>
-      <Enum>1</Enum>
-      <Description>Market</Description>
-    </Value>
-
-    <!-- OrderCapacity -->
-    <Value>
-      <Type>OrderCapacity</Type>
-      <Enum>C</Enum>
-      <Description>Customer</Description>
-    </Value>
-
     <!-- PossResend -->
     <Value>
       <Type>PossResend</Type>
       <Enum>N</Enum>
-      <Description>Default. Indicates a new order.</Description>
-    </Value>
-
-    <!-- PreventMatch -->
-    <Value>
-      <Type>PreventMatch</Type>
-      <Enum>N</Enum>
-      <Description>Cancel Newest</Description>
-    </Value>
-
-    <Value>
-      <Type>PreventMatch</Type>
-      <Enum>F</Enum>
-      <Description>Prevent Match at CFE Exchange TPH level</Description>
-    </Value>
-
-    <!-- RiskReset -->
-    <Value>
-      <Type>RiskReset</Type>
-      <Enum>S</Enum>
-      <Description>Product-level risk/lockout reset(Futures only)</Description>
-    </Value>
-
-    <Value>
-      <Type>RiskReset</Type>
-      <Enum>C</Enum>
-      <Description>Custom Group IDlockout reset(Futures only)</Description>
-    </Value>
-
-    <Value>
-      <Type>RiskReset</Type>
-      <Enum>I</Enum>
-      <Description>Firm-level risk/lockout reset(Options only)</Description>
-    </Value>
-
-    <!-- SecurityType -->
-    <Value>
-      <Type>SecurityType</Type>
-      <Enum>FUT</Enum>
-      <Description>Simple instrument(Futures only)</Description>
-    </Value>
-
-    <Value>
-      <Type>SecurityType</Type>
-      <Enum>MLEG</Enum>
-      <Description>Multi-leg/Spread instrument(Futures only)</Description>
-    </Value>
-
-    <Value>
-      <Type>SecurityType</Type>
-      <Enum>MLO</Enum>
-      <Description>Multi-leg/Spread instrument</Description>
-    </Value>
-
-    <!-- Side -->
-    <Value>
-      <Type>Side</Type>
-      <Enum>1</Enum>
-      <Description>Buy</Description>
-    </Value>
-
-    <!-- TimeInForce -->
-    <Value>
-      <Type>TimeInForce</Type>
-      <Enum>0</Enum>
-      <Description>DAY (Default) (Expires at end of market day.)</Description>
-    </Value>
-
-    <!-- TradeLiquidityIndicator -->
-    <Value>
-      <Type>TradeLiquidityIndicator</Type>
-      <Enum>A</Enum>
-      <Description>Trade Added Liquidity</Description>
-    </Value>
-
-    <!-- TrdType -->
-    <Value>
-      <Type>TrdType</Type>
-      <Enum>1</Enum>
-      <Description>Block Trade</Description>
+      <Description>(default) indicates a new cancel.</Description>
     </Value>
 
     <!-- PossDupFlag (completed from the PDF) -->
@@ -605,21 +458,21 @@
     <Value>
       <Type>PossDupFlag</Type>
       <Enum>Y</Enum>
-      <Description>Indicates a message resend and should be used during FIX Replay. All</Description>
+      <Description>Indicates a message resend and should be used during FIX Replay. All inbound orders with a value of ‘Y’ will be rejected by Cboe.</Description>
     </Value>
 
     <!-- PossResend (completed from the PDF) -->
     <Value>
       <Type>PossResend</Type>
       <Enum>Y</Enum>
-      <Description>Indicates an application level resend and is NOT supported.</Description>
+      <Description>Indicates an application level unsolicited resend. If ClOrdID has not yet been seen, the cancel is treated as normal. If ClOrdID already exists, the resent cancel is ignored.</Description>
     </Value>
 
     <!-- MassCancelInst (completed from the PDF) -->
     <Value>
       <Type>MassCancelInst</Type>
       <Enum>F</Enum>
-      <Description>All orders that were sent under the EFID specified in</Description>
+      <Description>All orders sent under the clearing relationship specified in OnBehalfOfCompId (115) will be cancelled.</Description>
     </Value>
 
     <!-- ExecType (completed from the PDF) -->

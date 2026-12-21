@@ -65,6 +65,7 @@
 | BxeEquities | TradeReporting | Fix | 1.55 | [files](Cboe.BxeEquities.TradeReporting.Fix.v1.55/) |
 | ByxEquities | BinaryOrderEntry | Boe | 2.4.55 | [files](Cboe.ByxEquities.BinaryOrderEntry.Boe.v2.4.55/) |
 | ByxEquities | BinaryOrderEntry | Boe | 2.4.57 | [files](Cboe.ByxEquities.BinaryOrderEntry.Boe.v2.4.57/) |
+| ByxEquities | BinaryOrderEntry | Boe | 2.4.59 | [files](Cboe.ByxEquities.BinaryOrderEntry.Boe.v2.4.59/) |
 | ByxEquities | BinaryOrderEntry | Boe3 | 1.0.14 | [files](Cboe.ByxEquities.BinaryOrderEntry.Boe3.v1.0.14/) |
 | ByxEquities | BinaryOrderEntry | Boe3 | 1.0.18 | [files](Cboe.ByxEquities.BinaryOrderEntry.Boe3.v1.0.18/) |
 | ByxEquities | BinaryOrderEntry | Boe3 | 1.0.19 | [files](Cboe.ByxEquities.BinaryOrderEntry.Boe3.v1.0.19/) |
@@ -94,6 +95,7 @@
 | BzxEquities | BinaryOrderEntry | Boe | 2.3 | [files](Cboe.BzxEquities.BinaryOrderEntry.Boe.v2.3/) |
 | BzxEquities | BinaryOrderEntry | Boe | 2.4.55 | [files](Cboe.BzxEquities.BinaryOrderEntry.Boe.v2.4.55/) |
 | BzxEquities | BinaryOrderEntry | Boe | 2.4.57 | [files](Cboe.BzxEquities.BinaryOrderEntry.Boe.v2.4.57/) |
+| BzxEquities | BinaryOrderEntry | Boe | 2.4.59 | [files](Cboe.BzxEquities.BinaryOrderEntry.Boe.v2.4.59/) |
 | BzxEquities | BinaryOrderEntry | Boe3 | 1.0.14 | [files](Cboe.BzxEquities.BinaryOrderEntry.Boe3.v1.0.14/) |
 | BzxEquities | BinaryOrderEntry | Boe3 | 1.0.18 | [files](Cboe.BzxEquities.BinaryOrderEntry.Boe3.v1.0.18/) |
 | BzxEquities | BinaryOrderEntry | Boe3 | 1.0.19 | [files](Cboe.BzxEquities.BinaryOrderEntry.Boe3.v1.0.19/) |
@@ -128,6 +130,7 @@
 | BzxOptions | BinaryOrderEntry | Boe3 | 1.1.23 | [files](Cboe.BzxOptions.BinaryOrderEntry.Boe3.v1.1.23/) |
 | BzxOptions | BinaryOrderEntry | Boe3 | 1.1.30 | [files](Cboe.BzxOptions.BinaryOrderEntry.Boe3.v1.1.30/) |
 | BzxOptions | BinaryOrderEntry | Boe3 | 1.1.31 | [files](Cboe.BzxOptions.BinaryOrderEntry.Boe3.v1.1.31/) |
+| BzxOptions | BinaryOrderEntry | Boe3 | 1.1.32 | [files](Cboe.BzxOptions.BinaryOrderEntry.Boe3.v1.1.32/) |
 | BzxOptions | Complex | Pitch | 2.1.61 | [files](Cboe.BzxOptions.Complex.Pitch.v2.1.61/) |
 | BzxOptions | Complex | Pitch | 2.1.74 | [files](Cboe.BzxOptions.Complex.Pitch.v2.1.74/) |
 | BzxOptions | Complex | Pitch | 2.1.75 | [files](Cboe.BzxOptions.Complex.Pitch.v2.1.75/) |
@@ -158,6 +161,7 @@
 | BzxOptions | OrderEntry | Fix | 2.8 | [files](Cboe.BzxOptions.OrderEntry.Fix.v2.8/) |
 | BzxOptions | OrderEntry | Fix | 2.8.24 | [files](Cboe.BzxOptions.OrderEntry.Fix.v2.8.24/) |
 | BzxOptions | OrderEntry | Fix | 2.8.25 | [files](Cboe.BzxOptions.OrderEntry.Fix.v2.8.25/) |
+| BzxOptions | OrderEntry | Fix | 2.8.26 | [files](Cboe.BzxOptions.OrderEntry.Fix.v2.8.26/) |
 | BzxOptions | Purge | Fix | 2.8 | [files](Cboe.BzxOptions.Purge.Fix.v2.8/) |
 | BzxOptions | Purge | Fix | 2.8.24 | [files](Cboe.BzxOptions.Purge.Fix.v2.8.24/) |
 | C1Options | AuctionFeed | Pitch | 1.1.1 | [files](Cboe.C1Options.AuctionFeed.Pitch.v1.1.1/) |
@@ -170,6 +174,7 @@
 | C1Options | BinaryOrderEntry | Boe3 | 1.1.23 | [files](Cboe.C1Options.BinaryOrderEntry.Boe3.v1.1.23/) |
 | C1Options | BinaryOrderEntry | Boe3 | 1.1.30 | [files](Cboe.C1Options.BinaryOrderEntry.Boe3.v1.1.30/) |
 | C1Options | BinaryOrderEntry | Boe3 | 1.1.31 | [files](Cboe.C1Options.BinaryOrderEntry.Boe3.v1.1.31/) |
+| C1Options | BinaryOrderEntry | Boe3 | 1.1.32 | [files](Cboe.C1Options.BinaryOrderEntry.Boe3.v1.1.32/) |
 | C1Options | Complex | Pitch | 2.1.18 | [files](Cboe.C1Options.Complex.Pitch.v2.1.18/) |
 | C1Options | Complex | Pitch | 2.1.37 | [files](Cboe.C1Options.Complex.Pitch.v2.1.37/) |
 | C1Options | Complex | Pitch | 2.1.61 | [files](Cboe.C1Options.Complex.Pitch.v2.1.61/) |
@@ -215,6 +220,7 @@
 | C1Options | OrderEntry | Fix | 2.8 | [files](Cboe.C1Options.OrderEntry.Fix.v2.8/) |
 | C1Options | OrderEntry | Fix | 2.8.24 | [files](Cboe.C1Options.OrderEntry.Fix.v2.8.24/) |
 | C1Options | OrderEntry | Fix | 2.8.25 | [files](Cboe.C1Options.OrderEntry.Fix.v2.8.25/) |
+| C1Options | OrderEntry | Fix | 2.8.26 | [files](Cboe.C1Options.OrderEntry.Fix.v2.8.26/) |
 | C1Options | Purge | Fix | 2.8 | [files](Cboe.C1Options.Purge.Fix.v2.8/) |
 | C1Options | Purge | Fix | 2.8.24 | [files](Cboe.C1Options.Purge.Fix.v2.8.24/) |
 | C2Options | BinaryOrderEntry | Boe | 2.10 | [files](Cboe.C2Options.BinaryOrderEntry.Boe.v2.10/) |
@@ -223,6 +229,7 @@
 | C2Options | BinaryOrderEntry | Boe3 | 1.1.23 | [files](Cboe.C2Options.BinaryOrderEntry.Boe3.v1.1.23/) |
 | C2Options | BinaryOrderEntry | Boe3 | 1.1.30 | [files](Cboe.C2Options.BinaryOrderEntry.Boe3.v1.1.30/) |
 | C2Options | BinaryOrderEntry | Boe3 | 1.1.31 | [files](Cboe.C2Options.BinaryOrderEntry.Boe3.v1.1.31/) |
+| C2Options | BinaryOrderEntry | Boe3 | 1.1.32 | [files](Cboe.C2Options.BinaryOrderEntry.Boe3.v1.1.32/) |
 | C2Options | Complex | Pitch | 2.1.61 | [files](Cboe.C2Options.Complex.Pitch.v2.1.61/) |
 | C2Options | Complex | Pitch | 2.1.74 | [files](Cboe.C2Options.Complex.Pitch.v2.1.74/) |
 | C2Options | Complex | Pitch | 2.1.75 | [files](Cboe.C2Options.Complex.Pitch.v2.1.75/) |
@@ -253,6 +260,7 @@
 | C2Options | OrderEntry | Fix | 2.8 | [files](Cboe.C2Options.OrderEntry.Fix.v2.8/) |
 | C2Options | OrderEntry | Fix | 2.8.24 | [files](Cboe.C2Options.OrderEntry.Fix.v2.8.24/) |
 | C2Options | OrderEntry | Fix | 2.8.25 | [files](Cboe.C2Options.OrderEntry.Fix.v2.8.25/) |
+| C2Options | OrderEntry | Fix | 2.8.26 | [files](Cboe.C2Options.OrderEntry.Fix.v2.8.26/) |
 | C2Options | Purge | Fix | 2.8 | [files](Cboe.C2Options.Purge.Fix.v2.8/) |
 | C2Options | Purge | Fix | 2.8.24 | [files](Cboe.C2Options.Purge.Fix.v2.8.24/) |
 | CboeEquities | BinaryOrderEntry | Boe | 2.3.7 | [files](Cboe.CboeEquities.BinaryOrderEntry.Boe.v2.3.7/) |
@@ -291,24 +299,31 @@
 | CfeFutures | BinaryOrderEntry | Boe3 | 1.1.36 | [files](Cboe.CfeFutures.BinaryOrderEntry.Boe3.v1.1.36/) |
 | CfeFutures | BinaryOrderEntry | Boe3 | 1.1.38 | [files](Cboe.CfeFutures.BinaryOrderEntry.Boe3.v1.1.38/) |
 | CfeFutures | DropCopy | Fix | 1.3 | [files](Cboe.CfeFutures.DropCopy.Fix.v1.3/) |
+| CfeFutures | DropCopy | Fix | 1.3.24 | [files](Cboe.CfeFutures.DropCopy.Fix.v1.3.24/) |
 | CfeFutures | MulticastDepthOfBook | Pitch | 1.1.12 | [files](Cboe.CfeFutures.MulticastDepthOfBook.Pitch.v1.1.12/) |
 | CfeFutures | MulticastDepthOfBook | Pitch | 1.1.6 | [files](Cboe.CfeFutures.MulticastDepthOfBook.Pitch.v1.1.6/) |
 | CfeFutures | MulticastDepthOfBook | Pitch | 1.2.13 | [files](Cboe.CfeFutures.MulticastDepthOfBook.Pitch.v1.2.13/) |
 | CfeFutures | MulticastDepthOfBook | Pitch | 1.2.19 | [files](Cboe.CfeFutures.MulticastDepthOfBook.Pitch.v1.2.19/) |
 | CfeFutures | MulticastDepthOfBook | Pitch | 1.2.22 | [files](Cboe.CfeFutures.MulticastDepthOfBook.Pitch.v1.2.22/) |
+| CfeFutures | MulticastDepthOfBook | Pitch | 1.2.23 | [files](Cboe.CfeFutures.MulticastDepthOfBook.Pitch.v1.2.23/) |
 | CfeFutures | MulticastDepthOfBook | Spin | 1.2.13 | [files](Cboe.CfeFutures.MulticastDepthOfBook.Spin.v1.2.13/) |
 | CfeFutures | MulticastDepthOfBook | Spin | 1.2.19 | [files](Cboe.CfeFutures.MulticastDepthOfBook.Spin.v1.2.19/) |
+| CfeFutures | MulticastDepthOfBook | Spin | 1.2.23 | [files](Cboe.CfeFutures.MulticastDepthOfBook.Spin.v1.2.23/) |
 | CfeFutures | MulticastTop | Pitch | 1.0.15 | [files](Cboe.CfeFutures.MulticastTop.Pitch.v1.0.15/) |
 | CfeFutures | MulticastTop | Pitch | 1.2.20 | [files](Cboe.CfeFutures.MulticastTop.Pitch.v1.2.20/) |
 | CfeFutures | MulticastTop | Pitch | 1.2.22 | [files](Cboe.CfeFutures.MulticastTop.Pitch.v1.2.22/) |
+| CfeFutures | MulticastTop | Pitch | 1.2.23 | [files](Cboe.CfeFutures.MulticastTop.Pitch.v1.2.23/) |
 | CfeFutures | MulticastTop | Spin | 1.2.20 | [files](Cboe.CfeFutures.MulticastTop.Spin.v1.2.20/) |
 | CfeFutures | MulticastTop | Spin | 1.2.22 | [files](Cboe.CfeFutures.MulticastTop.Spin.v1.2.22/) |
+| CfeFutures | MulticastTop | Spin | 1.2.23 | [files](Cboe.CfeFutures.MulticastTop.Spin.v1.2.23/) |
 | CfeFutures | OofMulticastDepthOfBook | Pitch | 1.0.8 | [files](Cboe.CfeFutures.OofMulticastDepthOfBook.Pitch.v1.0.8/) |
 | CfeFutures | OofMulticastDepthOfBook | Spin | 1.0.8 | [files](Cboe.CfeFutures.OofMulticastDepthOfBook.Spin.v1.0.8/) |
 | CfeFutures | OofMulticastTop | Pitch | 1.0.8 | [files](Cboe.CfeFutures.OofMulticastTop.Pitch.v1.0.8/) |
 | CfeFutures | OofMulticastTop | Spin | 1.0.8 | [files](Cboe.CfeFutures.OofMulticastTop.Spin.v1.0.8/) |
 | CfeFutures | OrderEntry | Fix | 1.3 | [files](Cboe.CfeFutures.OrderEntry.Fix.v1.3/) |
+| CfeFutures | OrderEntry | Fix | 1.3.24 | [files](Cboe.CfeFutures.OrderEntry.Fix.v1.3.24/) |
 | CfeFutures | Purge | Fix | 1.3 | [files](Cboe.CfeFutures.Purge.Fix.v1.3/) |
+| CfeFutures | Purge | Fix | 1.3.24 | [files](Cboe.CfeFutures.Purge.Fix.v1.3.24/) |
 | CxaEquities | BinaryOrderEntry | Boe3 | 1.0.20 | [files](Cboe.CxaEquities.BinaryOrderEntry.Boe3.v1.0.20/) |
 | CxaEquities | DropCopy | Fix | 1.0 | [files](Cboe.CxaEquities.DropCopy.Fix.v1.0/) |
 | CxaEquities | MulticastDepthOfBook | Pitch | 1.0.12 | [files](Cboe.CxaEquities.MulticastDepthOfBook.Pitch.v1.0.12/) |
@@ -383,6 +398,7 @@
 | DxeEquities | MulticastDepthOfBook | Pitch | 6.70 | [files](Cboe.DxeEquities.MulticastDepthOfBook.Pitch.v6.70/) |
 | EdgaEquities | BinaryOrderEntry | Boe | 2.4.55 | [files](Cboe.EdgaEquities.BinaryOrderEntry.Boe.v2.4.55/) |
 | EdgaEquities | BinaryOrderEntry | Boe | 2.4.57 | [files](Cboe.EdgaEquities.BinaryOrderEntry.Boe.v2.4.57/) |
+| EdgaEquities | BinaryOrderEntry | Boe | 2.4.59 | [files](Cboe.EdgaEquities.BinaryOrderEntry.Boe.v2.4.59/) |
 | EdgaEquities | BinaryOrderEntry | Boe3 | 1.0.14 | [files](Cboe.EdgaEquities.BinaryOrderEntry.Boe3.v1.0.14/) |
 | EdgaEquities | BinaryOrderEntry | Boe3 | 1.0.18 | [files](Cboe.EdgaEquities.BinaryOrderEntry.Boe3.v1.0.18/) |
 | EdgaEquities | BinaryOrderEntry | Boe3 | 1.0.19 | [files](Cboe.EdgaEquities.BinaryOrderEntry.Boe3.v1.0.19/) |
@@ -409,6 +425,7 @@
 | EdgxEquities | BinaryOrderEntry | Boe | 2.3 | [files](Cboe.EdgxEquities.BinaryOrderEntry.Boe.v2.3/) |
 | EdgxEquities | BinaryOrderEntry | Boe | 2.4.55 | [files](Cboe.EdgxEquities.BinaryOrderEntry.Boe.v2.4.55/) |
 | EdgxEquities | BinaryOrderEntry | Boe | 2.4.57 | [files](Cboe.EdgxEquities.BinaryOrderEntry.Boe.v2.4.57/) |
+| EdgxEquities | BinaryOrderEntry | Boe | 2.4.59 | [files](Cboe.EdgxEquities.BinaryOrderEntry.Boe.v2.4.59/) |
 | EdgxEquities | BinaryOrderEntry | Boe3 | 1.0.14 | [files](Cboe.EdgxEquities.BinaryOrderEntry.Boe3.v1.0.14/) |
 | EdgxEquities | BinaryOrderEntry | Boe3 | 1.0.18 | [files](Cboe.EdgxEquities.BinaryOrderEntry.Boe3.v1.0.18/) |
 | EdgxEquities | BinaryOrderEntry | Boe3 | 1.0.19 | [files](Cboe.EdgxEquities.BinaryOrderEntry.Boe3.v1.0.19/) |
@@ -445,6 +462,7 @@
 | EdgxOptions | BinaryOrderEntry | Boe3 | 1.1.23 | [files](Cboe.EdgxOptions.BinaryOrderEntry.Boe3.v1.1.23/) |
 | EdgxOptions | BinaryOrderEntry | Boe3 | 1.1.30 | [files](Cboe.EdgxOptions.BinaryOrderEntry.Boe3.v1.1.30/) |
 | EdgxOptions | BinaryOrderEntry | Boe3 | 1.1.31 | [files](Cboe.EdgxOptions.BinaryOrderEntry.Boe3.v1.1.31/) |
+| EdgxOptions | BinaryOrderEntry | Boe3 | 1.1.32 | [files](Cboe.EdgxOptions.BinaryOrderEntry.Boe3.v1.1.32/) |
 | EdgxOptions | Complex | Pitch | 2.1.61 | [files](Cboe.EdgxOptions.Complex.Pitch.v2.1.61/) |
 | EdgxOptions | Complex | Pitch | 2.1.74 | [files](Cboe.EdgxOptions.Complex.Pitch.v2.1.74/) |
 | EdgxOptions | Complex | Pitch | 2.1.75 | [files](Cboe.EdgxOptions.Complex.Pitch.v2.1.75/) |
@@ -475,6 +493,7 @@
 | EdgxOptions | OrderEntry | Fix | 2.8 | [files](Cboe.EdgxOptions.OrderEntry.Fix.v2.8/) |
 | EdgxOptions | OrderEntry | Fix | 2.8.24 | [files](Cboe.EdgxOptions.OrderEntry.Fix.v2.8.24/) |
 | EdgxOptions | OrderEntry | Fix | 2.8.25 | [files](Cboe.EdgxOptions.OrderEntry.Fix.v2.8.25/) |
+| EdgxOptions | OrderEntry | Fix | 2.8.26 | [files](Cboe.EdgxOptions.OrderEntry.Fix.v2.8.26/) |
 | EdgxOptions | Purge | Fix | 2.8 | [files](Cboe.EdgxOptions.Purge.Fix.v2.8/) |
 | EdgxOptions | Purge | Fix | 2.8.24 | [files](Cboe.EdgxOptions.Purge.Fix.v2.8.24/) |
 | FixedIncome | DropCopy | Fix | 1.1 | [files](Cboe.FixedIncome.DropCopy.Fix.v1.1/) |
@@ -502,12 +521,14 @@
 | Pitch | SequencedUnitHeader | Udp | 1.0 | [files](Cboe.Pitch.SequencedUnitHeader.Udp.v1.0/) |
 | TitaniumConsolidated | Indices | Cgif | 1.4.13 | [files](Cboe.TitaniumConsolidated.Indices.Cgif.v1.4.13/) |
 | TitaniumConsolidated | Indices | Cgif | 1.4.16 | [files](Cboe.TitaniumConsolidated.Indices.Cgif.v1.4.16/) |
+| TitaniumConsolidated | Indices | Cgif | 1.4.17 | [files](Cboe.TitaniumConsolidated.Indices.Cgif.v1.4.17/) |
 | TitaniumConsolidated | MulticastOneEquities | CboeOne | 1.4.13 | [files](Cboe.TitaniumConsolidated.MulticastOneEquities.CboeOne.v1.4.13/) |
 | TitaniumConsolidated | MulticastOneEquities | CboeOne | 1.4.15 | [files](Cboe.TitaniumConsolidated.MulticastOneEquities.CboeOne.v1.4.15/) |
 | TitaniumConsolidated | MulticastOneEquities | CboeOne | 1.4.16 | [files](Cboe.TitaniumConsolidated.MulticastOneEquities.CboeOne.v1.4.16/) |
 | TitaniumConsolidated | MulticastOneEquities | CboeOne | 1.4.19 | [files](Cboe.TitaniumConsolidated.MulticastOneEquities.CboeOne.v1.4.19/) |
 | TitaniumConsolidated | OneOptions | Pitch | 1.0.10 | [files](Cboe.TitaniumConsolidated.OneOptions.Pitch.v1.0.10/) |
 | TitaniumConsolidated | OneOptions | Pitch | 1.1.19 | [files](Cboe.TitaniumConsolidated.OneOptions.Pitch.v1.1.19/) |
+| TitaniumConsolidated | OneOptions | Pitch | 1.1.20 | [files](Cboe.TitaniumConsolidated.OneOptions.Pitch.v1.1.20/) |
 | TitaniumConsolidated | OneOptions | Spin | 1.0.10 | [files](Cboe.TitaniumConsolidated.OneOptions.Spin.v1.0.10/) |
 | TitaniumConsolidated | TcpOneEquities | CboeOne | 1.4.13 | [files](Cboe.TitaniumConsolidated.TcpOneEquities.CboeOne.v1.4.13/) |
 | TitaniumConsolidated | TcpOneEquities | CboeOne | 1.4.15 | [files](Cboe.TitaniumConsolidated.TcpOneEquities.CboeOne.v1.4.15/) |

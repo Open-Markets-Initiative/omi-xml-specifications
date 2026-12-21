@@ -15,6 +15,7 @@
 | IexEquities | IexTpHeader | Udp | 1.0 | [files](Iex.IexEquities.IexTpHeader.Udp.v1.0/) |
 | IexEquities | OrderEntry | Fix | 2.91 | [files](Iex.IexEquities.OrderEntry.Fix.v2.91/) |
 | IexEquities | OrderEntry | Fix | 3.12 | [files](Iex.IexEquities.OrderEntry.Fix.v3.12/) |
+| IexEquities | OrderEntry | Fix | 3.13 | [files](Iex.IexEquities.OrderEntry.Fix.v3.13/) |
 | IexEquities | Tops | IexTp | 1.56 | [files](Iex.IexEquities.Tops.IexTp.v1.56/) |
 | IexEquities | Tops | IexTp | 1.64 | [files](Iex.IexEquities.Tops.IexTp.v1.64/) |
 | IexEquities | Tops | IexTp | 1.66 | [files](Iex.IexEquities.Tops.IexTp.v1.66/) |

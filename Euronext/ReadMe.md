@@ -21,6 +21,8 @@
 | Optiq | DropCopyGateway | Sbe | 6.65 | [files](Euronext.Optiq.DropCopyGateway.Sbe.v6.65/) |
 | Optiq | DropCopyGateway | Sbe | 6.67 | [files](Euronext.Optiq.DropCopyGateway.Sbe.v6.67/) |
 | Optiq | DropCopyGateway | Sbe | 6.69 | [files](Euronext.Optiq.DropCopyGateway.Sbe.v6.69/) |
+| Optiq | DropCopyGateway | Sbe | 6.70 | [files](Euronext.Optiq.DropCopyGateway.Sbe.v6.70/) |
+| Optiq | DropCopyGateway | Sbe | 6.71 | [files](Euronext.Optiq.DropCopyGateway.Sbe.v6.71/) |
 | Optiq | MarketDataGateway | Sbe | 3.0 | [files](Euronext.Optiq.MarketDataGateway.Sbe.v3.0/) |
 | Optiq | MarketDataGateway | Sbe | 3.1 | [files](Euronext.Optiq.MarketDataGateway.Sbe.v3.1/) |
 | Optiq | MarketDataGateway | Sbe | 4.0 | [files](Euronext.Optiq.MarketDataGateway.Sbe.v4.0/) |
@@ -61,6 +63,8 @@
 | Optiq | MarketDataGateway | Sbe | 6.65 | [files](Euronext.Optiq.MarketDataGateway.Sbe.v6.65/) |
 | Optiq | MarketDataGateway | Sbe | 6.67 | [files](Euronext.Optiq.MarketDataGateway.Sbe.v6.67/) |
 | Optiq | MarketDataGateway | Sbe | 6.69 | [files](Euronext.Optiq.MarketDataGateway.Sbe.v6.69/) |
+| Optiq | MarketDataGateway | Sbe | 6.70 | [files](Euronext.Optiq.MarketDataGateway.Sbe.v6.70/) |
+| Optiq | MarketDataGateway | Sbe | 6.71 | [files](Euronext.Optiq.MarketDataGateway.Sbe.v6.71/) |
 | Optiq | MarketDataPacket | Udp | 1 | [files](Euronext.Optiq.MarketDataPacket.Udp.v1/) |
 | Optiq | OrderEntry | Fix | 5.24 | [files](Euronext.Optiq.OrderEntry.Fix.v5.24/) |
 | Optiq | OrderEntry | Fix | 5.25 | private |
@@ -120,11 +124,17 @@
 | Optiq | OrderEntryGateway | Sbe | 6.65 | [files](Euronext.Optiq.OrderEntryGateway.Sbe.v6.65/) |
 | Optiq | OrderEntryGateway | Sbe | 6.67 | [files](Euronext.Optiq.OrderEntryGateway.Sbe.v6.67/) |
 | Optiq | OrderEntryGateway | Sbe | 6.69 | [files](Euronext.Optiq.OrderEntryGateway.Sbe.v6.69/) |
+| Optiq | OrderEntryGateway | Sbe | 6.70 | [files](Euronext.Optiq.OrderEntryGateway.Sbe.v6.70/) |
+| Optiq | OrderEntryGateway | Sbe | 6.71 | [files](Euronext.Optiq.OrderEntryGateway.Sbe.v6.71/) |
 | Optiq | StreamPro | Sbe | 6.65 | [files](Euronext.Optiq.StreamPro.Sbe.v6.65/) |
 | Optiq | StreamPro | Sbe | 6.67 | [files](Euronext.Optiq.StreamPro.Sbe.v6.67/) |
 | Optiq | StreamPro | Sbe | 6.69 | [files](Euronext.Optiq.StreamPro.Sbe.v6.69/) |
+| Optiq | StreamPro | Sbe | 6.70 | [files](Euronext.Optiq.StreamPro.Sbe.v6.70/) |
+| Optiq | StreamPro | Sbe | 6.71 | [files](Euronext.Optiq.StreamPro.Sbe.v6.71/) |
 | Optiq | StreamProRegulatory | Sbe | 6.67 | [files](Euronext.Optiq.StreamProRegulatory.Sbe.v6.67/) |
 | Optiq | StreamProRegulatory | Sbe | 6.69 | [files](Euronext.Optiq.StreamProRegulatory.Sbe.v6.69/) |
+| Optiq | StreamProRegulatory | Sbe | 6.70 | [files](Euronext.Optiq.StreamProRegulatory.Sbe.v6.70/) |
+| Optiq | StreamProRegulatory | Sbe | 6.71 | [files](Euronext.Optiq.StreamProRegulatory.Sbe.v6.71/) |
 
 A specification marked private is released by the venue to registered participants only. Those protocols are listed here for completeness, and nothing read out of their documents is published: no message layouts, no field names, no wording. The generated parsers in the definition repositories describe the wire format and are published as usual.
 
